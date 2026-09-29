@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import text
-from database import get_db
+from app.dependencies import get_db
 
 app = FastAPI(title="Prosys API", version="1.0")
 
