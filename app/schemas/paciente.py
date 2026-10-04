@@ -1,6 +1,6 @@
 from datetime import date
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class PacienteBase(BaseModel):
@@ -11,8 +11,11 @@ class PacienteBase(BaseModel):
     celular : str
     fecha_nacim : date
 
+"""POST"""
+class PacienteCreate(PacienteBase):
+    pass
+"""GET"""
 class PacienteResponse(PacienteBase):
     id_paciente: int
 
-    class config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
