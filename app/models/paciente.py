@@ -16,3 +16,5 @@ class Paciente(Base):
 
     """Navegación entre tablas relacionadas"""
     signos_vitales = relationship("Signos_Vitales", back_populates="paciente")
+
+    

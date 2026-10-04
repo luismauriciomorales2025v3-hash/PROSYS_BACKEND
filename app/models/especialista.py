@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import relationship
 from sqlalchemy import Column, Integer, String
 
@@ -21,7 +20,14 @@ class Especialista(Base):
 
     """Navegación entre tablas relacionadas"""
 
+
     signos_vitales = relationship("Signos_Vitales", back_populates="especialista")
+
+
+
+
+
+ 
 
 
 
