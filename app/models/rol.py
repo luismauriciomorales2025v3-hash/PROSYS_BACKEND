@@ -1,16 +1,19 @@
-from sqlalchemy import Column, Integer, Nullable, String
-from sqlalchemy.orm import relationship;
+from sqlalchemy import Column, Integer, String, Text
+from sqlalchemy.orm import relationship
+
 from app.database import Base
 
 
 class Rol(Base):
-
     __tablename__ = "rol"
+
+    # Columnas
     id_rol = Column(Integer, primary_key=True)
-    nombre = Column(String(50))
-    descripcion = Column(String)
+    nombre = Column(String(50), nullable=True)
+    descripcion = Column(Text, nullable=True)
 
+    # Llaves foráneas
+    # (ninguna: esta tabla es el lado "uno")
 
-usuario_rol = relationship(usuario_rol)
-
-
+    # Navegación entre tablas relacionadas
+    usuarios_rol = relationship("UsuarioRol", back_populates="rol")
