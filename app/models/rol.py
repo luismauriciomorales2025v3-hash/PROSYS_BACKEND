@@ -10,7 +10,7 @@ class Rol(Base):
     # Columnas
     id_rol = Column(Integer, primary_key=True)
     nombre = Column(String(50), nullable=True)
-    descripcion = Column(Text, nullable=True)
+    descripcion = Column(Text, nullable=False)
 
     # Llaves foráneas
     # (ninguna: esta tabla es el lado "uno")
