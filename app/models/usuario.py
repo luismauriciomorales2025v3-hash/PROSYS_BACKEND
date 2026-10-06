@@ -15,4 +15,3 @@ class Usuario(Base):
 
     # Navegación entre tablas relacionadas
     roles = relationship("UsuarioRol", back_populates="usuario")
-    especialista = relationship("Especialista", back_populates="usuario")
