@@ -6,8 +6,8 @@ class EspecialistaBase(BaseModel):
     nombres: str
     apellidos: str
     colegiatura: str
-    num_dni = str
-    celular = str
+    num_dni : str
+    celular : str
 
 
 """POST"""

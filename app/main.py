@@ -1,9 +1,26 @@
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from app.database import get_db
 
+#Se importa la ruta configurada
+from app.routers import pacientes
 app = FastAPI(title="Prosys API", version="1.0")
+
+#Configurar las CORS, para que el FrontEnd consulte la API.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://prosys-frontend.pages.dev"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(pacientes.router)
+
+
+
 
 @app.get("/")
 def read_root():
