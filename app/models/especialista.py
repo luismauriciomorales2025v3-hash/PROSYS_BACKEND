@@ -22,4 +22,3 @@ class Especialista(Base):
     # Navegación entre tablas relacionadas
     signos_vitales = relationship("SignosVitales", back_populates="especialista")
     consultas = relationship("Consulta", back_populates="especialista")
-    usuario = relationship("Usuario", back_populates="especialista")
