@@ -10,6 +10,7 @@ class PacienteBase(BaseModel):
     sexo : str
     celular : str
     fecha_nacim : date
+    id_usuario: int
 
 """POST"""
 class PacienteCreate(PacienteBase):

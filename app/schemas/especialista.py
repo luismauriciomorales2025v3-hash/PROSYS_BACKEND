@@ -8,6 +8,7 @@ class EspecialistaBase(BaseModel):
     colegiatura: str
     num_dni : str
     celular : str
+    id_usuario: int
 
 
 """POST"""
