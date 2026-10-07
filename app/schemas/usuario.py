@@ -5,7 +5,6 @@ class UsuarioBase(BaseModel):
 
     email: str | None = None
     password_hash: str | None = None
-    id_especialista: int | None = None
 
 
 # POST
