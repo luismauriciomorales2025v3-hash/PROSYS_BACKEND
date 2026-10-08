@@ -11,7 +11,10 @@ app = FastAPI(title="Prosys API", version="1.0")
 #Configurar las CORS, para que el FrontEnd consulte la API.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://prosys-frontend.pages.dev"],
+    allow_origins=[
+        "http://localhost:4200",
+        "https://prosys-frontend.pages.dev"
+        ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
