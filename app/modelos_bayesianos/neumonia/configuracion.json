@@ -1,0 +1,23 @@
+{
+    "nombre": "prosys_neumonia_v1",
+    "version": "1.0.0",
+    "objetivo": "dx_neumonia",
+    "variables": [
+        "grupo_edad",
+        "fiebre_cat",
+        "dolor_toracico_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_neumonia"
+    ],
+    "tipo_modelo": "DiscreteBayesianNetwork",
+    "estructura": "Naive Bayes",
+    "estimador": "BayesianEstimator",
+    "prior": "BDeu",
+    "equivalent_sample_size": 5,
+    "casos_entrenamiento": 170,
+    "casos_prueba": 52,
+    "fecha_entrenamiento": "2026-10-18T19:59:58.380806",
+    "estado": "CANDIDATO"
+}
