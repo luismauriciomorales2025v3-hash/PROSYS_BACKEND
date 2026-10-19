@@ -1,0 +1,24 @@
+{
+    "modelo": "prosys_neumonia_v1",
+    "objetivo": "dx_neumonia",
+    "casos_prueba": 52,
+    "positivos_reales": 9,
+    "umbral": 0.5,
+    "matriz_confusion": {
+        "verdaderos_negativos": 38,
+        "falsos_positivos": 5,
+        "falsos_negativos": 8,
+        "verdaderos_positivos": 1
+    },
+    "accuracy": 0.75,
+    "sensibilidad_recall": 0.1111111111111111,
+    "especificidad": 0.8837209302325582,
+    "precision": 0.16666666666666666,
+    "f1_score": 0.13333333333333333,
+    "indice_youden": -0.0051679586563306845,
+    "positivos_predichos": 6,
+    "brier_score": 0.1976905250095419,
+    "log_loss": 0.7032363334127388,
+    "promedio_evidencias_utilizadas": 7.0,
+    "roc_auc": 0.5542635658914729
+}
