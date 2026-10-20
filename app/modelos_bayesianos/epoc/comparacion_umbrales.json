@@ -1,0 +1,205 @@
+{
+    "modelo": "prosys_epoc_v1",
+    "enfermedad": "epoc",
+    "objetivo": "dx_epoc",
+    "casos_prueba": 52,
+    "positivos_reales": 2,
+    "brier_score": 0.030894422047557678,
+    "log_loss": 0.10671359753162343,
+    "roc_auc": 0.93,
+    "mejor_umbral_por_f1": {
+        "umbral": 0.2,
+        "matriz_confusion": {
+            "verdaderos_negativos": 50,
+            "falsos_positivos": 0,
+            "falsos_negativos": 1,
+            "verdaderos_positivos": 1
+        },
+        "accuracy": 0.9807692307692307,
+        "sensibilidad_recall": 0.5,
+        "especificidad": 1.0,
+        "precision": 1.0,
+        "f1_score": 0.6666666666666666,
+        "indice_youden": 0.5,
+        "positivos_predichos": 1
+    },
+    "mejor_umbral_por_youden": {
+        "umbral": 0.05,
+        "matriz_confusion": {
+            "verdaderos_negativos": 43,
+            "falsos_positivos": 7,
+            "falsos_negativos": 0,
+            "verdaderos_positivos": 2
+        },
+        "accuracy": 0.8653846153846154,
+        "sensibilidad_recall": 1.0,
+        "especificidad": 0.86,
+        "precision": 0.2222222222222222,
+        "f1_score": 0.36363636363636365,
+        "indice_youden": 0.8599999999999999,
+        "positivos_predichos": 9
+    },
+    "resultados": [
+        {
+            "umbral": 0.05,
+            "matriz_confusion": {
+                "verdaderos_negativos": 43,
+                "falsos_positivos": 7,
+                "falsos_negativos": 0,
+                "verdaderos_positivos": 2
+            },
+            "accuracy": 0.8653846153846154,
+            "sensibilidad_recall": 1.0,
+            "especificidad": 0.86,
+            "precision": 0.2222222222222222,
+            "f1_score": 0.36363636363636365,
+            "indice_youden": 0.8599999999999999,
+            "positivos_predichos": 9
+        },
+        {
+            "umbral": 0.1,
+            "matriz_confusion": {
+                "verdaderos_negativos": 49,
+                "falsos_positivos": 1,
+                "falsos_negativos": 1,
+                "verdaderos_positivos": 1
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.5,
+            "especificidad": 0.98,
+            "precision": 0.5,
+            "f1_score": 0.5,
+            "indice_youden": 0.48,
+            "positivos_predichos": 2
+        },
+        {
+            "umbral": 0.15,
+            "matriz_confusion": {
+                "verdaderos_negativos": 49,
+                "falsos_positivos": 1,
+                "falsos_negativos": 1,
+                "verdaderos_positivos": 1
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.5,
+            "especificidad": 0.98,
+            "precision": 0.5,
+            "f1_score": 0.5,
+            "indice_youden": 0.48,
+            "positivos_predichos": 2
+        },
+        {
+            "umbral": 0.2,
+            "matriz_confusion": {
+                "verdaderos_negativos": 50,
+                "falsos_positivos": 0,
+                "falsos_negativos": 1,
+                "verdaderos_positivos": 1
+            },
+            "accuracy": 0.9807692307692307,
+            "sensibilidad_recall": 0.5,
+            "especificidad": 1.0,
+            "precision": 1.0,
+            "f1_score": 0.6666666666666666,
+            "indice_youden": 0.5,
+            "positivos_predichos": 1
+        },
+        {
+            "umbral": 0.25,
+            "matriz_confusion": {
+                "verdaderos_negativos": 50,
+                "falsos_positivos": 0,
+                "falsos_negativos": 2,
+                "verdaderos_positivos": 0
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.0,
+            "especificidad": 1.0,
+            "precision": 0.0,
+            "f1_score": 0.0,
+            "indice_youden": 0.0,
+            "positivos_predichos": 0
+        },
+        {
+            "umbral": 0.3,
+            "matriz_confusion": {
+                "verdaderos_negativos": 50,
+                "falsos_positivos": 0,
+                "falsos_negativos": 2,
+                "verdaderos_positivos": 0
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.0,
+            "especificidad": 1.0,
+            "precision": 0.0,
+            "f1_score": 0.0,
+            "indice_youden": 0.0,
+            "positivos_predichos": 0
+        },
+        {
+            "umbral": 0.35,
+            "matriz_confusion": {
+                "verdaderos_negativos": 50,
+                "falsos_positivos": 0,
+                "falsos_negativos": 2,
+                "verdaderos_positivos": 0
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.0,
+            "especificidad": 1.0,
+            "precision": 0.0,
+            "f1_score": 0.0,
+            "indice_youden": 0.0,
+            "positivos_predichos": 0
+        },
+        {
+            "umbral": 0.4,
+            "matriz_confusion": {
+                "verdaderos_negativos": 50,
+                "falsos_positivos": 0,
+                "falsos_negativos": 2,
+                "verdaderos_positivos": 0
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.0,
+            "especificidad": 1.0,
+            "precision": 0.0,
+            "f1_score": 0.0,
+            "indice_youden": 0.0,
+            "positivos_predichos": 0
+        },
+        {
+            "umbral": 0.45,
+            "matriz_confusion": {
+                "verdaderos_negativos": 50,
+                "falsos_positivos": 0,
+                "falsos_negativos": 2,
+                "verdaderos_positivos": 0
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.0,
+            "especificidad": 1.0,
+            "precision": 0.0,
+            "f1_score": 0.0,
+            "indice_youden": 0.0,
+            "positivos_predichos": 0
+        },
+        {
+            "umbral": 0.5,
+            "matriz_confusion": {
+                "verdaderos_negativos": 50,
+                "falsos_positivos": 0,
+                "falsos_negativos": 2,
+                "verdaderos_positivos": 0
+            },
+            "accuracy": 0.9615384615384616,
+            "sensibilidad_recall": 0.0,
+            "especificidad": 1.0,
+            "precision": 0.0,
+            "f1_score": 0.0,
+            "indice_youden": 0.0,
+            "positivos_predichos": 0
+        }
+    ],
+    "advertencia": "Comparación académica. Los umbrales no han sido validados clínicamente."
+}

@@ -1,8 +1,11 @@
 {
     "modelo": "prosys_neumonia_v1",
+    "enfermedad": "neumonia",
     "objetivo": "dx_neumonia",
     "casos_prueba": 52,
     "positivos_reales": 9,
+    "semilla_utilizada": 42,
+    "promedio_evidencias_utilizadas": 7.0,
     "umbral": 0.5,
     "matriz_confusion": {
         "verdaderos_negativos": 38,
@@ -19,6 +22,7 @@
     "positivos_predichos": 6,
     "brier_score": 0.1976905250095419,
     "log_loss": 0.7032363334127388,
-    "promedio_evidencias_utilizadas": 7.0,
-    "roc_auc": 0.5542635658914729
+    "roc_auc": 0.5542635658914729,
+    "estado": "CANDIDATO",
+    "advertencia": "Evaluación académica. El modelo no posee validación clínica."
 }
