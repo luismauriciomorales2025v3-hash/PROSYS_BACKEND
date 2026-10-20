@@ -1,4 +1,10 @@
-from sqlalchemy import Column, Integer, ForeignKey
+from sqlalchemy import (
+    Column,
+    ForeignKey,
+    Integer,
+    UniqueConstraint,
+)
+
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -7,22 +13,58 @@ from app.database import Base
 class RelacionRed(Base):
     __tablename__ = "relacion_red"
 
-    # Columnas
-    # El atributo está bien escrito; la columna real en la BD tiene el typo
-    id_relacion = Column("id_realacionrd", Integer, primary_key=True)
+    __table_args__ = (
+        UniqueConstraint(
+            "id_nodo_padre",
+            "id_nodo_hijo",
+            name=(
+                "uq_relacion_red_"
+                "padre_hijo"
+            ),
+        ),
+    )
 
-    # Llaves foráneas
-    id_nodo_padre = Column(Integer, ForeignKey("nodo_red.id_nodo_red"), nullable=False)
-    id_nodo_hijo = Column(Integer, ForeignKey("nodo_red.id_nodo_red"), nullable=False)
+    id_relacion = Column(
+        "id_realacionrd",
+        Integer,
+        primary_key=True,
+        autoincrement=True,
+    )
 
-    # Navegación entre tablas relacionadas
+    id_nodo_padre = Column(
+        Integer,
+        ForeignKey(
+            "nodo_red.id_nodo_red",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+
+    id_nodo_hijo = Column(
+        Integer,
+        ForeignKey(
+            "nodo_red.id_nodo_red",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+
     nodo_padre = relationship(
         "NodoRed",
-        foreign_keys=[id_nodo_padre],
-        back_populates="relaciones_como_padre",
+        foreign_keys=[
+            id_nodo_padre
+        ],
+        back_populates=(
+            "relaciones_como_padre"
+        ),
     )
+
     nodo_hijo = relationship(
         "NodoRed",
-        foreign_keys=[id_nodo_hijo],
-        back_populates="relaciones_como_hijo",
+        foreign_keys=[
+            id_nodo_hijo
+        ],
+        back_populates=(
+            "relaciones_como_hijo"
+        ),
     )

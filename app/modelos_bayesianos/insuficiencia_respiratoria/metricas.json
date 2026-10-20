@@ -1,0 +1,28 @@
+{
+    "modelo": "prosys_insuficiencia_respiratoria_v1",
+    "enfermedad": "insuficiencia_respiratoria",
+    "objetivo": "dx_insuficiencia_respiratoria",
+    "casos_prueba": 52,
+    "positivos_reales": 6,
+    "semilla_utilizada": 42,
+    "promedio_evidencias_utilizadas": 6.980769230769231,
+    "umbral": 0.5,
+    "matriz_confusion": {
+        "verdaderos_negativos": 42,
+        "falsos_positivos": 4,
+        "falsos_negativos": 4,
+        "verdaderos_positivos": 2
+    },
+    "accuracy": 0.8461538461538461,
+    "sensibilidad_recall": 0.3333333333333333,
+    "especificidad": 0.9130434782608695,
+    "precision": 0.3333333333333333,
+    "f1_score": 0.3333333333333333,
+    "indice_youden": 0.24637681159420288,
+    "positivos_predichos": 6,
+    "brier_score": 0.15010354949327012,
+    "log_loss": 0.6239937638937942,
+    "roc_auc": 0.5289855072463767,
+    "estado": "CANDIDATO",
+    "advertencia": "Evaluación académica. El modelo no posee validación clínica."
+}
