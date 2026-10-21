@@ -1,0 +1,52 @@
+from typing import Optional
+
+from pydantic import BaseModel, EmailStr, Field, field_validator
+
+
+class RegistroRequest(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8)
+    nombres: str = Field(min_length=1, max_length=50)
+    apellidos: str = Field(min_length=1, max_length=50)
+    num_dni: str
+    celular: str
+    colegiatura: Optional[str] = Field(default=None, max_length=20)
+
+    @field_validator("password")
+    @classmethod
+    def password_max_72_bytes(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("La contraseña es demasiado larga (máximo 72 bytes)")
+        return v
+
+    @field_validator("num_dni")
+    @classmethod
+    def dni_8_digitos(cls, v: str) -> str:
+        if not (v.isdigit() and len(v) == 8):
+            raise ValueError("El DNI debe tener 8 dígitos")
+        return v
+
+    @field_validator("celular")
+    @classmethod
+    def celular_9_digitos(cls, v: str) -> str:
+        if not (v.isdigit() and len(v) == 9):
+            raise ValueError("El celular debe tener 9 dígitos")
+        return v
+
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+class CuentaResponse(BaseModel):
+    id_usuario: int
+    email: Optional[str] = None
+    estado: str
+    rol: Optional[str] = None
+    nombres: Optional[str] = None
