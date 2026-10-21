@@ -5,7 +5,7 @@ from sqlalchemy import text
 from app.database import get_db
 
 #Se importa la ruta configurada
-from app.routers import pacientes
+from app.routers import pacientes, auth, admin
 app = FastAPI(title="Prosys API", version="1.0")
 
 #Configurar las CORS, para que el FrontEnd consulte la API.
@@ -21,6 +21,8 @@ app.add_middleware(
 )
 
 app.include_router(pacientes.router)
+app.include_router(auth.router)
+app.include_router(admin.router)
 
 
 
