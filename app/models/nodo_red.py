@@ -28,16 +28,16 @@ class NodoRed(Base):
         autoincrement=True,
     )
 
-    tipo_origen = Column(
-        String(40),
-        nullable=False,
-    )
-
     id_concepto = Column(
         Integer,
         ForeignKey(
-            "diccionario_clinico.id_concepto"
+            "diccionario_clinico.id_concepto",
         ),
+        nullable=False,
+    )
+
+    tipo_origen = Column(
+        String(40),
         nullable=False,
     )
 
@@ -48,7 +48,7 @@ class NodoRed(Base):
             onupdate="CASCADE",
             ondelete="CASCADE",
         ),
-        nullable=True,
+        nullable=False,
     )
 
     concepto = relationship(
@@ -61,11 +61,13 @@ class NodoRed(Base):
         back_populates="nodos",
     )
 
-    probabilidades = relationship(
+    probabilidad = relationship(
         "Probabilidad",
         back_populates="nodo",
         cascade="all, delete-orphan",
         passive_deletes=True,
+        uselist=False,
+        single_parent=True,
     )
 
     relaciones_como_padre = relationship(

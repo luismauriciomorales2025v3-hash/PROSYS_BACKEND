@@ -1,4 +1,5 @@
 from sqlalchemy import (
+    CheckConstraint,
     Column,
     ForeignKey,
     Integer,
@@ -17,10 +18,11 @@ class RelacionRed(Base):
         UniqueConstraint(
             "id_nodo_padre",
             "id_nodo_hijo",
-            name=(
-                "uq_relacion_red_"
-                "padre_hijo"
-            ),
+            name="uq_relacion_red_padre_hijo",
+        ),
+        CheckConstraint(
+            "id_nodo_padre <> id_nodo_hijo",
+            name="ck_relacion_red_nodos_distintos",
         ),
     )
 
@@ -35,6 +37,7 @@ class RelacionRed(Base):
         Integer,
         ForeignKey(
             "nodo_red.id_nodo_red",
+            onupdate="CASCADE",
             ondelete="CASCADE",
         ),
         nullable=False,
@@ -44,6 +47,7 @@ class RelacionRed(Base):
         Integer,
         ForeignKey(
             "nodo_red.id_nodo_red",
+            onupdate="CASCADE",
             ondelete="CASCADE",
         ),
         nullable=False,
@@ -52,19 +56,15 @@ class RelacionRed(Base):
     nodo_padre = relationship(
         "NodoRed",
         foreign_keys=[
-            id_nodo_padre
+            id_nodo_padre,
         ],
-        back_populates=(
-            "relaciones_como_padre"
-        ),
+        back_populates="relaciones_como_padre",
     )
 
     nodo_hijo = relationship(
         "NodoRed",
         foreign_keys=[
-            id_nodo_hijo
+            id_nodo_hijo,
         ],
-        back_populates=(
-            "relaciones_como_hijo"
-        ),
+        back_populates="relaciones_como_hijo",
     )
