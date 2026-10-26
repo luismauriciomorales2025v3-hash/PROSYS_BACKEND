@@ -20,10 +20,7 @@ class Probabilidad(Base):
     __table_args__ = (
         UniqueConstraint(
             "id_nodo_red",
-            name=(
-                "uq_probabilidad_"
-                "id_nodo_red"
-            ),
+            name="uq_probabilidad_id_nodo_red",
         ),
     )
 
@@ -42,6 +39,7 @@ class Probabilidad(Base):
         Integer,
         ForeignKey(
             "nodo_red.id_nodo_red",
+            onupdate="CASCADE",
             ondelete="CASCADE",
         ),
         nullable=False,
@@ -67,5 +65,5 @@ class Probabilidad(Base):
 
     nodo = relationship(
         "NodoRed",
-        back_populates="probabilidades",
+        back_populates="probabilidad",
     )
