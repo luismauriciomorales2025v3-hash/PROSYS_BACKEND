@@ -13,3 +13,4 @@ from app.models.relacion_red import RelacionRed
 from app.models.probabilidad import Probabilidad
 from app.models.cluster_perfil import ClusterPerfil
 from app.models.paciente_cluster import PacienteCluster
+from app.models.modelo_bayesiano import ModeloBayesiano

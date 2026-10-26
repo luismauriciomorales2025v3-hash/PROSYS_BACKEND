@@ -1,4 +1,14 @@
-from sqlalchemy import Column, Integer, Text, ForeignKey
+from sqlalchemy import (
+    Column,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Text,
+    UniqueConstraint,
+    func,
+)
+
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -7,12 +17,53 @@ from app.database import Base
 class Probabilidad(Base):
     __tablename__ = "probabilidad"
 
-    # Columnas
-    id_cpt = Column(Integer, primary_key=True)
-    matriz_probabilidad = Column(Text, nullable=False)
+    __table_args__ = (
+        UniqueConstraint(
+            "id_nodo_red",
+            name="uq_probabilidad_id_nodo_red",
+        ),
+    )
 
-    # Llaves foráneas
-    id_nodo_red = Column(Integer, ForeignKey("nodo_red.id_nodo_red"), nullable=False)
+    id_cpt = Column(
+        Integer,
+        primary_key=True,
+        autoincrement=True,
+    )
 
-    # Navegación entre tablas relacionadas
-    nodo = relationship("NodoRed", back_populates="probabilidades")
+    matriz_probabilidad = Column(
+        Text,
+        nullable=False,
+    )
+
+    id_nodo_red = Column(
+        Integer,
+        ForeignKey(
+            "nodo_red.id_nodo_red",
+            onupdate="CASCADE",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+
+    definicion_cpt = Column(
+        JSONB,
+        nullable=True,
+    )
+
+    fecha_registro = Column(
+        DateTime,
+        nullable=False,
+        server_default=func.now(),
+    )
+
+    fecha_actualizacion = Column(
+        DateTime,
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
+
+    nodo = relationship(
+        "NodoRed",
+        back_populates="probabilidad",
+    )

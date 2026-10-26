@@ -1,5 +1,6 @@
 {
     "nombre": "prosys_neumonia_v1",
+    "enfermedad": "neumonia",
     "version": "1.0.0",
     "objetivo": "dx_neumonia",
     "variables": [
@@ -16,8 +17,18 @@
     "estimador": "BayesianEstimator",
     "prior": "BDeu",
     "equivalent_sample_size": 5,
+    "semilla_utilizada": 42,
+    "proporcion_prueba": 0.2,
     "casos_entrenamiento": 170,
     "casos_prueba": 52,
-    "fecha_entrenamiento": "2026-10-18T19:59:58.380806",
-    "estado": "CANDIDATO"
+    "pacientes_entrenamiento": 51,
+    "pacientes_prueba": 13,
+    "positivos_entrenamiento": 24,
+    "positivos_prueba": 9,
+    "numero_nodos": 8,
+    "numero_relaciones": 7,
+    "numero_cpt": 8,
+    "fecha_entrenamiento": "2026-10-19T19:49:16.826648",
+    "estado": "CANDIDATO",
+    "advertencia": "Modelo experimental de uso académico. No constituye una herramienta clínica validada."
 }
