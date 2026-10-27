@@ -1,0 +1,28 @@
+{
+    "modelo": "prosys_asma_v1",
+    "enfermedad": "asma",
+    "objetivo": "dx_asma",
+    "casos_prueba": 52,
+    "positivos_reales": 6,
+    "semilla_utilizada": 42,
+    "promedio_evidencias_utilizadas": 5.0,
+    "umbral": 0.5,
+    "matriz_confusion": {
+        "verdaderos_negativos": 45,
+        "falsos_positivos": 1,
+        "falsos_negativos": 6,
+        "verdaderos_positivos": 0
+    },
+    "accuracy": 0.8653846153846154,
+    "sensibilidad_recall": 0.0,
+    "especificidad": 0.9782608695652174,
+    "precision": 0.0,
+    "f1_score": 0.0,
+    "indice_youden": -0.021739130434782594,
+    "positivos_predichos": 1,
+    "brier_score": 0.1202832832886303,
+    "log_loss": 0.505913305809712,
+    "roc_auc": 0.644927536231884,
+    "estado": "CANDIDATO",
+    "advertencia": "Evaluación académica. El modelo no posee validación clínica."
+}
