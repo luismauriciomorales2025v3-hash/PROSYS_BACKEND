@@ -7,7 +7,14 @@ from app.models.especialista import Especialista
 from app.models.usuario import Usuario
 from app.models.usuario_rol import UsuarioRol
 from app.core.dependencies import obtener_usuario_actual
-from app.schemas.auth import CuentaResponse, LoginRequest, RegistroRequest, TokenResponse
+
+from app.schemas.auth import (
+    CambiarPasswordRequest,
+    CuentaResponse,
+    LoginRequest,
+    RegistroRequest,
+    TokenResponse,
+)
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
@@ -88,4 +95,31 @@ def mi_cuenta(
         estado=usuario.estado,
         rol=nombre_rol,
         nombres=especialista.nombres if especialista else None,
+        apellidos=especialista.apellidos if especialista else None,
     )
+
+@router.post("/cambiar-password")
+def cambiar_password(
+    datos: CambiarPasswordRequest,
+    usuario: Usuario = Depends(obtener_usuario_actual),
+    db: Session = Depends(get_db),
+):
+    if not usuario.password_hash or not verificar_password(
+        datos.password_actual, usuario.password_hash
+    ):
+        raise HTTPException(status_code=400, detail="La contraseña actual es incorrecta")
+
+    if datos.password_actual == datos.password_nueva:
+        raise HTTPException(
+            status_code=400,
+            detail="La contraseña nueva debe ser distinta a la actual",
+        )
+
+    try:
+        usuario.password_hash = cifrar_password(datos.password_nueva)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise HTTPException(status_code=500, detail="No se pudo cambiar la contraseña")
+
+    return {"mensaje": "Contraseña actualizada"}
