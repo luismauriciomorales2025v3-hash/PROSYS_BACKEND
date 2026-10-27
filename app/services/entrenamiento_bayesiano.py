@@ -8,132 +8,307 @@ from pgmpy.estimators import BayesianEstimator
 from pgmpy.models import DiscreteBayesianNetwork
 
 from app.services.preparacion_entrenamiento import (
-    OBJETIVO_NEUMONIA,
-    preparar_datos_neumonia,
+    CONFIGURACIONES_MODELOS,
+    preparar_datos_modelo,
 )
 
 
-RUTA_MODELO_NEUMONIA = (
+RUTA_MODELOS_BAYESIANOS = (
     Path(__file__).resolve().parents[1]
     / "modelos_bayesianos"
-    / "neumonia"
 )
 
-ARCHIVO_MODELO = RUTA_MODELO_NEUMONIA / "modelo_neumonia_v1.pkl"
-ARCHIVO_CONFIGURACION = RUTA_MODELO_NEUMONIA / "configuracion.json"
+
+def obtener_ruta_modelo(
+    enfermedad: str,
+) -> Path:
+    """
+    Devuelve la carpeta donde se guardarán
+    los archivos de una enfermedad.
+    """
+
+    return (
+        RUTA_MODELOS_BAYESIANOS
+        / enfermedad
+    )
 
 
-def construir_dag_neumonia(
+def obtener_ruta_archivo_modelo(
+    enfermedad: str,
+) -> Path:
+    """
+    Construye la ruta del archivo PKL
+    correspondiente a una enfermedad.
+    """
+
+    return (
+        obtener_ruta_modelo(enfermedad)
+        / f"modelo_{enfermedad}_v1.pkl"
+    )
+
+
+def obtener_ruta_configuracion(
+    enfermedad: str,
+) -> Path:
+    """
+    Construye la ruta del archivo JSON
+    de configuración.
+    """
+
+    return (
+        obtener_ruta_modelo(enfermedad)
+        / "configuracion.json"
+    )
+
+
+def construir_dag(
     variables: list[str],
     objetivo: str,
 ) -> DiscreteBayesianNetwork:
     """
-    Construye una red tipo Naive Bayes.
+    Construye una red bayesiana discreta
+    con estructura tipo Naive Bayes.
 
-    El diagnóstico de neumonía será el nodo padre
-    y las evidencias serán nodos hijos.
+    El objetivo es el nodo padre y las
+    variables clínicas son nodos hijos.
     """
 
     relaciones = [
-        (objetivo, variable)
+        (
+            objetivo,
+            variable,
+        )
         for variable in variables
     ]
 
-    modelo = DiscreteBayesianNetwork(relaciones)
+    modelo = DiscreteBayesianNetwork(
+        relaciones
+    )
 
     return modelo
 
 
-def entrenar_modelo_neumonia(
+def aprender_parametros(
+    modelo: DiscreteBayesianNetwork,
+    train,
+    equivalent_sample_size: int,
+) -> None:
+    """
+    Aprende las CPT mediante estimación
+    bayesiana con prior BDeu.
+
+    Las CPT calculadas se agregan al modelo.
+    """
+
+    estimador = BayesianEstimator(
+        modelo,
+        train,
+    )
+
+    parametros = (
+        estimador.get_parameters(
+            prior_type="BDeu",
+            equivalent_sample_size=(
+                equivalent_sample_size
+            ),
+        )
+    )
+
+    modelo.add_cpds(
+        *parametros
+    )
+
+    if not modelo.check_model():
+        raise ValueError(
+            "El modelo bayesiano generado "
+            "no es válido."
+        )
+
+
+def entrenar_modelo(
+    enfermedad: str,
     equivalent_sample_size: int = 5,
-):
+    proporcion_prueba: float = 0.20,
+    semilla: int = 42,
+) -> dict:
     """
-    Prepara los datos, construye el DAG y aprende
-    las CPT del modelo de neumonía.
+    Prepara los datos, construye el DAG
+    y aprende las CPT de una enfermedad.
     """
 
-    resultado = preparar_datos_neumonia()
+    preparacion = preparar_datos_modelo(
+        enfermedad=enfermedad,
+        proporcion_prueba=(
+            proporcion_prueba
+        ),
+        semilla=semilla,
+    )
 
-    train = resultado["train"]
-    test = resultado["test"]
-    variables = resultado["variables"]
-    objetivo = resultado["objetivo"]
+    train = preparacion["train"]
+    test = preparacion["test"]
+    variables = preparacion["variables"]
+    objetivo = preparacion["objetivo"]
 
-    modelo = construir_dag_neumonia(
+    modelo = construir_dag(
         variables=variables,
         objetivo=objetivo,
     )
 
-    estimador = BayesianEstimator(
-    modelo,
-    train,
+    aprender_parametros(
+        modelo=modelo,
+        train=train,
+        equivalent_sample_size=(
+            equivalent_sample_size
+        ),
     )
-
-    parametros = estimador.get_parameters(
-    prior_type="BDeu",
-    equivalent_sample_size=equivalent_sample_size,
-    )
-
-    modelo.add_cpds(*parametros)
-
-    if not modelo.check_model():
-        raise ValueError(
-            "El modelo bayesiano generado no es válido."
-        )
 
     return {
+        "enfermedad": enfermedad,
+        "nombre_modelo": preparacion[
+            "nombre_modelo"
+        ],
         "modelo": modelo,
         "train": train,
         "test": test,
         "variables": variables,
         "objetivo": objetivo,
-        "equivalent_sample_size": equivalent_sample_size,
+        "train_subject_ids": preparacion[
+            "train_subject_ids"
+        ],
+        "test_subject_ids": preparacion[
+            "test_subject_ids"
+        ],
+        "semilla_utilizada": preparacion[
+            "semilla_utilizada"
+        ],
+        "proporcion_prueba": preparacion[
+            "proporcion_prueba"
+        ],
+        "equivalent_sample_size": (
+            equivalent_sample_size
+        ),
     }
 
 
-def guardar_modelo_neumonia(resultado: dict) -> None:
+def guardar_modelo(
+    resultado: dict,
+) -> dict:
     """
-    Guarda el modelo entrenado y su configuración.
+    Guarda el modelo entrenado y su archivo
+    de configuración.
     """
 
-    RUTA_MODELO_NEUMONIA.mkdir(
+    enfermedad = resultado[
+        "enfermedad"
+    ]
+
+    ruta_carpeta = obtener_ruta_modelo(
+        enfermedad
+    )
+
+    ruta_modelo = (
+        obtener_ruta_archivo_modelo(
+            enfermedad
+        )
+    )
+
+    ruta_configuracion = (
+        obtener_ruta_configuracion(
+            enfermedad
+        )
+    )
+
+    ruta_carpeta.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    modelo = resultado["modelo"]
-
     joblib.dump(
-        modelo,
-        ARCHIVO_MODELO,
+        resultado["modelo"],
+        ruta_modelo,
     )
 
+    train = resultado["train"]
+    test = resultado["test"]
+    objetivo = resultado["objetivo"]
+
     configuracion = {
-        "nombre": "prosys_neumonia_v1",
+        "nombre": resultado[
+            "nombre_modelo"
+        ],
+        "enfermedad": enfermedad,
         "version": "1.0.0",
-        "objetivo": resultado["objetivo"],
-        "variables": resultado["variables"],
-        "tipo_modelo": "DiscreteBayesianNetwork",
+        "objetivo": objetivo,
+        "variables": resultado[
+            "variables"
+        ],
+        "tipo_modelo": (
+            "DiscreteBayesianNetwork"
+        ),
         "estructura": "Naive Bayes",
         "estimador": "BayesianEstimator",
         "prior": "BDeu",
         "equivalent_sample_size": (
-            resultado["equivalent_sample_size"]
+            resultado[
+                "equivalent_sample_size"
+            ]
         ),
+        "semilla_utilizada": resultado[
+            "semilla_utilizada"
+        ],
+        "proporcion_prueba": resultado[
+            "proporcion_prueba"
+        ],
         "casos_entrenamiento": len(
-            resultado["train"]
+            train
         ),
         "casos_prueba": len(
-            resultado["test"]
+            test
+        ),
+        "pacientes_entrenamiento": len(
+            resultado[
+                "train_subject_ids"
+            ]
+        ),
+        "pacientes_prueba": len(
+            resultado[
+                "test_subject_ids"
+            ]
+        ),
+        "positivos_entrenamiento": int(
+            train[objetivo].sum()
+        ),
+        "positivos_prueba": int(
+            test[objetivo].sum()
+        ),
+        "numero_nodos": len(
+            resultado[
+                "modelo"
+            ].nodes()
+        ),
+        "numero_relaciones": len(
+            resultado[
+                "modelo"
+            ].edges()
+        ),
+        "numero_cpt": len(
+            resultado[
+                "modelo"
+            ].get_cpds()
         ),
         "fecha_entrenamiento": (
             datetime.now().isoformat()
         ),
         "estado": "CANDIDATO",
+        "advertencia": (
+            "Modelo experimental de uso "
+            "académico. No constituye una "
+            "herramienta clínica validada."
+        ),
     }
 
     with open(
-        ARCHIVO_CONFIGURACION,
+        ruta_configuracion,
         "w",
         encoding="utf-8",
     ) as archivo:
@@ -144,44 +319,247 @@ def guardar_modelo_neumonia(resultado: dict) -> None:
             ensure_ascii=False,
         )
 
+    return {
+        "ruta_modelo": ruta_modelo,
+        "ruta_configuracion": (
+            ruta_configuracion
+        ),
+        "configuracion": configuracion,
+    }
 
-if __name__ == "__main__":
-    print("Entrenando modelo bayesiano de neumonía...")
-    print("------------------------------------------")
 
-    resultado = entrenar_modelo_neumonia(
-        equivalent_sample_size=5,
+def entrenar_y_guardar_modelo(
+    enfermedad: str,
+    equivalent_sample_size: int = 5,
+    proporcion_prueba: float = 0.20,
+    semilla: int = 42,
+) -> dict:
+    """
+    Ejecuta el flujo completo para una enfermedad:
+
+    1. Prepara los datos.
+    2. Construye el DAG.
+    3. Aprende las CPT.
+    4. Valida el modelo.
+    5. Guarda el modelo y la configuración.
+    """
+
+    print(
+        f"\nEntrenando modelo: "
+        f"{enfermedad}"
     )
 
-    guardar_modelo_neumonia(resultado)
+    print(
+        "--------------------------------"
+    )
+
+    resultado = entrenar_modelo(
+        enfermedad=enfermedad,
+        equivalent_sample_size=(
+            equivalent_sample_size
+        ),
+        proporcion_prueba=(
+            proporcion_prueba
+        ),
+        semilla=semilla,
+    )
+
+    archivos = guardar_modelo(
+        resultado
+    )
 
     modelo = resultado["modelo"]
-
-    print("Modelo entrenado correctamente.")
-    print(f"Nodos: {list(modelo.nodes())}")
-    print(f"Relaciones: {list(modelo.edges())}")
+    objetivo = resultado["objetivo"]
 
     print(
-        "Número de CPT:",
-        len(modelo.get_cpds()),
+        "Modelo entrenado correctamente."
     )
 
     print(
-        "Modelo válido:",
-        modelo.check_model(),
+        f"Nombre: "
+        f"{resultado['nombre_modelo']}"
+    )
+
+    print(
+        f"Objetivo: {objetivo}"
+    )
+
+    print(
+        f"Nodos: {len(modelo.nodes())}"
+    )
+
+    print(
+        f"Relaciones: "
+        f"{len(modelo.edges())}"
+    )
+
+    print(
+        f"Número de CPT: "
+        f"{len(modelo.get_cpds())}"
+    )
+
+    print(
+        f"Modelo válido: "
+        f"{modelo.check_model()}"
+    )
+
+    print(
+        "Casos de entrenamiento:",
+        len(resultado["train"]),
+    )
+
+    print(
+        "Casos de prueba:",
+        len(resultado["test"]),
+    )
+
+    print(
+        "Positivos en entrenamiento:",
+        int(
+            resultado[
+                "train"
+            ][objetivo].sum()
+        ),
+    )
+
+    print(
+        "Positivos en prueba:",
+        int(
+            resultado[
+                "test"
+            ][objetivo].sum()
+        ),
     )
 
     print(
         "Modelo guardado en:",
-        ARCHIVO_MODELO,
+        archivos["ruta_modelo"],
     )
 
     print(
         "Configuración guardada en:",
-        ARCHIVO_CONFIGURACION,
+        archivos[
+            "ruta_configuracion"
+        ],
     )
 
-    print("\nCPT aprendidas:")
+    return {
+        **resultado,
+        **archivos,
+    }
 
-    for cpt in modelo.get_cpds():
-        print("\n", cpt)
+
+def entrenar_todos_los_modelos(
+    equivalent_sample_size: int = 5,
+    proporcion_prueba: float = 0.20,
+    semilla: int = 42,
+) -> dict:
+    """
+    Entrena y guarda los cuatro modelos
+    definidos en CONFIGURACIONES_MODELOS.
+    """
+
+    resultados = {}
+
+    for enfermedad in (
+        CONFIGURACIONES_MODELOS.keys()
+    ):
+        resultado = (
+            entrenar_y_guardar_modelo(
+                enfermedad=enfermedad,
+                equivalent_sample_size=(
+                    equivalent_sample_size
+                ),
+                proporcion_prueba=(
+                    proporcion_prueba
+                ),
+                semilla=semilla,
+            )
+        )
+
+        resultados[
+            enfermedad
+        ] = resultado
+
+    return resultados
+
+
+# Mantiene compatibilidad con el código
+# anterior específico de neumonía.
+def entrenar_modelo_neumonia(
+    equivalent_sample_size: int = 5,
+) -> dict:
+    """
+    Entrena solamente el modelo de neumonía.
+    """
+
+    return entrenar_modelo(
+        enfermedad="neumonia",
+        equivalent_sample_size=(
+            equivalent_sample_size
+        ),
+        proporcion_prueba=0.20,
+        semilla=42,
+    )
+
+
+def guardar_modelo_neumonia(
+    resultado: dict,
+) -> dict:
+    """
+    Guarda el modelo de neumonía manteniendo
+    compatibilidad con el código anterior.
+    """
+
+    return guardar_modelo(
+        resultado
+    )
+
+
+if __name__ == "__main__":
+    print(
+        "Entrenamiento de modelos "
+        "bayesianos respiratorios"
+    )
+
+    print(
+        "================================"
+    )
+
+    resultados = (
+        entrenar_todos_los_modelos(
+            equivalent_sample_size=5,
+            proporcion_prueba=0.20,
+            semilla=42,
+        )
+    )
+
+    print(
+        "\nResumen del entrenamiento"
+    )
+
+    print(
+        "================================"
+    )
+
+    for enfermedad, resultado in (
+        resultados.items()
+    ):
+        print(
+            f"{enfermedad}: "
+            f"modelo válido = "
+            f"{resultado['modelo'].check_model()} | "
+            f"CPT = "
+            f"{len(resultado['modelo'].get_cpds())}"
+        )
+
+    print(
+        "\nLos cuatro modelos quedaron "
+        "en estado CANDIDATO."
+    )
+
+    print(
+        "Advertencia: los modelos son "
+        "prototipos académicos y aún "
+        "deben ser evaluados."
+    )

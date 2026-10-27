@@ -1,0 +1,33 @@
+{
+    "nombre": "prosys_epoc_v1",
+    "enfermedad": "epoc",
+    "version": "1.0.0",
+    "objetivo": "dx_epoc",
+    "variables": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_epoc"
+    ],
+    "tipo_modelo": "DiscreteBayesianNetwork",
+    "estructura": "Naive Bayes",
+    "estimador": "BayesianEstimator",
+    "prior": "BDeu",
+    "equivalent_sample_size": 5,
+    "semilla_utilizada": 42,
+    "proporcion_prueba": 0.2,
+    "casos_entrenamiento": 170,
+    "casos_prueba": 52,
+    "pacientes_entrenamiento": 51,
+    "pacientes_prueba": 13,
+    "positivos_entrenamiento": 12,
+    "positivos_prueba": 2,
+    "numero_nodos": 7,
+    "numero_relaciones": 6,
+    "numero_cpt": 7,
+    "fecha_entrenamiento": "2026-10-19T19:49:16.955392",
+    "estado": "CANDIDATO",
+    "advertencia": "Modelo experimental de uso académico. No constituye una herramienta clínica validada."
+}
