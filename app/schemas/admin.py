@@ -1,6 +1,7 @@
+from datetime import datetime
 from typing import Literal, Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 
 
 class UsuarioAdminResponse(BaseModel):
@@ -13,7 +14,28 @@ class UsuarioAdminResponse(BaseModel):
     num_dni: Optional[str] = None
     celular: Optional[str] = None
     colegiatura: Optional[str] = None
+    fecha_registro: Optional[datetime] = None
 
 
 class CambiarEstadoRequest(BaseModel):
     estado: Literal["aprobado", "rechazado"]
+
+
+class AuditoriaResponse(BaseModel):
+    id_auditoria: int
+    fecha: datetime
+    accion: str
+    admin_email: Optional[str] = None
+    afectado_email: Optional[str] = None
+    afectado_nombre: Optional[str] = None
+
+
+class RestablecerPasswordRequest(BaseModel):
+    password_temporal: str = Field(min_length=8)
+
+    @field_validator("password_temporal")
+    @classmethod
+    def temporal_max_72_bytes(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("La contraseña es demasiado larga (máximo 72 bytes)")
+        return v
