@@ -50,3 +50,15 @@ class CuentaResponse(BaseModel):
     estado: str
     rol: Optional[str] = None
     nombres: Optional[str] = None
+    apellidos: Optional[str] = None
+
+class CambiarPasswordRequest(BaseModel):
+    password_actual: str
+    password_nueva: str = Field(min_length=8)
+
+    @field_validator("password_nueva")
+    @classmethod
+    def nueva_max_72_bytes(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("La contraseña es demasiado larga (máximo 72 bytes)")
+        return v    

@@ -13,4 +13,8 @@ from app.models.relacion_red import RelacionRed
 from app.models.probabilidad import Probabilidad
 from app.models.cluster_perfil import ClusterPerfil
 from app.models.paciente_cluster import PacienteCluster
+<<<<<<< HEAD
+from app.models.auditoria import Auditoria
+=======
 from app.models.modelo_bayesiano import ModeloBayesiano
+>>>>>>> 20a4f5332cdd17dd5c73bbf7ead32c7add8e148b
