@@ -15,3 +15,4 @@ from app.models.cluster_perfil import ClusterPerfil
 from app.models.paciente_cluster import PacienteCluster
 from app.models.auditoria import Auditoria
 from app.models.modelo_bayesiano import ModeloBayesiano
+
