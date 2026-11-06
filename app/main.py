@@ -16,8 +16,8 @@ from app.routers import pacientes, auth, admin, diagnostico
 app = FastAPI(
     title="ProSys API",
     description=(
-        "Backend del sistema experto respiratorio "
-        "ProSys."
+        "Backend del sistema experto "
+        "respiratorio ProSys."
     ),
     version="1.0.0",
 )
@@ -32,16 +32,25 @@ origenes_permitidos = [
     "https://prosys-frontend.pages.dev",
 ]
 
-frontend_url = os.getenv("FRONTEND_URL")
+frontend_url = os.getenv(
+    "FRONTEND_URL"
+)
 
 if frontend_url:
-    frontend_url = frontend_url.strip().rstrip("/")
+    frontend_url = (
+        frontend_url
+        .strip()
+        .rstrip("/")
+    )
 
     if (
         frontend_url
-        and frontend_url not in origenes_permitidos
+        and frontend_url
+        not in origenes_permitidos
     ):
-        origenes_permitidos.append(frontend_url)
+        origenes_permitidos.append(
+            frontend_url
+        )
 
 
 app.add_middleware(
@@ -53,7 +62,6 @@ app.add_middleware(
 )
 
 # ROUTERS
-
 app.include_router(pacientes.router)
 app.include_router(auth.router)
 app.include_router(admin.router)
@@ -116,7 +124,9 @@ def test_database_connection(
 
         return {
             "estado": "conexion_exitosa",
-            "base_datos": "Supabase PostgreSQL",
+            "base_datos": (
+                "Supabase PostgreSQL"
+            ),
             "version_postgresql": (
                 version_postgresql
             ),
@@ -125,10 +135,11 @@ def test_database_connection(
     except Exception as error:
         raise HTTPException(
             status_code=(
-                status.HTTP_503_SERVICE_UNAVAILABLE
+                status
+                .HTTP_503_SERVICE_UNAVAILABLE
             ),
             detail=(
-                "No fue posible establecer conexión "
-                "con la base de datos."
+                "No fue posible establecer "
+                "conexión con la base de datos."
             ),
         ) from error

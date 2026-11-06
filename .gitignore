@@ -1,6 +1,35 @@
-﻿__pycache__/
-*.pyc
-.venv/
-venv/
+﻿# Variables privadas
 .env
+.env.local
+.env.production
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Cachés de herramientas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Bases locales
 *.db
+*.sqlite
+*.sqlite3
+
+# Registros y temporales
+*.log
+*.tmp
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
