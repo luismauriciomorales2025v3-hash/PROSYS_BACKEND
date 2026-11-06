@@ -10,10 +10,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-#Se importa la ruta configurada
-from app.routers import pacientes, auth, admin
-app = FastAPI(title="Prosys API", version="1.0")
-
+from app.database import get_db
+from app.routers import pacientes, auth, admin, diagnostico
 
 app = FastAPI(
     title="ProSys API",
@@ -54,26 +52,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# ROUTERS
+
 app.include_router(pacientes.router)
 app.include_router(auth.router)
 app.include_router(admin.router)
+app.include_router(diagnostico.router)
 
-# =====================================================
-# ROUTERS
-# =====================================================
-
-app.include_router(
-    pacientes.router
-)
-
-app.include_router(
-    diagnostico.router
-)
-
-
-# =====================================================
 # ENDPOINTS GENERALES
-# =====================================================
 
 @app.get(
     "/",
