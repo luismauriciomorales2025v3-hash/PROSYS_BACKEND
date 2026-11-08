@@ -1,0 +1,42 @@
+﻿name: Mantener backend de Render activo
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Consultar endpoint de salud
+        shell: bash
+        run: |
+          set -e
+
+          URL="https://prosys-backend.onrender.com/health"
+
+          echo "Consultando: $URL"
+
+          codigo_http="$(
+            curl \
+              --silent \
+              --show-error \
+              --location \
+              --retry 2 \
+              --retry-delay 5 \
+              --max-time 90 \
+              --output respuesta.json \
+              --write-out "%{http_code}" \
+              "$URL"
+          )"
+
+          echo "Codigo HTTP: $codigo_http"
+          cat respuesta.json
+
+          if [ "$codigo_http" != "200" ]; then
+            echo "El backend no respondio con HTTP 200."
+            exit 1
+          fi
