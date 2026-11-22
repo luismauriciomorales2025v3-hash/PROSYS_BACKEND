@@ -12,6 +12,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Artefactos locales del clustering
+app/ml_artifacts/
+
 # Cachés de herramientas
 .pytest_cache/
 .mypy_cache/
