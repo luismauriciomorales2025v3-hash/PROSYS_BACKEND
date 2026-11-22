@@ -247,6 +247,7 @@ class PacienteUpdate(BaseModel):
 
 class PacienteResponse(PacienteBase):
     id_paciente: int
+    ultima_consulta: date | None = None
 
     model_config = ConfigDict(
         from_attributes=True,

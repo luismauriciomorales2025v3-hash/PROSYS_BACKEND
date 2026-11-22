@@ -8,6 +8,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY or not SECRET_KEY.strip():
+    raise RuntimeError(
+        "Error de configuración: La variable de entorno SECRET_KEY es obligatoria "
+        "y no está definida en el entorno ni en .env."
+    )
 ALGORITHM = "HS256"
 MINUTOS_EXPIRACION = 60
 

@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import (
     APIRouter,
     Depends,
@@ -5,11 +7,13 @@ from fastapi import (
     Query,
     status,
 )
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import obtener_usuario_actual
 from app.database import get_db
+from app.models.consulta import Consulta
 from app.models.paciente import Paciente
 from app.models.usuario import Usuario
 from app.schemas.paciente import (
@@ -67,7 +71,7 @@ def crear_paciente(
         obtener_usuario_actual
     ),
     db: Session = Depends(get_db),
-) -> Paciente:
+) -> PacienteResponse:
     """
     Registra un paciente y lo vincula
     automáticamente al usuario autenticado.
@@ -125,7 +129,48 @@ def crear_paciente(
             ),
         ) from error
 
-    return nuevo_paciente
+    return _serializar_paciente(nuevo_paciente, None)
+
+
+def _obtener_ultimas_consultas(
+    db: Session,
+    ids_pacientes: list[int],
+) -> dict[int, date]:
+    if not ids_pacientes:
+        return {}
+    filas = (
+        db.query(Consulta.id_paciente, func.max(Consulta.fecha_hora))
+        .filter(Consulta.id_paciente.in_(ids_pacientes))
+        .group_by(Consulta.id_paciente)
+        .all()
+    )
+    resultado: dict[int, date] = {}
+    for id_paciente, fecha_max in filas:
+        if fecha_max is None:
+            continue
+        if isinstance(fecha_max, str):
+            resultado[id_paciente] = date.fromisoformat(fecha_max[:10])
+        elif hasattr(fecha_max, "date"):
+            resultado[id_paciente] = fecha_max.date()
+        else:
+            resultado[id_paciente] = fecha_max
+    return resultado
+
+
+def _serializar_paciente(
+    paciente: Paciente,
+    ultima_consulta: date | None,
+) -> PacienteResponse:
+    return PacienteResponse(
+        id_paciente=paciente.id_paciente,
+        nombres=paciente.nombres,
+        apellidos=paciente.apellidos,
+        num_dni=paciente.num_dni,
+        sexo=paciente.sexo,
+        celular=paciente.celular,
+        fecha_nacim=paciente.fecha_nacim,
+        ultima_consulta=ultima_consulta,
+    )
 
 
 @router.get(
@@ -146,7 +191,7 @@ def listar_pacientes(
         obtener_usuario_actual
     ),
     db: Session = Depends(get_db),
-) -> list[Paciente]:
+) -> list[PacienteResponse]:
     """
     Lista únicamente los pacientes
     pertenecientes al usuario autenticado.
@@ -167,7 +212,14 @@ def listar_pacientes(
         .all()
     )
 
-    return pacientes
+    fechas = _obtener_ultimas_consultas(
+        db=db,
+        ids_pacientes=[p.id_paciente for p in pacientes],
+    )
+    return [
+        _serializar_paciente(p, fechas.get(p.id_paciente))
+        for p in pacientes
+    ]
 
 
 @router.get(
@@ -180,16 +232,18 @@ def obtener_paciente(
         obtener_usuario_actual
     ),
     db: Session = Depends(get_db),
-) -> Paciente:
+) -> PacienteResponse:
     """
     Obtiene un paciente del usuario autenticado.
     """
 
-    return obtener_paciente_del_usuario(
+    paciente = obtener_paciente_del_usuario(
         id_paciente=id_paciente,
         id_usuario=usuario_actual.id_usuario,
         db=db,
     )
+    fechas = _obtener_ultimas_consultas(db=db, ids_pacientes=[paciente.id_paciente])
+    return _serializar_paciente(paciente, fechas.get(paciente.id_paciente))
 @router.put(
     "/{id_paciente}",
     response_model=PacienteResponse,
@@ -277,7 +331,8 @@ def actualizar_paciente(
             ),
         ) from error
 
-    return paciente
+    fechas = _obtener_ultimas_consultas(db=db, ids_pacientes=[paciente.id_paciente])
+    return _serializar_paciente(paciente, fechas.get(paciente.id_paciente))
 @router.delete(
     "/{id_paciente}",
     status_code=status.HTTP_204_NO_CONTENT,
