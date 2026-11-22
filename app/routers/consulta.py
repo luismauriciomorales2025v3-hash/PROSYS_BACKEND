@@ -1,42 +1,482 @@
-from typing import List
+from datetime import date, datetime, timezone
+from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import func, or_
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.core.dependencies import obtener_usuario_actual
 from app.database import get_db
 from app.models.consulta import Consulta
-from app.schemas.consulta import ConsultaCreate, ConsultaResponse
+from app.models.detalle_consulta import DetalleConsulta
+from app.models.diccionario_clinico import DiccionarioClinico
+from app.models.especialista import Especialista
+from app.models.paciente import Paciente
+from app.models.paciente_antecedente import PacienteAntecedente
+from app.models.signos_vitales import SignosVitales
+from app.models.usuario import Usuario
+from app.schemas.consulta import (
+    ConsultaCompletaRequest,
+    ConsultaCompletaResponse,
+    ConsultaHistorialDetalleResponse,
+    ConsultaHistorialItemResponse,
+    ConsultaHistorialListaResponse,
+    EspecialistaResumenHistorial,
+    PacienteResumenHistorial,
+)
 
-router = APIRouter(prefix="/consultas", tags=["Consultas"])
 
-# CREAR
-@router.post("/", response_model=ConsultaResponse, status_code=status.HTTP_201_CREATED)
-def crear_consulta(consulta: ConsultaCreate, db: Session = Depends(get_db)):
-    nueva_consulta = Consulta(**consulta.model_dump())
-    db.add(nueva_consulta)
-    db.commit()
-    db.refresh(nueva_consulta)
-    return nueva_consulta
+router = APIRouter(
+    prefix="/consultas",
+    tags=["Consultas e Historial Clínico"],
+)
 
-# ELIMINAR
-@router.delete("/{id_consulta}", status_code=status.HTTP_204_NO_CONTENT)
-def eliminar_consulta(id_consulta: int, db: Session = Depends(get_db)):
-    consulta_db = (
-        db.query(Consulta).filter(Consulta.id_consulta == id_consulta).first()
+
+def _buscar_o_crear_concepto(
+    db: Session,
+    categoria: str,
+    nombre: str,
+) -> DiccionarioClinico:
+    categoria_limpia = categoria.strip().upper()[:40]
+    nombre_limpio = nombre.strip()[:300]
+
+    concepto = (
+        db.query(DiccionarioClinico)
+        .filter(
+            func.lower(func.trim(DiccionarioClinico.categoria)) == categoria_limpia.lower(),
+            func.lower(func.trim(DiccionarioClinico.nombre)) == nombre_limpio.lower(),
+        )
+        .first()
     )
+    if concepto is not None:
+        return concepto
 
-    if not consulta_db:
+    concepto = DiccionarioClinico(
+        categoria=categoria_limpia,
+        nombre=nombre_limpio,
+    )
+    db.add(concepto)
+    db.flush()
+    return concepto
+
+
+def _extraer_resumen_ranking(resultado_probabilistico: dict[str, Any]) -> tuple[str | None, float | None, str | None]:
+    ranking = resultado_probabilistico.get("ranking_probabilistico") or []
+    version_modelos = resultado_probabilistico.get("version")
+    if isinstance(ranking, list) and len(ranking) > 0 and isinstance(ranking[0], dict):
+        condicion = ranking[0].get("enfermedad")
+        prob_bruta = ranking[0].get("probabilidad_porcentaje")
+        prob = float(prob_bruta) if prob_bruta is not None else None
+        return condicion, prob, version_modelos
+    return None, None, version_modelos
+
+
+@router.post(
+    "/completa",
+    response_model=ConsultaCompletaResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Guardar consulta clínica completa, inferencia y conclusión profesional",
+)
+def crear_consulta_completa(
+    payload: ConsultaCompletaRequest,
+    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    db: Session = Depends(get_db),
+) -> ConsultaCompletaResponse:
+    paciente = (
+        db.query(Paciente)
+        .filter(
+            Paciente.id_paciente == payload.id_paciente,
+            Paciente.id_usuario == usuario_actual.id_usuario,
+        )
+        .first()
+    )
+    if paciente is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"La consulta con id {id_consulta} no existe",
+            detail="El paciente no existe o no pertenece al especialista autenticado.",
         )
 
-    db.delete(consulta_db)
-    db.commit()
-    return None
+    especialista = (
+        db.query(Especialista)
+        .filter(Especialista.id_usuario == usuario_actual.id_usuario)
+        .first()
+    )
+    if especialista is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="La cuenta autenticada no tiene un perfil de especialista asociado.",
+        )
 
-# Listar Parametrizada
-@router.get("/", response_model=List[ConsultaResponse])
-def listar_consultas(salto: int = 0, limite: int = 10, db: Session = Depends(get_db)):
-    consultas = db.query(Consulta).offset(salto).limit(limite).all()
-    return consultas
+    fecha_consulta = payload.fecha_evaluacion or datetime.now(timezone.utc)
+    if fecha_consulta.tzinfo is None:
+        fecha_consulta = fecha_consulta.replace(tzinfo=timezone.utc)
+
+    condicion_ranking, prob_principal, version_modelos = _extraer_resumen_ranking(
+        payload.resultado_probabilistico
+    )
+
+    datos_clinicos_serializados = payload.datos_consulta.model_dump(mode="json")
+    conclusion = payload.conclusion_profesional
+
+    try:
+        nueva_consulta = Consulta(
+            fecha_hora=fecha_consulta,
+            tipo_consulta="evaluacion_bayesiana",
+            id_paciente=paciente.id_paciente,
+            id_especialista=especialista.id_especialista,
+            diagnostico_principal=conclusion.diagnostico_principal,
+            diagnosticos_secundarios=list(conclusion.diagnosticos_secundarios),
+            concordancia=conclusion.concordancia,
+            prioridad=conclusion.prioridad,
+            observaciones=conclusion.observaciones,
+            recomendaciones=conclusion.recomendaciones,
+            condicion_principal_ranking=condicion_ranking,
+            probabilidad_principal=prob_principal,
+            version_modelos=version_modelos,
+            evidencias_modelo=dict(payload.evidencias_modelo),
+            resultado_probabilistico=dict(payload.resultado_probabilistico),
+            datos_clinicos=datos_clinicos_serializados,
+        )
+        db.add(nueva_consulta)
+        db.flush()
+
+        sv = payload.datos_consulta.signos_vitales
+        db.add(
+            SignosVitales(
+                fecha_toma=fecha_consulta.date(),
+                presion_sistolica=sv.presion_sistolica,
+                presion_diastolica=sv.presion_diastolica,
+                glucosa=sv.glucosa,
+                temperatura=sv.temperatura,
+                saturacion_o2=sv.saturacion_o2,
+                frecuencia_cardiaca=sv.frecuencia_cardiaca,
+                frec_respiratoria=sv.frecuencia_respiratoria,
+                id_paciente=paciente.id_paciente,
+                id_especialista=especialista.id_especialista,
+                id_consulta=nueva_consulta.id_consulta,
+            )
+        )
+
+        for sintoma in payload.datos_consulta.sintomas:
+            if not sintoma.presente:
+                continue
+            concepto = _buscar_o_crear_concepto(db, "SINTOMA", sintoma.nombre)
+            db.add(
+                DetalleConsulta(
+                    id_consulta=nueva_consulta.id_consulta,
+                    id_concepto=concepto.id_concepto,
+                    presente=True,
+                    intensidad=sintoma.intensidad,
+                    duracion_dias=sintoma.duracion_dias,
+                    tipo_concepto="SINTOMA",
+                )
+            )
+
+        for enfermedad in payload.datos_consulta.enfermedades:
+            if not enfermedad.seleccionada:
+                continue
+            concepto = _buscar_o_crear_concepto(db, "ENFERMEDAD_CIE10", enfermedad.nombre)
+            db.add(
+                DetalleConsulta(
+                    id_consulta=nueva_consulta.id_consulta,
+                    id_concepto=concepto.id_concepto,
+                    presente=True,
+                    codigo_cie10=enfermedad.codigo,
+                    tipo_concepto="ENFERMEDAD",
+                )
+            )
+
+        ant = payload.datos_consulta.antecedentes
+        mapa_resp = {
+            "Antecedente de neumonía": ant.respiratorios.neumonia,
+            "Antecedente de insuficiencia respiratoria": ant.respiratorios.insuficiencia_respiratoria,
+            "Antecedente de EPOC": ant.respiratorios.epoc,
+            "Antecedente de asma": ant.respiratorios.asma,
+        }
+        for nombre_ant, valor_ant in mapa_resp.items():
+            if valor_ant in ("SI", "NO"):
+                concepto = _buscar_o_crear_concepto(db, "ANTECEDENTE_RESPIRATORIO", nombre_ant)
+                db.add(
+                    PacienteAntecedente(
+                        id_paciente=paciente.id_paciente,
+                        id_concepto=concepto.id_concepto,
+                        id_consulta=nueva_consulta.id_consulta,
+                        fecha_deteccion=fecha_consulta.date(),
+                        estado=valor_ant,
+                        observaciones=f"Registrado en consulta #{nueva_consulta.id_consulta}: {valor_ant}",
+                    )
+                )
+
+        for alergia in ant.alergias:
+            concepto = _buscar_o_crear_concepto(db, "ALERGIA", alergia.agente)
+            db.add(
+                PacienteAntecedente(
+                    id_paciente=paciente.id_paciente,
+                    id_concepto=concepto.id_concepto,
+                    id_consulta=nueva_consulta.id_consulta,
+                    fecha_deteccion=fecha_consulta.date(),
+                    estado="REGISTRADO",
+                    observaciones=f"Tipo: {alergia.tipo} | Severidad: {alergia.severidad}",
+                    metadatos={"tipo": alergia.tipo, "severidad": alergia.severidad},
+                )
+            )
+
+        for cronica in ant.cronicas:
+            concepto = _buscar_o_crear_concepto(db, "ENFERMEDAD_CRONICA", cronica.nombre)
+            db.add(
+                PacienteAntecedente(
+                    id_paciente=paciente.id_paciente,
+                    id_concepto=concepto.id_concepto,
+                    id_consulta=nueva_consulta.id_consulta,
+                    fecha_deteccion=date(cronica.anio, 1, 1) if cronica.anio else None,
+                    estado="REGISTRADO",
+                    observaciones=f"Año diagnóstico: {cronica.anio}" if cronica.anio else None,
+                    metadatos={"anio": cronica.anio} if cronica.anio else None,
+                )
+            )
+
+        for med in ant.medicacion:
+            concepto = _buscar_o_crear_concepto(db, "MEDICACION", med.nombre)
+            db.add(
+                PacienteAntecedente(
+                    id_paciente=paciente.id_paciente,
+                    id_concepto=concepto.id_concepto,
+                    id_consulta=nueva_consulta.id_consulta,
+                    fecha_deteccion=fecha_consulta.date(),
+                    estado="REGISTRADO",
+                    observaciones="Medicación habitual",
+                )
+            )
+
+        db.commit()
+        db.refresh(nueva_consulta)
+
+    except IntegrityError as error:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Conflicto de integridad al registrar la consulta clínica.",
+        ) from error
+
+    except SQLAlchemyError as error:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="No fue posible guardar la consulta en la base de datos.",
+        ) from error
+
+    except Exception as error:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Error inesperado al guardar la consulta clínica.",
+        ) from error
+
+    return ConsultaCompletaResponse(
+        id_consulta=nueva_consulta.id_consulta,
+        mensaje="Consulta guardada correctamente",
+        fecha_hora=nueva_consulta.fecha_hora,
+        id_paciente=nueva_consulta.id_paciente,
+    )
+
+
+def _construir_item_historial(consulta: Consulta, paciente: Paciente) -> ConsultaHistorialItemResponse:
+    return ConsultaHistorialItemResponse(
+        id_consulta=consulta.id_consulta,
+        fecha_hora=consulta.fecha_hora,
+        id_paciente=paciente.id_paciente,
+        paciente_nombre=f"{paciente.nombres} {paciente.apellidos}".strip(),
+        paciente_dni=paciente.num_dni,
+        diagnostico_principal=consulta.diagnostico_principal,
+        condicion_principal_ranking=consulta.condicion_principal_ranking,
+        probabilidad_principal=(
+            float(consulta.probabilidad_principal)
+            if consulta.probabilidad_principal is not None
+            else None
+        ),
+        prioridad=consulta.prioridad,
+        concordancia=consulta.concordancia,
+    )
+
+
+@router.get(
+    "",
+    response_model=ConsultaHistorialListaResponse,
+    summary="Listar historial clínico del especialista autenticado",
+)
+@router.get(
+    "/",
+    response_model=ConsultaHistorialListaResponse,
+    include_in_schema=False,
+)
+def listar_consultas_historial(
+    id_paciente: int | None = Query(default=None, gt=0),
+    fecha_desde: date | None = Query(default=None),
+    fecha_hasta: date | None = Query(default=None),
+    prioridad: str | None = Query(default=None),
+    diagnostico_principal: str | None = Query(default=None),
+    busqueda: str | None = Query(default=None),
+    salto: int = Query(default=0, ge=0),
+    limite: int = Query(default=20, ge=1, le=100),
+    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    db: Session = Depends(get_db),
+) -> ConsultaHistorialListaResponse:
+    consulta_base = (
+        db.query(Consulta, Paciente)
+        .join(Paciente, Consulta.id_paciente == Paciente.id_paciente)
+        .filter(Paciente.id_usuario == usuario_actual.id_usuario)
+    )
+
+    if id_paciente is not None:
+        consulta_base = consulta_base.filter(Consulta.id_paciente == id_paciente)
+    if fecha_desde is not None:
+        consulta_base = consulta_base.filter(func.date(Consulta.fecha_hora) >= fecha_desde)
+    if fecha_hasta is not None:
+        consulta_base = consulta_base.filter(func.date(Consulta.fecha_hora) <= fecha_hasta)
+    if prioridad:
+        consulta_base = consulta_base.filter(Consulta.prioridad == prioridad.strip())
+    if diagnostico_principal:
+        consulta_base = consulta_base.filter(
+            Consulta.diagnostico_principal == diagnostico_principal.strip()
+        )
+    if busqueda and busqueda.strip():
+        patron = f"%{busqueda.strip().lower()}%"
+        consulta_base = consulta_base.filter(
+            or_(
+                func.lower(Paciente.nombres).like(patron),
+                func.lower(Paciente.apellidos).like(patron),
+                func.lower(Paciente.num_dni).like(patron),
+                func.lower(func.coalesce(Consulta.diagnostico_principal, "")).like(patron),
+            )
+        )
+
+    total = consulta_base.count()
+    filas = (
+        consulta_base.order_by(Consulta.fecha_hora.desc(), Consulta.id_consulta.desc())
+        .offset(salto)
+        .limit(limite)
+        .all()
+    )
+
+    return ConsultaHistorialListaResponse(
+        total=total,
+        salto=salto,
+        limite=limite,
+        items=[_construir_item_historial(c, p) for c, p in filas],
+    )
+
+
+@router.get(
+    "/{id_consulta}",
+    response_model=ConsultaHistorialDetalleResponse,
+    summary="Obtener detalle completo de una consulta clínica",
+)
+def obtener_detalle_consulta(
+    id_consulta: int,
+    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    db: Session = Depends(get_db),
+) -> ConsultaHistorialDetalleResponse:
+    fila = (
+        db.query(Consulta, Paciente, Especialista)
+        .join(Paciente, Consulta.id_paciente == Paciente.id_paciente)
+        .join(Especialista, Consulta.id_especialista == Especialista.id_especialista)
+        .filter(
+            Consulta.id_consulta == id_consulta,
+            Paciente.id_usuario == usuario_actual.id_usuario,
+        )
+        .first()
+    )
+
+    if fila is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="La consulta no existe o no pertenece al especialista autenticado.",
+        )
+
+    consulta, paciente, especialista = fila
+    datos_clinicos = consulta.datos_clinicos or {}
+
+    signos_vitales = dict(datos_clinicos.get("signos_vitales") or {})
+    if not signos_vitales and consulta.signos_vitales:
+        sv = consulta.signos_vitales
+        signos_vitales = {
+            "presion_sistolica": sv.presion_sistolica,
+            "presion_diastolica": sv.presion_diastolica,
+            "glucosa": float(sv.glucosa) if sv.glucosa is not None else None,
+            "temperatura": float(sv.temperatura) if sv.temperatura is not None else None,
+            "saturacion_o2": float(sv.saturacion_o2) if sv.saturacion_o2 is not None else None,
+            "frecuencia_cardiaca": sv.frecuencia_cardiaca,
+            "frecuencia_respiratoria": sv.frec_respiratoria,
+        }
+
+    sintomas = list(datos_clinicos.get("sintomas") or [])
+    enfermedades = list(datos_clinicos.get("enfermedades") or [])
+    if not sintomas and not enfermedades and consulta.detalles:
+        for detalle in consulta.detalles:
+            concepto = detalle.concepto
+            nombre = concepto.nombre if concepto else f"Concepto #{detalle.id_concepto}"
+            if detalle.tipo_concepto == "ENFERMEDAD" or (
+                concepto and concepto.categoria == "ENFERMEDAD_CIE10"
+            ):
+                enfermedades.append(
+                    {
+                        "codigo": detalle.codigo_cie10,
+                        "nombre": nombre,
+                        "seleccionada": detalle.presente,
+                    }
+                )
+            else:
+                sintomas.append(
+                    {
+                        "nombre": nombre,
+                        "presente": detalle.presente,
+                        "intensidad": detalle.intensidad,
+                        "duracion_dias": detalle.duracion_dias,
+                    }
+                )
+
+    antecedentes = dict(datos_clinicos.get("antecedentes") or {})
+    if not antecedentes:
+        antecedentes = {
+            "respiratorios": {},
+            "alergias": [],
+            "cronicas": [],
+            "medicacion": [],
+        }
+
+    conclusion_profesional = {
+        "diagnostico_principal": consulta.diagnostico_principal,
+        "diagnosticos_secundarios": list(consulta.diagnosticos_secundarios or []),
+        "concordancia": consulta.concordancia,
+        "prioridad": consulta.prioridad,
+        "observaciones": consulta.observaciones,
+        "recomendaciones": consulta.recomendaciones,
+    }
+
+    return ConsultaHistorialDetalleResponse(
+        id_consulta=consulta.id_consulta,
+        fecha_hora=consulta.fecha_hora,
+        paciente=PacienteResumenHistorial(
+            id_paciente=paciente.id_paciente,
+            nombres=paciente.nombres,
+            apellidos=paciente.apellidos,
+            num_dni=paciente.num_dni,
+            sexo=paciente.sexo,
+            fecha_nacim=paciente.fecha_nacim,
+        ),
+        especialista=EspecialistaResumenHistorial(
+            id_especialista=especialista.id_especialista,
+            nombres=especialista.nombres,
+            apellidos=especialista.apellidos,
+            colegiatura=especialista.colegiatura,
+        ),
+        signos_vitales=signos_vitales,
+        antecedentes=antecedentes,
+        sintomas=sintomas,
+        enfermedades=enfermedades,
+        evidencias_modelo=dict(consulta.evidencias_modelo or {}),
+        resultado_probabilistico=dict(consulta.resultado_probabilistico or {}),
+        conclusion_profesional=conclusion_profesional,
+        version_modelos=consulta.version_modelos,
+    )

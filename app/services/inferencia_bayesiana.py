@@ -1,4 +1,6 @@
+import copy
 import json
+from functools import lru_cache
 from pathlib import Path
 
 import joblib
@@ -94,16 +96,11 @@ def obtener_ruta_metricas(
     )
 
 
-def cargar_archivo_json(
-    ruta_archivo: Path,
+@lru_cache(maxsize=32)
+def _leer_json_cacheado(
+    ruta_texto: str,
 ) -> dict:
-    """
-    Carga un archivo JSON.
-
-    Si el archivo no existe, devuelve
-    un diccionario vacío.
-    """
-
+    ruta_archivo = Path(ruta_texto)
     if not ruta_archivo.exists():
         return {}
 
@@ -115,12 +112,30 @@ def cargar_archivo_json(
         return json.load(archivo)
 
 
+def cargar_archivo_json(
+    ruta_archivo: Path,
+) -> dict:
+    """
+    Carga un archivo JSON usando caché en memoria por proceso.
+
+    Si el archivo no existe, devuelve
+    un diccionario vacío.
+    """
+
+    return copy.deepcopy(
+        _leer_json_cacheado(
+            str(ruta_archivo.resolve())
+        )
+    )
+
+
+@lru_cache(maxsize=8)
 def cargar_modelo(
     enfermedad: str,
 ):
     """
-    Carga y valida el modelo bayesiano
-    de una enfermedad.
+    Carga, valida y cachea en memoria por proceso
+    el modelo bayesiano de una enfermedad.
     """
 
     ruta_modelo = (
@@ -207,6 +222,26 @@ def obtener_estados_validos(
     return list(estados)
 
 
+def _parsear_temperatura_alta(
+    evidencias: dict,
+    valor: object,
+) -> float | None:
+    """
+    Detecta si una temperatura febril (> 38.0 °C) fue
+    convertida a DESCONOCIDO o enviada directamente fuera
+    del rango aprendido por los modelos v1.0.0.
+    """
+    for clave in ("temperatura_original_c", "temperatura_valor_original"):
+        bruto = evidencias.get(clave)
+        if isinstance(bruto, (int, float)) and not isinstance(bruto, bool) and float(bruto) > 38.0:
+            return float(bruto)
+    if isinstance(valor, (int, float)) and not isinstance(valor, bool) and float(valor) > 38.0:
+        return float(valor)
+    if isinstance(valor, str) and valor.strip().startswith(">38"):
+        return 38.1
+    return None
+
+
 def normalizar_evidencias(
     modelo,
     evidencias: dict,
@@ -219,6 +254,9 @@ def normalizar_evidencias(
     Los valores vacíos, None o DESCONOCIDO
     se omiten para permitir inferencia
     bayesiana con evidencia parcial.
+    Si temperatura > 38.0 °C se convierte a DESCONOCIDO,
+    se registra en evidencias_descartadas con su motivo
+    técnico (requiere reentrenamiento posterior del PKL).
 
     Devuelve:
     - evidencias válidas;
@@ -252,6 +290,36 @@ def normalizar_evidencias(
             # otro modelo. No se considera un
             # error para el modelo actual.
             continue
+
+        if variable == "temperatura_cat":
+            temp_alta = _parsear_temperatura_alta(
+                evidencias=evidencias,
+                valor=valor,
+            )
+            if temp_alta is not None and (
+                isinstance(valor, (int, float))
+                or (
+                    isinstance(valor, str)
+                    and valor.strip().upper() in {"DESCONOCIDO", ">38.0", ">38"}
+                )
+            ):
+                estados_temp = obtener_estados_validos(
+                    modelo=modelo,
+                    variable=variable,
+                )
+                evidencias_descartadas.append(
+                    {
+                        "variable": variable,
+                        "valor": f"{temp_alta:.1f} °C -> DESCONOCIDO",
+                        "motivo": (
+                            "Temperatura > 38.0 °C convertida a DESCONOCIDO: "
+                            "el modelo v1.0.0 solo contempla '35.1-36.0' y '36.1-38.0'. "
+                            "Requiere reentrenamiento posterior."
+                        ),
+                        "estados_validos": estados_temp,
+                    }
+                )
+                continue
 
         if valor is None:
             continue
@@ -414,12 +482,49 @@ def inferir_enfermedad(
         )
     )
 
+    comparacion_umbrales = cargar_archivo_json(
+        obtener_ruta_comparacion_umbrales(
+            enfermedad
+        )
+    )
+    f1_mejor_umbral = comparacion_umbrales.get(
+        "mejor_umbral_por_f1",
+        {},
+    ).get("f1_score")
+
     senal_positiva = bool(
         probabilidad_positiva
         >= umbral_experimental
     )
 
-    return {
+    advertencias_modelo: list[str] = []
+    if any(
+        item.get("variable") == "temperatura_cat"
+        and "38.0" in str(item.get("motivo", ""))
+        for item in evidencias_descartadas
+    ):
+        advertencias_modelo.append(
+            "La temperatura > 38.0 °C se convirtió a DESCONOCIDO porque el modelo "
+            "de neumonía v1.0.0 no fue entrenado con esa categoría (requiere reentrenamiento posterior)."
+        )
+
+    advertencia_calibracion: str | None = None
+    if (
+        enfermedad == "asma"
+        and round(umbral_experimental, 4) == 0.05
+        and (
+            f1_mejor_umbral == 0
+            or metricas.get("f1_score") == 0
+        )
+    ):
+        advertencia_calibracion = (
+            "Umbral experimental (5 %) con calibración limitada "
+            "(F1 de referencia = 0.000 en la cohorte de prueba). "
+            "Interpretar cualquier señal positiva con cautela clínica."
+        )
+        advertencias_modelo.append(advertencia_calibracion)
+
+    resultado_modelo = {
         "enfermedad": enfermedad,
         "nombre_modelo": configuracion.get(
             "nombre",
@@ -473,6 +578,7 @@ def inferir_enfermedad(
             "brier_score": metricas.get(
                 "brier_score"
             ),
+            "f1_score": f1_mejor_umbral if f1_mejor_umbral is not None else metricas.get("f1_score"),
             "casos_prueba": metricas.get(
                 "casos_prueba"
             ),
@@ -481,6 +587,13 @@ def inferir_enfermedad(
             ),
         },
     }
+
+    if advertencia_calibracion:
+        resultado_modelo["advertencia_calibracion"] = advertencia_calibracion
+    if advertencias_modelo:
+        resultado_modelo["advertencias_tecnicas"] = advertencias_modelo
+
+    return resultado_modelo
 
 
 def inferir_todas_las_enfermedades(
@@ -495,16 +608,19 @@ def inferir_todas_las_enfermedades(
     """
 
     resultados = {}
+    advertencias_tecnicas: list[str] = []
 
     for enfermedad in (
         CONFIGURACIONES_MODELOS.keys()
     ):
-        resultados[
-            enfermedad
-        ] = inferir_enfermedad(
+        resultado_enfermedad = inferir_enfermedad(
             enfermedad=enfermedad,
             evidencias=evidencias,
         )
+        resultados[enfermedad] = resultado_enfermedad
+        for adv in resultado_enfermedad.get("advertencias_tecnicas", []):
+            if adv not in advertencias_tecnicas:
+                advertencias_tecnicas.append(adv)
 
     ranking = sorted(
         [
@@ -530,7 +646,7 @@ def inferir_todas_las_enfermedades(
         reverse=True,
     )
 
-    return {
+    respuesta = {
         "sistema": (
             "ProSys Respiratorio"
         ),
@@ -552,6 +668,11 @@ def inferir_todas_las_enfermedades(
             "la evaluación de un profesional."
         ),
     }
+
+    if advertencias_tecnicas:
+        respuesta["advertencias_tecnicas"] = advertencias_tecnicas
+
+    return respuesta
 
 
 def inferir_neumonia(
