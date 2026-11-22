@@ -1,0 +1,10 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:59:43.071288+00:00",
+  "conteos_disponibles": false,
+  "motivo_bloqueo": "Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.",
+  "filas_antes_join": null,
+  "filas_despues_join": null,
+  "porcentaje_cobertura_visitas": null,
+  "joins": {}
+}

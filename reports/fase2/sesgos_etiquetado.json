@@ -1,0 +1,13 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:14:25.897110+00:00",
+  "reglas_verificadas": [
+    {
+      "id_regla": "bloqueo_por_ausencia_de_fuente",
+      "severidad": "critica",
+      "descripcion": "Se impidió generar etiquetas falsas o asumir negativos sin tabla diagnóstica.",
+      "filas_afectadas": 222,
+      "control_aplicado": true
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+﻿modelo_id,departamento_afiliado,prestaciones_positivas
+bronquitis_aguda,AMAZONAS,17
+bronquitis_aguda,ANCASH,435
+bronquitis_aguda,APURIMAC,12
+bronquitis_aguda,AREQUIPA,2031
+bronquitis_aguda,AYACUCHO,12
+bronquitis_aguda,CAJAMARCA,403
+bronquitis_aguda,CALLAO,103
+bronquitis_aguda,CUSCO,10
+bronquitis_aguda,DESCONOCIDO,1140
+bronquitis_aguda,HUANCAVELICA,113
+bronquitis_aguda,HUANUCO,441
+bronquitis_aguda,ICA,326
+bronquitis_aguda,JUNIN,636
+bronquitis_aguda,LA LIBERTAD,292
+bronquitis_aguda,LAMBAYEQUE,9366
+bronquitis_aguda,LIMA,98
+bronquitis_aguda,LORETO,5
+bronquitis_aguda,MADRE DE DIOS,42
+bronquitis_aguda,MOQUEGUA,21
+bronquitis_aguda,PASCO,1116
+bronquitis_aguda,PIURA,53
+bronquitis_aguda,PUNO,6
+bronquitis_aguda,SAN MARTIN,53
+bronquitis_aguda,TACNA,15
+bronquitis_aguda,TUMBES,965
+bronquitis_aguda,UCAYALI,12
+laringitis_aguda,AMAZONAS,<5
+laringitis_aguda,ANCASH,79
+laringitis_aguda,APURIMAC,15
+laringitis_aguda,AREQUIPA,764
+laringitis_aguda,AYACUCHO,7
+laringitis_aguda,CAJAMARCA,130
+laringitis_aguda,CALLAO,102
+laringitis_aguda,CUSCO,6
+laringitis_aguda,DESCONOCIDO,744
+laringitis_aguda,HUANCAVELICA,12
+laringitis_aguda,HUANUCO,54
+laringitis_aguda,ICA,247
+laringitis_aguda,JUNIN,258
+laringitis_aguda,LA LIBERTAD,189
+laringitis_aguda,LAMBAYEQUE,7055
+laringitis_aguda,LIMA,44
+laringitis_aguda,LORETO,<5
+laringitis_aguda,MADRE DE DIOS,16
+laringitis_aguda,MOQUEGUA,7
+laringitis_aguda,PASCO,321
+laringitis_aguda,PIURA,23
+laringitis_aguda,PUNO,9
+laringitis_aguda,SAN MARTIN,18
+laringitis_aguda,TACNA,8
+laringitis_aguda,TUMBES,453
+laringitis_aguda,UCAYALI,10
+covid_19,AMAZONAS,<5
+covid_19,ANCASH,5
+covid_19,APURIMAC,<5
+covid_19,AREQUIPA,116
+covid_19,AYACUCHO,<5
+covid_19,CAJAMARCA,<5
+covid_19,CALLAO,6
+covid_19,CUSCO,<5
+covid_19,DESCONOCIDO,167
+covid_19,HUANCAVELICA,<5
+covid_19,HUANUCO,8
+covid_19,ICA,6
+covid_19,JUNIN,26
+covid_19,LA LIBERTAD,222
+covid_19,LAMBAYEQUE,1009
+covid_19,LIMA,<5
+covid_19,MADRE DE DIOS,<5
+covid_19,PASCO,33
+covid_19,PIURA,<5
+covid_19,PUNO,<5
+covid_19,SAN MARTIN,<5
+covid_19,TACNA,5
+covid_19,TUMBES,85
+covid_19,UCAYALI,<5
+fibrosis_pulmonar,AMAZONAS,<5
+fibrosis_pulmonar,ANCASH,13
+fibrosis_pulmonar,APURIMAC,<5
+fibrosis_pulmonar,AREQUIPA,99
+fibrosis_pulmonar,AYACUCHO,<5
+fibrosis_pulmonar,CAJAMARCA,14
+fibrosis_pulmonar,CALLAO,5
+fibrosis_pulmonar,CUSCO,<5
+fibrosis_pulmonar,DESCONOCIDO,40
+fibrosis_pulmonar,HUANCAVELICA,10
+fibrosis_pulmonar,HUANUCO,27
+fibrosis_pulmonar,ICA,11
+fibrosis_pulmonar,JUNIN,28
+fibrosis_pulmonar,LA LIBERTAD,11
+fibrosis_pulmonar,LAMBAYEQUE,870
+fibrosis_pulmonar,LIMA,<5
+fibrosis_pulmonar,MADRE DE DIOS,<5
+fibrosis_pulmonar,MOQUEGUA,5
+fibrosis_pulmonar,PASCO,56
+fibrosis_pulmonar,PIURA,<5
+fibrosis_pulmonar,PUNO,<5
+fibrosis_pulmonar,SAN MARTIN,<5
+fibrosis_pulmonar,TACNA,<5
+fibrosis_pulmonar,TUMBES,60
+cancer_pulmon,ANCASH,21
+cancer_pulmon,APURIMAC,<5
+cancer_pulmon,AREQUIPA,101
+cancer_pulmon,AYACUCHO,<5
+cancer_pulmon,CAJAMARCA,<5
+cancer_pulmon,CALLAO,<5
+cancer_pulmon,DESCONOCIDO,93
+cancer_pulmon,HUANCAVELICA,6
+cancer_pulmon,HUANUCO,<5
+cancer_pulmon,ICA,<5
+cancer_pulmon,JUNIN,81
+cancer_pulmon,LA LIBERTAD,33
+cancer_pulmon,LAMBAYEQUE,1861
+cancer_pulmon,LIMA,<5
+cancer_pulmon,LORETO,<5
+cancer_pulmon,MADRE DE DIOS,16
+cancer_pulmon,PASCO,41
+cancer_pulmon,PUNO,<5
+cancer_pulmon,SAN MARTIN,13
+cancer_pulmon,TUMBES,45
+influenza,ANCASH,6
+influenza,AREQUIPA,60
+influenza,CAJAMARCA,<5
+influenza,CALLAO,<5
+influenza,DESCONOCIDO,40
+influenza,HUANUCO,11
+influenza,ICA,17
+influenza,JUNIN,21
+influenza,LA LIBERTAD,9
+influenza,LAMBAYEQUE,306
+influenza,LIMA,<5
+influenza,MOQUEGUA,<5
+influenza,PASCO,85
+influenza,PIURA,<5
+influenza,TACNA,<5
+influenza,TUMBES,29
+bronquiectasias,ANCASH,9
+bronquiectasias,APURIMAC,<5
+bronquiectasias,AREQUIPA,25
+bronquiectasias,AYACUCHO,<5
+bronquiectasias,CAJAMARCA,<5
+bronquiectasias,CALLAO,<5
+bronquiectasias,DESCONOCIDO,18
+bronquiectasias,HUANCAVELICA,<5
+bronquiectasias,HUANUCO,7
+bronquiectasias,ICA,14
+bronquiectasias,JUNIN,35
+bronquiectasias,LA LIBERTAD,<5
+bronquiectasias,LAMBAYEQUE,408
+bronquiectasias,LIMA,<5
+bronquiectasias,MADRE DE DIOS,<5
+bronquiectasias,MOQUEGUA,<5
+bronquiectasias,PASCO,9
+bronquiectasias,TUMBES,30
+bronquiectasias,UCAYALI,<5
+tuberculosis_pulmonar,ANCASH,<5
+tuberculosis_pulmonar,AREQUIPA,14
+tuberculosis_pulmonar,CALLAO,<5
+tuberculosis_pulmonar,CUSCO,<5
+tuberculosis_pulmonar,DESCONOCIDO,10
+tuberculosis_pulmonar,HUANUCO,8
+tuberculosis_pulmonar,ICA,12
+tuberculosis_pulmonar,JUNIN,9
+tuberculosis_pulmonar,LA LIBERTAD,<5
+tuberculosis_pulmonar,LAMBAYEQUE,233
+tuberculosis_pulmonar,PASCO,10
+tuberculosis_pulmonar,PIURA,<5
+tuberculosis_pulmonar,SAN MARTIN,<5
+tuberculosis_pulmonar,TUMBES,20
+derrame_pleural,ANCASH,6
+derrame_pleural,AREQUIPA,13
+derrame_pleural,AYACUCHO,<5
+derrame_pleural,CAJAMARCA,<5
+derrame_pleural,DESCONOCIDO,14
+derrame_pleural,HUANCAVELICA,<5
+derrame_pleural,HUANUCO,<5
+derrame_pleural,ICA,<5
+derrame_pleural,JUNIN,<5
+derrame_pleural,LAMBAYEQUE,132
+derrame_pleural,MOQUEGUA,<5
+derrame_pleural,PASCO,8
+derrame_pleural,PIURA,<5
+derrame_pleural,TUMBES,7
+embolia_pulmonar,ANCASH,<5
+embolia_pulmonar,AREQUIPA,15
+embolia_pulmonar,CAJAMARCA,<5
+embolia_pulmonar,DESCONOCIDO,10
+embolia_pulmonar,JUNIN,<5
+embolia_pulmonar,LAMBAYEQUE,53
+embolia_pulmonar,PASCO,8
+embolia_pulmonar,PIURA,<5
+embolia_pulmonar,TUMBES,<5
+sdra,CAJAMARCA,<5
+sdra,CUSCO,<5
+sdra,DESCONOCIDO,<5
+sdra,HUANUCO,9
+sdra,LAMBAYEQUE,24
+sdra,LIMA,<5
+sdra,PASCO,<5
+sdra,TUMBES,<5
+sdra,UCAYALI,<5
+paro_respiratorio,JUNIN,<5
+paro_respiratorio,LAMBAYEQUE,<5
+TOTAL_COHORTE,AMAZONAS,1449
+TOTAL_COHORTE,ANCASH,28868
+TOTAL_COHORTE,APURIMAC,2094
+TOTAL_COHORTE,AREQUIPA,127837
+TOTAL_COHORTE,AYACUCHO,2357
+TOTAL_COHORTE,CAJAMARCA,22938
+TOTAL_COHORTE,CALLAO,10946
+TOTAL_COHORTE,CUSCO,1821
+TOTAL_COHORTE,DESCONOCIDO,102663
+TOTAL_COHORTE,HUANCAVELICA,5138
+TOTAL_COHORTE,HUANUCO,21133
+TOTAL_COHORTE,ICA,28805
+TOTAL_COHORTE,JUNIN,65539
+TOTAL_COHORTE,LA LIBERTAD,29002
+TOTAL_COHORTE,LAMBAYEQUE,1225128
+TOTAL_COHORTE,LIMA,8970
+TOTAL_COHORTE,LORETO,423
+TOTAL_COHORTE,MADRE DE DIOS,4634
+TOTAL_COHORTE,MOQUEGUA,2882
+TOTAL_COHORTE,PASCO,65452
+TOTAL_COHORTE,PIURA,5214
+TOTAL_COHORTE,PUNO,2588
+TOTAL_COHORTE,SAN MARTIN,4189
+TOTAL_COHORTE,TACNA,2226
+TOTAL_COHORTE,TUMBES,87331
+TOTAL_COHORTE,UCAYALI,2148

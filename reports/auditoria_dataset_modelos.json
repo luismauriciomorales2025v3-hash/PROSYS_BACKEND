@@ -1,0 +1,5090 @@
+{
+  "fase": "Fase 1",
+  "fecha_generacion_utc": "2026-11-22T06:14:20.273162+00:00",
+  "semilla": 42,
+  "parametros": {
+    "min_positive_patients": 20,
+    "top_n": 10
+  },
+  "dataset": {
+    "ruta_dataset": "app/datasets/procesados/prosys_dataset_final_v1.csv",
+    "nombre_archivo": "prosys_dataset_final_v1.csv",
+    "sha256": "95335605a9d7775a4784c04c5c4d61329d57d5e98166d2b7732705c8811f379f",
+    "tamano_bytes": 46445,
+    "codificacion": "utf-8-sig",
+    "separador": ","
+  },
+  "estructura_dataset": {
+    "total_filas": 222,
+    "total_columnas": 31,
+    "pacientes_unicos": 64,
+    "visitas_unicas": 222,
+    "admisiones_unicas_no_nulas": 171,
+    "columna_paciente": "subject_id",
+    "columna_consulta": "stay_id",
+    "clasificacion_columnas": {
+      "paciente": [
+        "subject_id"
+      ],
+      "temporalidad_o_episodio": [
+        "caso_id",
+        "stay_id",
+        "hadm_id"
+      ],
+      "diagnostico": [
+        "chiefcomplaint",
+        "dx_neumonia",
+        "dx_insuficiencia_respiratoria",
+        "dx_epoc",
+        "dx_asma"
+      ],
+      "codigos_cie10": [],
+      "sintomas": [
+        "tos_cat",
+        "disnea_cat",
+        "fiebre_cat",
+        "dolor_toracico_cat",
+        "tipo_tos",
+        "esfuerzo_respiratorio",
+        "patron_respiratorio",
+        "cantidad_esputo"
+      ],
+      "signos_vitales": [
+        "hipoxia_motivo_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pas_cat"
+      ],
+      "antecedentes": [
+        "tabaquismo",
+        "ant_asma",
+        "ant_epoc",
+        "ant_neumonia",
+        "ant_bronquitis_bronquiolitis",
+        "ant_insuficiencia_respiratoria"
+      ],
+      "edad": [
+        "grupo_edad"
+      ],
+      "sexo_registrado": [
+        "sexo_cat"
+      ],
+      "resultados_clinicos": [],
+      "otras": []
+    }
+  },
+  "diagnosticos_y_codigos": {
+    "columnas_objetivo_binarias": [
+      {
+        "columna": "dx_neumonia",
+        "registros_positivos": 33,
+        "pacientes_positivos_unicos": 24
+      },
+      {
+        "columna": "dx_insuficiencia_respiratoria",
+        "registros_positivos": 26,
+        "pacientes_positivos_unicos": 21
+      },
+      {
+        "columna": "dx_epoc",
+        "registros_positivos": 14,
+        "pacientes_positivos_unicos": 7
+      },
+      {
+        "columna": "dx_asma",
+        "registros_positivos": 13,
+        "pacientes_positivos_unicos": 7
+      }
+    ],
+    "codigos_cie10_unicos": [],
+    "cantidad_codigos_cie10_unicos": 0,
+    "diagnosticos_texto_unicos": [
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain",
+        "frecuencia_registros": 5,
+        "frecuencia_pacientes_unicos": 5
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Chest pain",
+        "frecuencia_registros": 5,
+        "frecuencia_pacientes_unicos": 4
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dyspnea",
+        "frecuencia_registros": 4,
+        "frecuencia_pacientes_unicos": 4
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Altered mental status",
+        "frecuencia_registros": 4,
+        "frecuencia_pacientes_unicos": 4
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "HEAD BLEED",
+        "frecuencia_registros": 3,
+        "frecuencia_pacientes_unicos": 3
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hypotension",
+        "frecuencia_registros": 3,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Cough, Dyspnea",
+        "frecuencia_registros": 3,
+        "frecuencia_pacientes_unicos": 3
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "BRBPR",
+        "frecuencia_registros": 3,
+        "frecuencia_pacientes_unicos": 3
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dyspnea, Transfer",
+        "frecuencia_registros": 3,
+        "frecuencia_pacientes_unicos": 3
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "SI",
+        "frecuencia_registros": 3,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Chest pain, Transfer",
+        "frecuencia_registros": 3,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "UNKNOWN-CC",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abnormal labs",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "SEIZURE",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dizziness",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Wound eval",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, n/v/d",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Psychiatric hold",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, Back pain",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 2
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, N/V",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Epigastric pain",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "R Leg pain, R Leg swelling",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "SHORTNESS OF BREATH",
+        "frecuencia_registros": 2,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "FEVER",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Syncope, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "N/V, Tinnitus",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "SOB/ABNL LABS",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "PE",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Neck pain, Med refill",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Eye pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "LEFT HAND PAINS",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "PICC LINE INFECTION",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "N/V, Hyperglycemia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Presyncope, Weakness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dehydration, Nausea, Rash",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Back pain, Decreased PO intake, R Ear pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "DKA, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "FACIAL DROOP",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Headache, SAH, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Facial numbness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Weakness, Atrial fibrillation, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "s/p cardiac arrest",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "VOMITING BLOOD",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Leg DVT",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abnormal labs, ETOH, Hypotension",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hemodialysis",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Lethargy",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Knee pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, Abdominal distention",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abdominal distention, Abd pain, LETHAGIC",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abdominal distention",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "n/v/d, Abd pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ILI",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "S/P FALL",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Head injury, s/p Fall",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Back pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "HYPERGLYCEMIA",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "RIGHT EAR PAIN/DRAINAGE",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "HYPOTHERMIA",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hypertension",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "DVT, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hematuria",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Urinary retention, Lower abdominal pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dizziness, Weakness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "SOB",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Clogged foley",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Suprapubic pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Weakness, GI bleed",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Weakness, Hypotension",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abnormal CT, LUQ abd pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Anemia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Anemia, Neutropenia, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Depression, Anxiety",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Weakness, Unable to ambulate",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Leg weakness, Abnormal CT",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Rectal pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Tachycardia, Hypoxia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ELEVATED INR",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hematuria, Dysuria",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Eye pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dehydration, Fatigue",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Lower back pain, s/p Fall",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Foot swelling, L Foot pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "EYE EVAL",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dyspnea, Foot swelling",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dyspnea, Productive cough",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Allergic reaction",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Foot pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Leg pain, Wound eval",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "HYPERTENSION",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Urinary retention",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "LEFT EYE SWELLING, REDNESS",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Foot pain, Wound eval",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "B Leg swelling",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Palpitations",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "N/V",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Transfer, Dyspnea",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "PICC EVAL",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Transfer, Abnormal EKG",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Transfer, PE",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Transfer, s/p Fall",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hypoglycemia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ETOH, Hypoglycemia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Head injury, Neck pain, s/p Fall",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ETOH, Hallucinations",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "?INFECTION",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "MVC/INTUBATED TRAUMA",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "T-SPINE FX DISPLACEMENT",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "LEFT HIP FX",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "DIARRHEA,FEVER",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "RESP ARREST",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "LARYNGITIS/SOB WITH TALKING",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "s/p Fall, L Shoulder pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "LETHARGY/SOB",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "S/P ARREST",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "R RIB PAIN",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "R Leg pain, Weakness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "s/p Fall, SDH",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Wound eval, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "DISLODGED ABD TUBE",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "SDH/SAH",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Confusion",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Tachycardia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Chest pain, Jaw pain, L Arm pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ICH",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, Right sided abdominal pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, Diarrhea, Vomiting",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Right sided abdominal pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "RLQ abdominal pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, LEAKING ASCITES",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Chest pain, N/V",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ABDOMINAL MASS, FEVER",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ABD PAIN",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "CAR VS POLE",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "SW",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "RIGHT FOOT INFECTION",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "R Foot pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Coffee ground emesis",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abnormal labs, Hyperglycemia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "R LEG CELLULITIS",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Foot laceration",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Diarrhea, Hypotension",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Arm pain, L Arm swelling",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Arm numbness, L Arm swelling",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "R FOOT ULCER/CELLULITIS",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "R FOOT PAIN",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "N/V, Tachycardia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Leg pain, s/p Fall",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Chest pain, Dizziness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Psychiatric hold, Altered mental status",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Psych eval",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Insomnia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "LOWER EXTREMITY PAIN",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "L Leg pain, Weakness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Toe pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dizziness, Diplopia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hyperglycemia, Overdose",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Transfer, CVA",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Chest pain, Nausea",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Confusion, s/p Fall",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Chest pain, NSTEMI, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Weakness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abd pain, Dysuria",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Fever, Neutropenia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Fatigue, s/p Fall",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Lower back pain",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Assault",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "ETOH, SI",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Syncope",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Abnormal labs, Weakness",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dyspnea, ABNORMAL LAB VALUES",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dyspnea, Hypoxia",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Hematemesis",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Transfer, MVC",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Dyspnea on exertion",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Weakness, Abnormal labs",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "s/p Fall, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "? AORTIC DISECTION",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "Cardiac arrest, Transfer",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      },
+      {
+        "columna": "chiefcomplaint",
+        "valor": "s/p Fall, R Wrist pain, R Wrist injury",
+        "frecuencia_registros": 1,
+        "frecuencia_pacientes_unicos": 1
+      }
+    ],
+    "cantidad_diagnosticos_texto_unicos": 182
+  },
+  "inconsistencias_detectadas": [
+    {
+      "tipo": "ausencia_columna_cie10",
+      "severidad": "alta",
+      "detalle": "El dataset procesado no incluye columna de códigos CIE-10 ni tabla de diagnósticos al alta; solo dispone de 4 banderas binarias 'dx_*' y texto libre 'chiefcomplaint'."
+    },
+    {
+      "tipo": "variantes_mayusculas_minusculas_chiefcomplaint",
+      "severidad": "media",
+      "detalle": "Se detectaron 3 términos en 'chiefcomplaint' con distinta capitalización (ejemplo: [['ABD PAIN', 'Abd pain'], ['HYPERTENSION', 'Hypertension'], ['R FOOT PAIN', 'R Foot pain']])."
+    },
+    {
+      "tipo": "codigos_atipicos_o_abreviaturas_en_texto_libre",
+      "severidad": "media",
+      "detalle": "El campo 'chiefcomplaint' mezcla abreviaturas y tokens atípicos sin normalizar: ['SI', 'UNKNOWN-CC', 'SW', 'PE', 'ILI']."
+    },
+    {
+      "tipo": "ausencia_rango_fiebre_alta_temperatura_cat",
+      "severidad": "baja",
+      "detalle": "La columna 'temperatura_cat' solo registra los estados ['35.1-36.0', '36.1-38.0', 'DESCONOCIDO'] sin categoría explícita para > 38.0 °C."
+    }
+  ],
+  "modelos_evaluados": [
+    {
+      "id_modelo": "neumonia",
+      "nombre": "Neumonía",
+      "nombre_normalizado": "neumonia",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_neumonia",
+      "fuente_etiqueta": "columna_binaria:dx_neumonia",
+      "fuente_etiqueta_confiable": true,
+      "codigos_cie10_referencia": [
+        "J12",
+        "J13",
+        "J14",
+        "J15",
+        "J16",
+        "J18"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J12.9",
+        "J13",
+        "J15.9",
+        "J18.0",
+        "J18.1",
+        "J18.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "neumonia",
+        "neumonía",
+        "pneumonia"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 33,
+      "registros_negativos": 189,
+      "pacientes_positivos_unicos": 24,
+      "pacientes_negativos_unicos": 40,
+      "prevalencia_registros_pct": 14.86,
+      "prevalencia_pacientes_pct": 37.5,
+      "ratio_negativos_por_positivo": 1.67,
+      "clasificacion_capacidad": "EXPLORATORIO",
+      "viabilidad": 69.5,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 13.6,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 11.25,
+        "puntos_calidad_evidencias": 14.65,
+        "puntos_confiabilidad_etiqueta": 10.0,
+        "puntos_particion_paciente": 10.0
+      },
+      "estado": "CANDIDATO",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "Modelo existente preservado con 24 pacientes positivos únicos en el dataset.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "fiebre_cat",
+        "dolor_toracico_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_neumonia"
+      ],
+      "cantidad_variables_utiles": 7,
+      "pct_faltantes_promedio_evidencias": 4.7,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "etiqueta_objetivo_directa",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Es la variable objetivo directa o derivada de la etiqueta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [
+        {
+          "columna": "ant_neumonia",
+          "filas_positivas": 78,
+          "pacientes_positivos_unicos": 17
+        }
+      ],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J16",
+          "J18"
+        ],
+        "subcodigos_cie10": [
+          "J12.9",
+          "J13",
+          "J15.9",
+          "J18.0",
+          "J18.1",
+          "J18.9"
+        ],
+        "sinonimos": [
+          "neumonia",
+          "neumonía",
+          "pneumonia"
+        ],
+        "abreviaciones": [
+          "cap",
+          "nac"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "insuficiencia_respiratoria",
+      "nombre": "Insuficiencia respiratoria",
+      "nombre_normalizado": "insuficiencia_respiratoria",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_insuficiencia_respiratoria",
+      "fuente_etiqueta": "columna_binaria:dx_insuficiencia_respiratoria",
+      "fuente_etiqueta_confiable": true,
+      "codigos_cie10_referencia": [
+        "J96"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J96.0",
+        "J96.00",
+        "J96.01",
+        "J96.1",
+        "J96.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "insuficiencia respiratoria",
+        "respiratory failure"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 26,
+      "registros_negativos": 196,
+      "pacientes_positivos_unicos": 21,
+      "pacientes_negativos_unicos": 43,
+      "prevalencia_registros_pct": 11.71,
+      "prevalencia_pacientes_pct": 32.81,
+      "ratio_negativos_por_positivo": 2.05,
+      "clasificacion_capacidad": "EXPLORATORIO",
+      "viabilidad": 66.9,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 12.4,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 9.84,
+        "puntos_calidad_evidencias": 14.66,
+        "puntos_confiabilidad_etiqueta": 10.0,
+        "puntos_particion_paciente": 10.0
+      },
+      "estado": "CANDIDATO",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "Modelo existente preservado con 21 pacientes positivos únicos en el dataset.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "ant_insuficiencia_respiratoria",
+        "ant_epoc"
+      ],
+      "cantidad_variables_utiles": 7,
+      "pct_faltantes_promedio_evidencias": 4.57,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "etiqueta_objetivo_directa",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Es la variable objetivo directa o derivada de la etiqueta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [
+        {
+          "columna": "ant_insuficiencia_respiratoria",
+          "filas_positivas": 43,
+          "pacientes_positivos_unicos": 12
+        },
+        {
+          "columna": "ant_epoc",
+          "filas_positivas": 38,
+          "pacientes_positivos_unicos": 6
+        }
+      ],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J96"
+        ],
+        "subcodigos_cie10": [
+          "J96.0",
+          "J96.00",
+          "J96.01",
+          "J96.1",
+          "J96.9"
+        ],
+        "sinonimos": [
+          "insuficiencia respiratoria",
+          "respiratory failure"
+        ],
+        "abreviaciones": [
+          "ir",
+          "arf"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "epoc",
+      "nombre": "EPOC",
+      "nombre_normalizado": "epoc",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_epoc",
+      "fuente_etiqueta": "columna_binaria:dx_epoc",
+      "fuente_etiqueta_confiable": true,
+      "codigos_cie10_referencia": [
+        "J44"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J44.0",
+        "J44.1",
+        "J44.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "epoc",
+        "enfermedad pulmonar obstructiva cronica",
+        "copd",
+        "chronic obstructive pulmonary disease"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 14,
+      "registros_negativos": 208,
+      "pacientes_positivos_unicos": 7,
+      "pacientes_negativos_unicos": 57,
+      "prevalencia_registros_pct": 6.31,
+      "prevalencia_pacientes_pct": 10.94,
+      "ratio_negativos_por_positivo": 8.14,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 50.16,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 4.2,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 3.28,
+        "puntos_calidad_evidencias": 12.68,
+        "puntos_confiabilidad_etiqueta": 10.0,
+        "puntos_particion_paciente": 10.0
+      },
+      "estado": "CANDIDATO",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "Modelo heredado ya entrenado (7 pacientes positivos únicos < 20); se conserva sin modificaciones.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_epoc"
+      ],
+      "cantidad_variables_utiles": 6,
+      "pct_faltantes_promedio_evidencias": 16.67,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "etiqueta_objetivo_directa",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Es la variable objetivo directa o derivada de la etiqueta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [
+        {
+          "columna": "ant_epoc",
+          "filas_positivas": 38,
+          "pacientes_positivos_unicos": 6
+        }
+      ],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J44"
+        ],
+        "subcodigos_cie10": [
+          "J44.0",
+          "J44.1",
+          "J44.9"
+        ],
+        "sinonimos": [
+          "epoc",
+          "enfermedad pulmonar obstructiva cronica",
+          "copd",
+          "chronic obstructive pulmonary disease"
+        ],
+        "abreviaciones": [
+          "epoc",
+          "copd"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "asma",
+      "nombre": "Asma",
+      "nombre_normalizado": "asma",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_asma",
+      "fuente_etiqueta": "columna_binaria:dx_asma",
+      "fuente_etiqueta_confiable": true,
+      "codigos_cie10_referencia": [
+        "J45"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J45.2",
+        "J45.3",
+        "J45.4",
+        "J45.5",
+        "J45.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "asma",
+        "asma bronquial",
+        "asthma",
+        "bronchial asthma"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 13,
+      "registros_negativos": 209,
+      "pacientes_positivos_unicos": 7,
+      "pacientes_negativos_unicos": 57,
+      "prevalencia_registros_pct": 5.86,
+      "prevalencia_pacientes_pct": 10.94,
+      "ratio_negativos_por_positivo": 8.14,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 48.84,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 4.2,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 3.28,
+        "puntos_calidad_evidencias": 11.36,
+        "puntos_confiabilidad_etiqueta": 10.0,
+        "puntos_particion_paciente": 10.0
+      },
+      "estado": "CANDIDATO",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "Modelo heredado ya entrenado (7 pacientes positivos únicos < 20); se conserva sin modificaciones.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_asma"
+      ],
+      "cantidad_variables_utiles": 5,
+      "pct_faltantes_promedio_evidencias": 20.0,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "etiqueta_objetivo_directa",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Es la variable objetivo directa o derivada de la etiqueta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [
+        {
+          "columna": "ant_asma",
+          "filas_positivas": 25,
+          "pacientes_positivos_unicos": 8
+        }
+      ],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J45"
+        ],
+        "subcodigos_cie10": [
+          "J45.2",
+          "J45.3",
+          "J45.4",
+          "J45.5",
+          "J45.9"
+        ],
+        "sinonimos": [
+          "asma",
+          "asma bronquial",
+          "asthma",
+          "bronchial asthma"
+        ],
+        "abreviaciones": []
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "embolia_pulmonar",
+      "nombre": "Embolia pulmonar",
+      "nombre_normalizado": "embolia_pulmonar",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_embolia_pulmonar",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "I26"
+      ],
+      "subcodigos_cie10_referencia": [
+        "I26.0",
+        "I26.02",
+        "I26.09",
+        "I26.9",
+        "I26.92",
+        "I26.99"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "embolia pulmonar",
+        "tromboembolismo pulmonar",
+        "tromboembolia pulmonar",
+        "pulmonary embolism"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 23.99,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 13.99,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado. Señales exploratorias no diagnósticas: 2 pac. mencionados en texto libre 'chiefcomplaint' (motivo no confirmado al alta).",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "hipoxia_motivo_cat",
+        "spo2_cat",
+        "rr_cat",
+        "fc_cat",
+        "pas_cat"
+      ],
+      "cantidad_variables_utiles": 9,
+      "pct_faltantes_promedio_evidencias": 13.46,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 2,
+        "pacientes_unicos": 2,
+        "valores": [
+          "PE",
+          "Transfer, PE"
+        ]
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "I26"
+        ],
+        "subcodigos_cie10": [
+          "I26.0",
+          "I26.02",
+          "I26.09",
+          "I26.9",
+          "I26.92",
+          "I26.99"
+        ],
+        "sinonimos": [
+          "embolia pulmonar",
+          "tromboembolismo pulmonar",
+          "tromboembolia pulmonar",
+          "pulmonary embolism"
+        ],
+        "abreviaciones": [
+          "pe",
+          "tep"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "paro_respiratorio",
+      "nombre": "Paro respiratorio",
+      "nombre_normalizado": "paro_respiratorio",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_paro_respiratorio",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "R09.2"
+      ],
+      "subcodigos_cie10_referencia": [
+        "R09.2"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "paro respiratorio",
+        "respiratory arrest"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 23.86,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 13.86,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado. Señales exploratorias no diagnósticas: 1 pac. mencionados en texto libre 'chiefcomplaint' (motivo no confirmado al alta).",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pas_cat"
+      ],
+      "cantidad_variables_utiles": 8,
+      "pct_faltantes_promedio_evidencias": 15.15,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 1,
+        "pacientes_unicos": 1,
+        "valores": [
+          "RESP ARREST"
+        ]
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "R09.2"
+        ],
+        "subcodigos_cie10": [
+          "R09.2"
+        ],
+        "sinonimos": [
+          "paro respiratorio",
+          "respiratory arrest"
+        ],
+        "abreviaciones": [
+          "resp arrest"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "covid_19",
+      "nombre": "COVID-19",
+      "nombre_normalizado": "covid_19",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_covid_19",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "U07.1",
+        "U07.2"
+      ],
+      "subcodigos_cie10_referencia": [
+        "U07.1",
+        "U07.2",
+        "J12.82"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "covid-19",
+        "covid 19",
+        "coronavirus disease 2019",
+        "enfermedad por coronavirus 2019",
+        "sars-cov-2"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 23.53,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 13.53,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "tos_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat"
+      ],
+      "cantidad_variables_utiles": 10,
+      "pct_faltantes_promedio_evidencias": 19.59,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "U07.1",
+          "U07.2"
+        ],
+        "subcodigos_cie10": [
+          "U07.1",
+          "U07.2",
+          "J12.82"
+        ],
+        "sinonimos": [
+          "covid-19",
+          "covid 19",
+          "coronavirus disease 2019",
+          "enfermedad por coronavirus 2019",
+          "sars-cov-2"
+        ],
+        "abreviaciones": [
+          "covid",
+          "sars-cov-2"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "laringitis_aguda",
+      "nombre": "Laringitis aguda",
+      "nombre_normalizado": "laringitis_aguda",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_laringitis_aguda",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "J04"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J04.0",
+        "J04.1",
+        "J04.2"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "laringitis aguda",
+        "acute laryngitis",
+        "laringitis",
+        "laryngitis"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 23.26,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 13.26,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado. Señales exploratorias no diagnósticas: 1 pac. mencionados en texto libre 'chiefcomplaint' (motivo no confirmado al alta).",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "disnea_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat"
+      ],
+      "cantidad_variables_utiles": 8,
+      "pct_faltantes_promedio_evidencias": 23.14,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 1,
+        "pacientes_unicos": 1,
+        "valores": [
+          "LARYNGITIS/SOB WITH TALKING"
+        ]
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J04"
+        ],
+        "subcodigos_cie10": [
+          "J04.0",
+          "J04.1",
+          "J04.2"
+        ],
+        "sinonimos": [
+          "laringitis aguda",
+          "acute laryngitis",
+          "laringitis",
+          "laryngitis"
+        ],
+        "abreviaciones": []
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "influenza",
+      "nombre": "Influenza",
+      "nombre_normalizado": "influenza",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_influenza",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "J09",
+        "J10",
+        "J11"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J09.X1",
+        "J09.X2",
+        "J10.0",
+        "J10.00",
+        "J10.01",
+        "J10.1",
+        "J10.2",
+        "J10.8",
+        "J11.0",
+        "J11.00",
+        "J11.1",
+        "J11.2",
+        "J11.8"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "influenza",
+        "gripe",
+        "flu",
+        "enfermedad similar a la influenza",
+        "influenza-like illness"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.97,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.97,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado. Señales exploratorias no diagnósticas: 1 pac. mencionados en texto libre 'chiefcomplaint' (motivo no confirmado al alta).",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "tos_cat",
+        "tipo_tos",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat"
+      ],
+      "cantidad_variables_utiles": 10,
+      "pct_faltantes_promedio_evidencias": 27.07,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 1,
+        "pacientes_unicos": 1,
+        "valores": [
+          "ILI"
+        ]
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J09",
+          "J10",
+          "J11"
+        ],
+        "subcodigos_cie10": [
+          "J09.X1",
+          "J09.X2",
+          "J10.0",
+          "J10.00",
+          "J10.01",
+          "J10.1",
+          "J10.2",
+          "J10.8",
+          "J11.0",
+          "J11.00",
+          "J11.1",
+          "J11.2",
+          "J11.8"
+        ],
+        "sinonimos": [
+          "influenza",
+          "gripe",
+          "flu",
+          "enfermedad similar a la influenza",
+          "influenza-like illness"
+        ],
+        "abreviaciones": [
+          "ili"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "sdra",
+      "nombre": "Síndrome de dificultad respiratoria aguda",
+      "nombre_normalizado": "sdra",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_sdra",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "J80"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J80"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "sindrome de dificultad respiratoria aguda",
+        "síndrome de dificultad respiratoria aguda",
+        "sindrome de distres respiratorio agudo",
+        "acute respiratory distress syndrome"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.83,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.83,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pas_cat",
+        "esfuerzo_respiratorio",
+        "patron_respiratorio"
+      ],
+      "cantidad_variables_utiles": 10,
+      "pct_faltantes_promedio_evidencias": 28.87,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J80"
+        ],
+        "subcodigos_cie10": [
+          "J80"
+        ],
+        "sinonimos": [
+          "sindrome de dificultad respiratoria aguda",
+          "síndrome de dificultad respiratoria aguda",
+          "sindrome de distres respiratorio agudo",
+          "acute respiratory distress syndrome"
+        ],
+        "abreviaciones": [
+          "sdra",
+          "ards"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "derrame_pleural",
+      "nombre": "Derrame pleural",
+      "nombre_normalizado": "derrame_pleural",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_derrame_pleural",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "J90",
+        "J91"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J90",
+        "J91.0",
+        "J91.8"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "derrame pleural",
+        "pleural effusion",
+        "efusion pleural"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.77,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.77,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "tos_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "esfuerzo_respiratorio"
+      ],
+      "cantidad_variables_utiles": 9,
+      "pct_faltantes_promedio_evidencias": 29.78,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J90",
+          "J91"
+        ],
+        "subcodigos_cie10": [
+          "J90",
+          "J91.0",
+          "J91.8"
+        ],
+        "sinonimos": [
+          "derrame pleural",
+          "pleural effusion",
+          "efusion pleural"
+        ],
+        "abreviaciones": []
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "bronquitis_aguda",
+      "nombre": "Bronquitis aguda",
+      "nombre_normalizado": "bronquitis_aguda",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_bronquitis_aguda",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "J20"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J20.0",
+        "J20.1",
+        "J20.2",
+        "J20.3",
+        "J20.4",
+        "J20.5",
+        "J20.6",
+        "J20.7",
+        "J20.8",
+        "J20.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "bronquitis aguda",
+        "acute bronchitis",
+        "traqueobronquitis aguda",
+        "acute tracheobronchitis"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.65,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.65,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado. Señales exploratorias no diagnósticas: 3 pac. con antecedente previo 'ant_bronquitis_bronquiolitis'.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "tipo_tos",
+        "disnea_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "tabaquismo",
+        "ant_bronquitis_bronquiolitis"
+      ],
+      "cantidad_variables_utiles": 11,
+      "pct_faltantes_promedio_evidencias": 31.37,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [
+        {
+          "columna": "ant_bronquitis_bronquiolitis",
+          "filas_positivas": 20,
+          "pacientes_positivos_unicos": 3
+        }
+      ],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J20"
+        ],
+        "subcodigos_cie10": [
+          "J20.0",
+          "J20.1",
+          "J20.2",
+          "J20.3",
+          "J20.4",
+          "J20.5",
+          "J20.6",
+          "J20.7",
+          "J20.8",
+          "J20.9"
+        ],
+        "sinonimos": [
+          "bronquitis aguda",
+          "acute bronchitis",
+          "traqueobronquitis aguda",
+          "acute tracheobronchitis"
+        ],
+        "abreviaciones": []
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "cancer_pulmon",
+      "nombre": "Cáncer de pulmón",
+      "nombre_normalizado": "cancer_pulmon",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_cancer_pulmon",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "C34"
+      ],
+      "subcodigos_cie10_referencia": [
+        "C34.0",
+        "C34.1",
+        "C34.2",
+        "C34.3",
+        "C34.8",
+        "C34.9",
+        "C34.90",
+        "C34.91",
+        "C34.92"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "cancer de pulmon",
+        "cáncer de pulmón",
+        "neoplasia maligna de pulmon",
+        "lung cancer",
+        "malignant neoplasm of bronchus and lung",
+        "bronchogenic carcinoma"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.58,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.58,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "tabaquismo",
+        "spo2_cat",
+        "rr_cat"
+      ],
+      "cantidad_variables_utiles": 8,
+      "pct_faltantes_promedio_evidencias": 32.32,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "C34"
+        ],
+        "subcodigos_cie10": [
+          "C34.0",
+          "C34.1",
+          "C34.2",
+          "C34.3",
+          "C34.8",
+          "C34.9",
+          "C34.90",
+          "C34.91",
+          "C34.92"
+        ],
+        "sinonimos": [
+          "cancer de pulmon",
+          "cáncer de pulmón",
+          "neoplasia maligna de pulmon",
+          "lung cancer",
+          "malignant neoplasm of bronchus and lung",
+          "bronchogenic carcinoma"
+        ],
+        "abreviaciones": [
+          "nsclc",
+          "sclc"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "bronquiectasias",
+      "nombre": "Bronquiectasias",
+      "nombre_normalizado": "bronquiectasias",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_bronquiectasias",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "J47"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J47.0",
+        "J47.1",
+        "J47.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "bronquiectasias",
+        "bronquiectasia",
+        "bronchiectasis"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.5,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.5,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "tipo_tos",
+        "disnea_cat",
+        "spo2_cat",
+        "rr_cat",
+        "tabaquismo",
+        "ant_neumonia",
+        "ant_bronquitis_bronquiolitis"
+      ],
+      "cantidad_variables_utiles": 10,
+      "pct_faltantes_promedio_evidencias": 33.33,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J47"
+        ],
+        "subcodigos_cie10": [
+          "J47.0",
+          "J47.1",
+          "J47.9"
+        ],
+        "sinonimos": [
+          "bronquiectasias",
+          "bronquiectasia",
+          "bronchiectasis"
+        ],
+        "abreviaciones": []
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "tuberculosis_pulmonar",
+      "nombre": "Tuberculosis pulmonar",
+      "nombre_normalizado": "tuberculosis_pulmonar",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_tuberculosis_pulmonar",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "A15",
+        "A16"
+      ],
+      "subcodigos_cie10_referencia": [
+        "A15.0",
+        "A15.1",
+        "A15.2",
+        "A15.3",
+        "A15.9",
+        "A16.0",
+        "A16.1",
+        "A16.2",
+        "A16.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "tuberculosis pulmonar",
+        "pulmonary tuberculosis",
+        "tuberculosis respiratoria",
+        "respiratory tuberculosis"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.49,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.49,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "tipo_tos",
+        "fiebre_cat",
+        "temperatura_cat",
+        "dolor_toracico_cat",
+        "disnea_cat",
+        "spo2_cat",
+        "tabaquismo"
+      ],
+      "cantidad_variables_utiles": 10,
+      "pct_faltantes_promedio_evidencias": 33.47,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "A15",
+          "A16"
+        ],
+        "subcodigos_cie10": [
+          "A15.0",
+          "A15.1",
+          "A15.2",
+          "A15.3",
+          "A15.9",
+          "A16.0",
+          "A16.1",
+          "A16.2",
+          "A16.9"
+        ],
+        "sinonimos": [
+          "tuberculosis pulmonar",
+          "pulmonary tuberculosis",
+          "tuberculosis respiratoria",
+          "respiratory tuberculosis"
+        ],
+        "abreviaciones": [
+          "tb",
+          "tbc"
+        ]
+      },
+      "reglas_exclusion": []
+    },
+    {
+      "id_modelo": "fibrosis_pulmonar",
+      "nombre": "Fibrosis pulmonar",
+      "nombre_normalizado": "fibrosis_pulmonar",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_fibrosis_pulmonar",
+      "fuente_etiqueta": "sin_columna_diagnostica_confirmada",
+      "fuente_etiqueta_confiable": false,
+      "codigos_cie10_referencia": [
+        "J84"
+      ],
+      "subcodigos_cie10_referencia": [
+        "J84.1",
+        "J84.10",
+        "J84.111",
+        "J84.112",
+        "J84.89",
+        "J84.9"
+      ],
+      "codigos_cie10_encontrados": [],
+      "sinonimos_catalogo": [
+        "fibrosis pulmonar",
+        "pulmonary fibrosis",
+        "fibrosis pulmonar idiopatica",
+        "idiopathic pulmonary fibrosis",
+        "enfermedad pulmonar intersticial",
+        "interstitial lung disease"
+      ],
+      "sinonimos_encontrados": [],
+      "registros_positivos": 0,
+      "registros_negativos": 222,
+      "pacientes_positivos_unicos": 0,
+      "pacientes_negativos_unicos": 64,
+      "prevalencia_registros_pct": 0.0,
+      "prevalencia_pacientes_pct": 0.0,
+      "ratio_negativos_por_positivo": null,
+      "clasificacion_capacidad": "NO ENTRENABLE",
+      "viabilidad": 22.15,
+      "desglose_viabilidad": {
+        "puntos_pacientes_positivos": 0.0,
+        "puntos_pacientes_negativos": 10.0,
+        "puntos_equilibrio_clases": 0.0,
+        "puntos_calidad_evidencias": 12.15,
+        "puntos_confiabilidad_etiqueta": 0.0,
+        "puntos_particion_paciente": 0.0
+      },
+      "estado": "DATOS_INSUFICIENTES",
+      "viable_nuevo_modelo": false,
+      "motivo_estado": "No existe columna diagnóstica confirmada ni códigos CIE-10 para esta enfermedad en el dataset procesado.",
+      "variables_seleccionadas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "tos_cat",
+        "hipoxia_motivo_cat",
+        "spo2_cat",
+        "rr_cat",
+        "esfuerzo_respiratorio",
+        "tabaquismo"
+      ],
+      "cantidad_variables_utiles": 9,
+      "pct_faltantes_promedio_evidencias": 38.04,
+      "variables_permitidas": [
+        {
+          "variable": "grupo_edad",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "sexo_cat",
+          "momento_clinico": "demografia_basal"
+        },
+        {
+          "variable": "tos_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "disnea_cat",
+          "momento_clinico": "triaje_y_valoracion_temprana"
+        },
+        {
+          "variable": "fiebre_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "dolor_toracico_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "hipoxia_motivo_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "tipo_tos",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "esfuerzo_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "patron_respiratorio",
+          "momento_clinico": "valoracion_temprana_24h"
+        },
+        {
+          "variable": "tabaquismo",
+          "momento_clinico": "historia_clinica_admision"
+        },
+        {
+          "variable": "temperatura_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "rr_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "spo2_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "fc_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "pas_cat",
+          "momento_clinico": "triaje_admision"
+        },
+        {
+          "variable": "ant_asma",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_epoc",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_neumonia",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_bronquitis_bronquiolitis",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        },
+        {
+          "variable": "ant_insuficiencia_respiratoria",
+          "momento_clinico": "antecedente_hospitalizacion_previa"
+        }
+      ],
+      "variables_excluidas": [
+        {
+          "variable": "caso_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "subject_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "stay_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "hadm_id",
+          "categoria_exclusion": "identificador_administrativo",
+          "momento_clinico": "registro_administrativo",
+          "motivo": "Identificador administrativo/temporal sin valor clínico causal directo."
+        },
+        {
+          "variable": "chiefcomplaint",
+          "categoria_exclusion": "texto_libre_con_fuga_y_alta_cardinalidad",
+          "momento_clinico": "triaje_admision",
+          "motivo": "Texto libre sin normalizar con alta cardinalidad y acrónimos diagnósticos explícitos (p. ej. 'PE', 'ILI', 'LARYNGITIS'); sus síntomas discretizados ya existen en columnas *_cat."
+        },
+        {
+          "variable": "cantidad_esputo",
+          "categoria_exclusion": "alta_ausencia_semantica",
+          "momento_clinico": "desconocido",
+          "motivo": "Excede el umbral máximo de ausencia semántica/técnica (94.14% > 90.0%)."
+        },
+        {
+          "variable": "dx_neumonia",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_insuficiencia_respiratoria",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_epoc",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        },
+        {
+          "variable": "dx_asma",
+          "categoria_exclusion": "diagnostico_concurrente_cierre",
+          "momento_clinico": "cierre_diagnostico",
+          "motivo": "Diagnóstico del mismo episodio generado al cierre o en paralelo al alta."
+        }
+      ],
+      "menciones_exploratorias_motivo": {
+        "filas": 0,
+        "pacientes_unicos": 0,
+        "valores": []
+      },
+      "antecedentes_relacionados": [],
+      "reglas_inclusion": {
+        "codigos_cie10": [
+          "J84"
+        ],
+        "subcodigos_cie10": [
+          "J84.1",
+          "J84.10",
+          "J84.111",
+          "J84.112",
+          "J84.89",
+          "J84.9"
+        ],
+        "sinonimos": [
+          "fibrosis pulmonar",
+          "pulmonary fibrosis",
+          "fibrosis pulmonar idiopatica",
+          "idiopathic pulmonary fibrosis",
+          "enfermedad pulmonar intersticial",
+          "interstitial lung disease"
+        ],
+        "abreviaciones": [
+          "ipf",
+          "ild"
+        ]
+      },
+      "reglas_exclusion": []
+    }
+  ],
+  "resumen_capacidad": {
+    "total_enfermedades_evaluadas": 16,
+    "modelos_existentes": 4,
+    "modelos_nuevos_viables": 0,
+    "modelos_nuevos_seleccionados": 0,
+    "brecha_para_objetivo_10": 10,
+    "carpetas_nuevas_creadas": [],
+    "ningun_modelo_nuevo_activado": true
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "modelo_id": "derrame_pleural",
+  "estrategia_desbalance": "ponderacion_clases",
+  "recalibrado_prior_real": true,
+  "validacion": {
+    "prevalencia_base": 0.00019221,
+    "prob_media_predicha": 0.00018464,
+    "calibration_intercept": 0.892776,
+    "calibration_slope": 1.105232,
+    "calibration_in_the_large": 0.040181,
+    "ece": 7.57e-06,
+    "ece_cuantil": 8.962e-05,
+    "curva_calibracion": [
+      {
+        "bin": 1,
+        "rango_min": 1e-07,
+        "rango_max": 7.1e-07,
+        "n_pacientes": 9931,
+        "prob_media_predicha": 5e-07,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 2,
+        "rango_min": 7.1e-07,
+        "rango_max": 9.02e-06,
+        "n_pacientes": 11829,
+        "prob_media_predicha": 1.37e-06,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 3,
+        "rango_min": 9.02e-06,
+        "rango_max": 9.897e-05,
+        "n_pacientes": 9822,
+        "prob_media_predicha": 7.474e-05,
+        "frecuencia_observada": 0.00020362
+      },
+      {
+        "bin": 4,
+        "rango_min": 9.897e-05,
+        "rango_max": 0.00012637,
+        "n_pacientes": 11729,
+        "prob_media_predicha": 0.00011107,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 5,
+        "rango_min": 0.00012637,
+        "rango_max": 0.00015515,
+        "n_pacientes": 11304,
+        "prob_media_predicha": 0.00014044,
+        "frecuencia_observada": 0.00026539
+      },
+      {
+        "bin": 6,
+        "rango_min": 0.00015515,
+        "rango_max": 0.00017313,
+        "n_pacientes": 9941,
+        "prob_media_predicha": 0.00016136,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 7,
+        "rango_min": 0.00017313,
+        "rango_max": 0.00021325,
+        "n_pacientes": 9689,
+        "prob_media_predicha": 0.00019418,
+        "frecuencia_observada": 0.00010321
+      },
+      {
+        "bin": 8,
+        "rango_min": 0.00021325,
+        "rango_max": 0.00027766,
+        "n_pacientes": 11647,
+        "prob_media_predicha": 0.0002295,
+        "frecuencia_observada": 0.00017172
+      },
+      {
+        "bin": 9,
+        "rango_min": 0.00027766,
+        "rango_max": 0.00037144,
+        "n_pacientes": 11449,
+        "prob_media_predicha": 0.00029005,
+        "frecuencia_observada": 0.00043672
+      },
+      {
+        "bin": 10,
+        "rango_min": 0.00037144,
+        "rango_max": 0.00315809,
+        "n_pacientes": 11916,
+        "prob_media_predicha": 0.0005915,
+        "frecuencia_observada": 0.00067137
+      }
+    ]
+  },
+  "test": {
+    "prevalencia_base": 0.00018305,
+    "prob_media_predicha": 0.00018484,
+    "calibration_intercept": 2.074763,
+    "calibration_slope": 1.258808,
+    "calibration_in_the_large": -0.009695,
+    "ece": 1.78e-06,
+    "ece_cuantil": 8.335e-05,
+    "ece_ic95": {
+      "ic95_inf": 1.59e-06,
+      "mediana": 2.894e-05,
+      "ic95_sup": 9.86e-05
+    },
+    "curva_calibracion": [
+      {
+        "bin": 1,
+        "rango_min": 1e-07,
+        "rango_max": 7.1e-07,
+        "n_pacientes": 9896,
+        "prob_media_predicha": 5e-07,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 2,
+        "rango_min": 7.1e-07,
+        "rango_max": 9.33e-06,
+        "n_pacientes": 11946,
+        "prob_media_predicha": 1.45e-06,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 3,
+        "rango_min": 9.33e-06,
+        "rango_max": 9.897e-05,
+        "n_pacientes": 9599,
+        "prob_media_predicha": 7.563e-05,
+        "frecuencia_observada": 0.00010418
+      },
+      {
+        "bin": 4,
+        "rango_min": 9.897e-05,
+        "rango_max": 0.00012637,
+        "n_pacientes": 11696,
+        "prob_media_predicha": 0.00011128,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 5,
+        "rango_min": 0.00012637,
+        "rango_max": 0.00015638,
+        "n_pacientes": 11249,
+        "prob_media_predicha": 0.00014044,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "bin": 6,
+        "rango_min": 0.00015638,
+        "rango_max": 0.00017313,
+        "n_pacientes": 10036,
+        "prob_media_predicha": 0.00016148,
+        "frecuencia_observada": 0.00019928
+      },
+      {
+        "bin": 7,
+        "rango_min": 0.00017313,
+        "rango_max": 0.00021325,
+        "n_pacientes": 9673,
+        "prob_media_predicha": 0.00019399,
+        "frecuencia_observada": 0.00031014
+      },
+      {
+        "bin": 8,
+        "rango_min": 0.00021325,
+        "rango_max": 0.00027766,
+        "n_pacientes": 11959,
+        "prob_media_predicha": 0.00022971,
+        "frecuencia_observada": 8.362e-05
+      },
+      {
+        "bin": 9,
+        "rango_min": 0.00027766,
+        "rango_max": 0.00037144,
+        "n_pacientes": 11255,
+        "prob_media_predicha": 0.00028997,
+        "frecuencia_observada": 0.00044425
+      },
+      {
+        "bin": 10,
+        "rango_min": 0.00037144,
+        "rango_max": 0.00315809,
+        "n_pacientes": 11949,
+        "prob_media_predicha": 0.00059061,
+        "frecuencia_observada": 0.00066951
+      }
+    ]
+  }
+}

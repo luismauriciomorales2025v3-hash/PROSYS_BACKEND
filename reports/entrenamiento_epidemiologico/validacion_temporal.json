@@ -1,0 +1,993 @@
+{
+  "bronquitis_aguda": {
+    "modelo_id": "bronquitis_aguda",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 9861,
+        "prevalencia": 0.019876
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 2043,
+        "prevalencia": 0.018218
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 1727,
+        "prevalencia": 0.014378
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.588644,
+        "pr_auc": 0.028197,
+        "brier_score": 0.01794712,
+        "prevalencia": 0.018218
+      },
+      "metricas_test": {
+        "roc_auc": 0.584799,
+        "pr_auc": 0.018985,
+        "ratio_pr_sobre_prevalencia": 1.3204,
+        "brier_score": 0.01424435,
+        "brier_baseline_constante": 0.01417116,
+        "brier_skill_score": -0.005164,
+        "log_loss": 0.07685597,
+        "prevalencia_test": 0.014378,
+        "deriva_prevalencia_relativa_vs_train": 0.7234
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 13926,
+        "prevalencia": 0.022025
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 965,
+        "prevalencia": 0.013197
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 344,
+        "prevalencia": 0.014974
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.625724,
+        "pr_auc": 0.02158,
+        "brier_score": 0.0131756,
+        "prevalencia": 0.013197
+      },
+      "metricas_test": {
+        "roc_auc": 0.636686,
+        "pr_auc": 0.02492,
+        "ratio_pr_sobre_prevalencia": 1.6642,
+        "brier_score": 0.01493396,
+        "brier_baseline_constante": 0.01474988,
+        "brier_skill_score": -0.01248,
+        "log_loss": 0.08239806,
+        "prevalencia_test": 0.014974,
+        "deriva_prevalencia_relativa_vs_train": 0.6799
+      }
+    }
+  },
+  "laringitis_aguda": {
+    "modelo_id": "laringitis_aguda",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 6004,
+        "prevalencia": 0.012102
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 1201,
+        "prevalencia": 0.01071
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 1020,
+        "prevalencia": 0.008492
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.602568,
+        "pr_auc": 0.016291,
+        "brier_score": 0.01062544,
+        "prevalencia": 0.01071
+      },
+      "metricas_test": {
+        "roc_auc": 0.541302,
+        "pr_auc": 0.010037,
+        "ratio_pr_sobre_prevalencia": 1.182,
+        "brier_score": 0.00845744,
+        "brier_baseline_constante": 0.00841975,
+        "brier_skill_score": -0.004476,
+        "log_loss": 0.05183018,
+        "prevalencia_test": 0.008492,
+        "deriva_prevalencia_relativa_vs_train": 0.7017
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 8601,
+        "prevalencia": 0.013603
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 604,
+        "prevalencia": 0.00826
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 242,
+        "prevalencia": 0.010534
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.565872,
+        "pr_auc": 0.011122,
+        "brier_score": 0.00834587,
+        "prevalencia": 0.00826
+      },
+      "metricas_test": {
+        "roc_auc": 0.620297,
+        "pr_auc": 0.018848,
+        "ratio_pr_sobre_prevalencia": 1.7892,
+        "brier_score": 0.01061873,
+        "brier_baseline_constante": 0.01042314,
+        "brier_skill_score": -0.018765,
+        "log_loss": 0.06305902,
+        "prevalencia_test": 0.010534,
+        "deriva_prevalencia_relativa_vs_train": 0.7744
+      }
+    }
+  },
+  "covid_19": {
+    "modelo_id": "covid_19",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 1145,
+        "prevalencia": 0.002308
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 114,
+        "prevalencia": 0.001017
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 105,
+        "prevalencia": 0.000874
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.656957,
+        "pr_auc": 0.001862,
+        "brier_score": 0.00125608,
+        "prevalencia": 0.001017
+      },
+      "metricas_test": {
+        "roc_auc": 0.553765,
+        "pr_auc": 0.001091,
+        "ratio_pr_sobre_prevalencia": 1.2486,
+        "brier_score": 0.00177615,
+        "brier_baseline_constante": 0.0008734,
+        "brier_skill_score": -1.033604,
+        "log_loss": 0.02856353,
+        "prevalencia_test": 0.000874,
+        "deriva_prevalencia_relativa_vs_train": 0.3788
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 1367,
+        "prevalencia": 0.002162
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 51,
+        "prevalencia": 0.000697
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 21,
+        "prevalencia": 0.000914
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.60975,
+        "pr_auc": 0.000957,
+        "brier_score": 0.0008553,
+        "prevalencia": 0.000697
+      },
+      "metricas_test": {
+        "roc_auc": 0.547002,
+        "pr_auc": 0.001275,
+        "ratio_pr_sobre_prevalencia": 1.3948,
+        "brier_score": 0.00111424,
+        "brier_baseline_constante": 0.00091328,
+        "brier_skill_score": -0.220043,
+        "log_loss": 0.00977829,
+        "prevalencia_test": 0.000914,
+        "deriva_prevalencia_relativa_vs_train": 0.4228
+      }
+    }
+  },
+  "fibrosis_pulmonar": {
+    "modelo_id": "fibrosis_pulmonar",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 589,
+        "prevalencia": 0.001187
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 59,
+        "prevalencia": 0.000526
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 143,
+        "prevalencia": 0.001191
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.742374,
+        "pr_auc": 0.002324,
+        "brier_score": 0.00053342,
+        "prevalencia": 0.000526
+      },
+      "metricas_test": {
+        "roc_auc": 0.776075,
+        "pr_auc": 0.004534,
+        "ratio_pr_sobre_prevalencia": 3.8087,
+        "brier_score": 0.00119183,
+        "brier_baseline_constante": 0.00118911,
+        "brier_skill_score": -0.002291,
+        "log_loss": 0.00885419,
+        "prevalencia_test": 0.001191,
+        "deriva_prevalencia_relativa_vs_train": 1.003
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 773,
+        "prevalencia": 0.001223
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 66,
+        "prevalencia": 0.000903
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 13,
+        "prevalencia": 0.000566
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.762266,
+        "pr_auc": 0.002525,
+        "brier_score": 0.00104435,
+        "prevalencia": 0.000903
+      },
+      "metricas_test": {
+        "roc_auc": 0.512931,
+        "pr_auc": 0.00085,
+        "ratio_pr_sobre_prevalencia": 1.5014,
+        "brier_score": 0.00075373,
+        "brier_baseline_constante": 0.00056556,
+        "brier_skill_score": -0.332709,
+        "log_loss": 0.00614768,
+        "prevalencia_test": 0.000566,
+        "deriva_prevalencia_relativa_vs_train": 0.4627
+      }
+    }
+  },
+  "cancer_pulmon": {
+    "modelo_id": "cancer_pulmon",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 347,
+        "prevalencia": 0.000699
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 23,
+        "prevalencia": 0.000205
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 134,
+        "prevalencia": 0.001116
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.870914,
+        "pr_auc": 0.00134,
+        "brier_score": 0.00021028,
+        "prevalencia": 0.000205
+      },
+      "metricas_test": {
+        "roc_auc": 0.810838,
+        "pr_auc": 0.00437,
+        "ratio_pr_sobre_prevalencia": 3.9168,
+        "brier_score": 0.00112571,
+        "brier_baseline_constante": 0.00111435,
+        "brier_skill_score": -0.010189,
+        "log_loss": 0.00840861,
+        "prevalencia_test": 0.001116,
+        "deriva_prevalencia_relativa_vs_train": 1.596
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 435,
+        "prevalencia": 0.000688
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 53,
+        "prevalencia": 0.000725
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 16,
+        "prevalencia": 0.000696
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.82526,
+        "pr_auc": 0.002676,
+        "brier_score": 0.00075229,
+        "prevalencia": 0.000725
+      },
+      "metricas_test": {
+        "roc_auc": 0.847894,
+        "pr_auc": 0.002864,
+        "ratio_pr_sobre_prevalencia": 4.1124,
+        "brier_score": 0.00071839,
+        "brier_baseline_constante": 0.00069598,
+        "brier_skill_score": -0.032196,
+        "log_loss": 0.00638264,
+        "prevalencia_test": 0.000696,
+        "deriva_prevalencia_relativa_vs_train": 1.0123
+      }
+    }
+  },
+  "influenza": {
+    "modelo_id": "influenza",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 402,
+        "prevalencia": 0.00081
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 57,
+        "prevalencia": 0.000508
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 30,
+        "prevalencia": 0.00025
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.535728,
+        "pr_auc": 0.00055,
+        "brier_score": 0.00050869,
+        "prevalencia": 0.000508
+      },
+      "metricas_test": {
+        "roc_auc": 0.602507,
+        "pr_auc": 0.000376,
+        "ratio_pr_sobre_prevalencia": 1.5045,
+        "brier_score": 0.00024999,
+        "brier_baseline_constante": 0.0002497,
+        "brier_skill_score": -0.001183,
+        "log_loss": 0.00248322,
+        "prevalencia_test": 0.00025,
+        "deriva_prevalencia_relativa_vs_train": 0.3083
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 507,
+        "prevalencia": 0.000802
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 18,
+        "prevalencia": 0.000246
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 6,
+        "prevalencia": 0.000261
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.590843,
+        "pr_auc": 0.000329,
+        "brier_score": 0.00024614,
+        "prevalencia": 0.000246
+      },
+      "metricas_test": {
+        "roc_auc": 0.55431,
+        "pr_auc": 0.000343,
+        "ratio_pr_sobre_prevalencia": 1.3144,
+        "brier_score": 0.00026114,
+        "brier_baseline_constante": 0.00026111,
+        "brier_skill_score": -0.000121,
+        "log_loss": 0.00253987,
+        "prevalencia_test": 0.000261,
+        "deriva_prevalencia_relativa_vs_train": 0.3257
+      }
+    }
+  },
+  "bronquiectasias": {
+    "modelo_id": "bronquiectasias",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 281,
+        "prevalencia": 0.000566
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 46,
+        "prevalencia": 0.00041
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 69,
+        "prevalencia": 0.000574
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.745819,
+        "pr_auc": 0.001336,
+        "brier_score": 0.0004099,
+        "prevalencia": 0.00041
+      },
+      "metricas_test": {
+        "roc_auc": 0.779325,
+        "pr_auc": 0.001884,
+        "ratio_pr_sobre_prevalencia": 3.2805,
+        "brier_score": 0.0005737,
+        "brier_baseline_constante": 0.00057412,
+        "brier_skill_score": 0.000738,
+        "log_loss": 0.00456133,
+        "prevalencia_test": 0.000574,
+        "deriva_prevalencia_relativa_vs_train": 1.0149
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 387,
+        "prevalencia": 0.000612
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 33,
+        "prevalencia": 0.000451
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 9,
+        "prevalencia": 0.000392
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.782959,
+        "pr_auc": 0.001773,
+        "brier_score": 0.00045106,
+        "prevalencia": 0.000451
+      },
+      "metricas_test": {
+        "roc_auc": 0.777546,
+        "pr_auc": 0.001394,
+        "ratio_pr_sobre_prevalencia": 3.5581,
+        "brier_score": 0.00039165,
+        "brier_baseline_constante": 0.00039161,
+        "brier_skill_score": -0.00011,
+        "log_loss": 0.00336681,
+        "prevalencia_test": 0.000392,
+        "deriva_prevalencia_relativa_vs_train": 0.6401
+      }
+    }
+  },
+  "tuberculosis_pulmonar": {
+    "modelo_id": "tuberculosis_pulmonar",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 176,
+        "prevalencia": 0.000355
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 28,
+        "prevalencia": 0.00025
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 27,
+        "prevalencia": 0.000225
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.636102,
+        "pr_auc": 0.000394,
+        "brier_score": 0.00025105,
+        "prevalencia": 0.00025
+      },
+      "metricas_test": {
+        "roc_auc": 0.469561,
+        "pr_auc": 0.000224,
+        "ratio_pr_sobre_prevalencia": 0.9966,
+        "brier_score": 0.00022616,
+        "brier_baseline_constante": 0.00022473,
+        "brier_skill_score": -0.006352,
+        "log_loss": 0.00223729,
+        "prevalencia_test": 0.000225,
+        "deriva_prevalencia_relativa_vs_train": 0.6332
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 229,
+        "prevalencia": 0.000362
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 14,
+        "prevalencia": 0.000191
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 4,
+        "prevalencia": 0.000174
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.523515,
+        "pr_auc": 0.000221,
+        "brier_score": 0.00019237,
+        "prevalencia": 0.000191
+      },
+      "metricas_test": {
+        "roc_auc": 0.449519,
+        "pr_auc": 0.00019,
+        "ratio_pr_sobre_prevalencia": 1.0933,
+        "brier_score": 0.00017527,
+        "brier_baseline_constante": 0.00017409,
+        "brier_skill_score": -0.006792,
+        "log_loss": 0.00179412,
+        "prevalencia_test": 0.000174,
+        "deriva_prevalencia_relativa_vs_train": 0.481
+      }
+    }
+  },
+  "derrame_pleural": {
+    "modelo_id": "derrame_pleural",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 87,
+        "prevalencia": 0.000175
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 11,
+        "prevalencia": 9.8e-05
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 17,
+        "prevalencia": 0.000142
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.706361,
+        "pr_auc": 0.00048,
+        "brier_score": 9.811e-05,
+        "prevalencia": 9.8e-05
+      },
+      "metricas_test": {
+        "roc_auc": 0.765412,
+        "pr_auc": 0.000784,
+        "ratio_pr_sobre_prevalencia": 5.5374,
+        "brier_score": 0.00014152,
+        "brier_baseline_constante": 0.00014151,
+        "brier_skill_score": -5.8e-05,
+        "log_loss": 0.00134386,
+        "prevalencia_test": 0.000142,
+        "deriva_prevalencia_relativa_vs_train": 0.8087
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 119,
+        "prevalencia": 0.000188
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 8,
+        "prevalencia": 0.000109
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 0,
+        "prevalencia": 0.0
+      },
+      "estado": "INSUFICIENTE_EN_VENTANA_TEMPORAL",
+      "metricas_test": null
+    }
+  },
+  "embolia_pulmonar": {
+    "modelo_id": "embolia_pulmonar",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 46,
+        "prevalencia": 9.3e-05
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 6,
+        "prevalencia": 5.4e-05
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 6,
+        "prevalencia": 5e-05
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.6818,
+        "pr_auc": 9.5e-05,
+        "brier_score": 5.477e-05,
+        "prevalencia": 5.4e-05
+      },
+      "metricas_test": {
+        "roc_auc": 0.723328,
+        "pr_auc": 0.000109,
+        "ratio_pr_sobre_prevalencia": 2.1911,
+        "brier_score": 5.033e-05,
+        "brier_baseline_constante": 4.995e-05,
+        "brier_skill_score": -0.007714,
+        "log_loss": 0.00060896,
+        "prevalencia_test": 5e-05,
+        "deriva_prevalencia_relativa_vs_train": 0.5371
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 65,
+        "prevalencia": 0.000103
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 4,
+        "prevalencia": 5.5e-05
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 1,
+        "prevalencia": 4.4e-05
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.738293,
+        "pr_auc": 0.000295,
+        "brier_score": 0.00019813,
+        "prevalencia": 5.5e-05
+      },
+      "metricas_test": {
+        "roc_auc": 0.886732,
+        "pr_auc": 0.000362,
+        "ratio_pr_sobre_prevalencia": 8.3145,
+        "brier_score": 0.00023005,
+        "brier_baseline_constante": 4.353e-05,
+        "brier_skill_score": -4.285156,
+        "log_loss": 0.00124373,
+        "prevalencia_test": 4.4e-05,
+        "deriva_prevalencia_relativa_vs_train": 0.4226
+      }
+    }
+  },
+  "sdra": {
+    "modelo_id": "sdra",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 24,
+        "prevalencia": 4.8e-05
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 7,
+        "prevalencia": 6.2e-05
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 4,
+        "prevalencia": 3.3e-05
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.678548,
+        "pr_auc": 0.000168,
+        "brier_score": 6.349e-05,
+        "prevalencia": 6.2e-05
+      },
+      "metricas_test": {
+        "roc_auc": 0.459738,
+        "pr_auc": 5.3e-05,
+        "ratio_pr_sobre_prevalencia": 1.5987,
+        "brier_score": 3.352e-05,
+        "brier_baseline_constante": 3.33e-05,
+        "brier_skill_score": -0.006641,
+        "log_loss": 0.00051788,
+        "prevalencia_test": 3.3e-05,
+        "deriva_prevalencia_relativa_vs_train": 0.6938
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 42,
+        "prevalencia": 6.6e-05
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 1,
+        "prevalencia": 1.4e-05
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 0,
+        "prevalencia": 0.0
+      },
+      "estado": "INSUFICIENTE_EN_VENTANA_TEMPORAL",
+      "metricas_test": null
+    }
+  }
+}

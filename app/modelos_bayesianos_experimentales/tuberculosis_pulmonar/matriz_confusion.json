@@ -1,0 +1,76 @@
+{
+  "modelo_id": "tuberculosis_pulmonar",
+  "nota": "Matrices de confusión sobre partición real de validación y prueba (nunca balanceadas).",
+  "umbral_principal_reportado": "seleccionado",
+  "valor_umbral": 0.000582,
+  "validacion_por_umbral": {
+    "0.50": {
+      "verdaderos_negativos": 109217,
+      "falsos_positivos": 0,
+      "falsos_negativos": 40,
+      "verdaderos_positivos": 0
+    },
+    "mejor_f1": {
+      "verdaderos_negativos": 93664,
+      "falsos_positivos": 15553,
+      "falsos_negativos": 31,
+      "verdaderos_positivos": 9
+    },
+    "youden": {
+      "verdaderos_negativos": 29977,
+      "falsos_positivos": 79240,
+      "falsos_negativos": 4,
+      "verdaderos_positivos": 36
+    },
+    "orientado_sensibilidad": {
+      "verdaderos_negativos": 29977,
+      "falsos_positivos": 79240,
+      "falsos_negativos": 4,
+      "verdaderos_positivos": 36
+    },
+    "orientado_especificidad": {
+      "verdaderos_negativos": 109154,
+      "falsos_positivos": 63,
+      "falsos_negativos": 40,
+      "verdaderos_positivos": 0
+    }
+  },
+  "test_por_umbral": {
+    "0.50": {
+      "verdaderos_negativos": 109219,
+      "falsos_positivos": 0,
+      "falsos_negativos": 39,
+      "verdaderos_positivos": 0
+    },
+    "mejor_f1": {
+      "verdaderos_negativos": 93813,
+      "falsos_positivos": 15406,
+      "falsos_negativos": 30,
+      "verdaderos_positivos": 9
+    },
+    "youden": {
+      "verdaderos_negativos": 29814,
+      "falsos_positivos": 79405,
+      "falsos_negativos": 8,
+      "verdaderos_positivos": 31
+    },
+    "orientado_sensibilidad": {
+      "verdaderos_negativos": 29814,
+      "falsos_positivos": 79405,
+      "falsos_negativos": 8,
+      "verdaderos_positivos": 31
+    },
+    "orientado_especificidad": {
+      "verdaderos_negativos": 109163,
+      "falsos_positivos": 56,
+      "falsos_negativos": 39,
+      "verdaderos_positivos": 0
+    },
+    "seleccionado": {
+      "verdaderos_negativos": 93813,
+      "falsos_positivos": 15406,
+      "falsos_negativos": 30,
+      "verdaderos_positivos": 9
+    }
+  }
+}
