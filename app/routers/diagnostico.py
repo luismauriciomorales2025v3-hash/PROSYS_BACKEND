@@ -1,7 +1,9 @@
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
+from app.core.dependencies import obtener_usuario_actual
+from app.models.usuario import Usuario
 from app.schemas.diagnostico import (
     SolicitudInferencia,
 )
@@ -31,6 +33,7 @@ router = APIRouter(
 )
 def inferir_diagnostico(
     solicitud: SolicitudInferencia,
+    usuario_actual: Usuario = Depends(obtener_usuario_actual),
 ) -> dict[str, Any]:
     """
     Ejecuta la inferencia probabilística
