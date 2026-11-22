@@ -1,0 +1,46 @@
+{
+  "modelo_id": "tuberculosis_pulmonar",
+  "nombre": "Tuberculosis pulmonar",
+  "grupo_obligatorio": "MODELOS_EXPERIMENTALES_CON_DATOS_REALES",
+  "estado": "EXPERIMENTAL_LIMITADO",
+  "uso_clinico": false,
+  "uso_epidemiologico": "experimental",
+  "mostrar_en_ranking_operativo": false,
+  "ranking": false,
+  "solo_administrador": true,
+  "validacion_clinica": false,
+  "objetivo": "dx_tuberculosis_pulmonar",
+  "regla_cie10": "Prefijos CIE-10 A15, A16",
+  "variables_entrada": [
+    "grupo_edad",
+    "sexo",
+    "mes"
+  ],
+  "estructura_red": "estructura_restringida",
+  "estimador_cpd": "bdeu_ess100",
+  "manejo_desbalance": "submuestreo_controlado",
+  "umbral_aplicado": 0.000582,
+  "tipo_umbral": "UMBRAL_EPIDEMIOLOGICO_EXPERIMENTAL",
+  "resumen_test": {
+    "n_pacientes": 109258,
+    "positivos": 39,
+    "prevalencia_base": 0.00035695,
+    "roc_auc": 0.554209,
+    "pr_auc": 0.000438,
+    "brier_score": 0.00035682,
+    "brier_baseline": 0.00035683,
+    "ece": 7.162e-05
+  },
+  "evaluacion_criterios": null,
+  "limitaciones": [
+    "Modelo epidemiológico basado únicamente en variables demográficas/temporales administrativas de SUSALUD (grupo_edad, sexo, mes).",
+    "No contiene síntomas ni signos vitales clínicos; NO constituye validación clínica ni herramienta diagnóstica individual.",
+    "Se excluyeron variables con deriva numérica TEDEF en diciembre (tipo_afiliacion, tipo_cobertura, subtipo_cobertura, tipo_profesional).",
+    "Alta concentración geográfica histórica de la fuente en Lambayeque; el modelo principal excluye departamento_afiliado.",
+    "El lote de diciembre corresponde a fecha de publicación TEDEF y contiene atenciones prestadas hasta noviembre 2025.",
+    "Concentración excesiva de positivos en Lambayeque (64.1% en test).",
+    "Diferencia interdepartamental marcada en discriminación (ROC-AUC Lambayeque=0.504318 vs Otros=0.63682).",
+    "Estado experimental limitado; restringido exclusivamente a análisis administrativo exploratorio."
+  ],
+  "advertencia_obligatoria": "Modelo probabilístico epidemiológico/administrativo SUSALUD 2025. No apto para diagnóstico clínico individual."
+}

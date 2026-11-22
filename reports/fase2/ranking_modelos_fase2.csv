@@ -1,0 +1,17 @@
+﻿posicion,modelo_id,nombre,codigos_cie10_confirmatorios,pacientes_positivos_unicos,pacientes_negativos_unicos,desconocidos_registros,cobertura_diagnostica_pct,prevalencia_pct,viabilidad,estado,viable_nuevo_modelo
+1,bronquitis_aguda,Bronquitis aguda,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+2,influenza,Influenza,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+3,covid_19,COVID-19,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+4,tuberculosis_pulmonar,Tuberculosis pulmonar,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+5,bronquiectasias,Bronquiectasias,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+6,derrame_pleural,Derrame pleural,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+7,fibrosis_pulmonar,Fibrosis pulmonar,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+8,embolia_pulmonar,Embolia pulmonar,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+9,cancer_pulmon,Cáncer de pulmón,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+10,sdra,Síndrome de dificultad respiratoria aguda,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+11,laringitis_aguda,Laringitis aguda,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+12,paro_respiratorio,Paro respiratorio,[],0,0,0,0.0,0.0,0.0,BLOQUEADO_POR_FUENTE,False
+13,neumonia,Neumonía,[],0,0,0,0.0,0.0,0.0,PRESERVADO_FASE1,False
+14,insuficiencia_respiratoria,Insuficiencia respiratoria,[],0,0,0,0.0,0.0,0.0,PRESERVADO_FASE1,False
+15,epoc,EPOC,[],0,0,0,0.0,0.0,0.0,PRESERVADO_FASE1,False
+16,asma,Asma,[],0,0,0,0.0,0.0,0.0,PRESERVADO_FASE1,False

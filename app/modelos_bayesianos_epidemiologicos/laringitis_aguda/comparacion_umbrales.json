@@ -1,0 +1,220 @@
+{
+  "modelo_id": "laringitis_aguda",
+  "nota": "Selección realizada exclusivamente sobre conjunto de validación (nunca sobre test).",
+  "tipo_umbral": "UMBRAL_EPIDEMIOLOGICO_EXPERIMENTAL",
+  "criterio_seleccion": "mejor_f1_validacion",
+  "umbral_seleccionado": 0.038825,
+  "validacion": {
+    "0.50": {
+      "umbral": 0.5,
+      "matriz_confusion": {
+        "verdaderos_negativos": 107788,
+        "falsos_positivos": 0,
+        "falsos_negativos": 1469,
+        "verdaderos_positivos": 0
+      },
+      "sensibilidad": 0.0,
+      "especificidad": 1.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "vpn": 0.986555,
+      "balanced_accuracy": 0.5,
+      "mcc": 0.0,
+      "accuracy": 0.986555,
+      "youden": 0.0,
+      "positivos_predichos": 0
+    },
+    "mejor_f1": {
+      "umbral": 0.038825,
+      "matriz_confusion": {
+        "verdaderos_negativos": 104857,
+        "falsos_positivos": 2931,
+        "falsos_negativos": 1332,
+        "verdaderos_positivos": 137
+      },
+      "sensibilidad": 0.093261,
+      "especificidad": 0.972808,
+      "precision": 0.044654,
+      "f1": 0.060392,
+      "vpn": 0.987456,
+      "balanced_accuracy": 0.533034,
+      "mcc": 0.04606,
+      "accuracy": 0.960982,
+      "youden": 0.066068,
+      "positivos_predichos": 3068
+    },
+    "youden": {
+      "umbral": 0.012662,
+      "matriz_confusion": {
+        "verdaderos_negativos": 69091,
+        "falsos_positivos": 38697,
+        "falsos_negativos": 575,
+        "verdaderos_positivos": 894
+      },
+      "sensibilidad": 0.608577,
+      "especificidad": 0.64099,
+      "precision": 0.022581,
+      "f1": 0.043546,
+      "vpn": 0.991746,
+      "balanced_accuracy": 0.624783,
+      "mcc": 0.059796,
+      "accuracy": 0.640554,
+      "youden": 0.249567,
+      "positivos_predichos": 39591
+    },
+    "orientado_sensibilidad": {
+      "umbral": 0.01183,
+      "matriz_confusion": {
+        "verdaderos_negativos": 54775,
+        "falsos_positivos": 53013,
+        "falsos_negativos": 397,
+        "verdaderos_positivos": 1072
+      },
+      "sensibilidad": 0.729748,
+      "especificidad": 0.508173,
+      "precision": 0.019821,
+      "f1": 0.038593,
+      "vpn": 0.992804,
+      "balanced_accuracy": 0.618961,
+      "mcc": 0.054807,
+      "accuracy": 0.511153,
+      "youden": 0.237922,
+      "positivos_predichos": 54085
+    },
+    "orientado_especificidad": {
+      "umbral": 0.024686,
+      "matriz_confusion": {
+        "verdaderos_negativos": 97219,
+        "falsos_positivos": 10569,
+        "falsos_negativos": 1105,
+        "verdaderos_positivos": 364
+      },
+      "sensibilidad": 0.247788,
+      "especificidad": 0.901946,
+      "precision": 0.033294,
+      "f1": 0.0587,
+      "vpn": 0.988762,
+      "balanced_accuracy": 0.574867,
+      "mcc": 0.057467,
+      "accuracy": 0.893151,
+      "youden": 0.149734,
+      "positivos_predichos": 10933
+    }
+  },
+  "test_evaluado_con_umbrales_de_validacion": {
+    "0.50": {
+      "umbral": 0.5,
+      "matriz_confusion": {
+        "verdaderos_negativos": 107788,
+        "falsos_positivos": 0,
+        "falsos_negativos": 1470,
+        "verdaderos_positivos": 0
+      },
+      "sensibilidad": 0.0,
+      "especificidad": 1.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "vpn": 0.986546,
+      "balanced_accuracy": 0.5,
+      "mcc": 0.0,
+      "accuracy": 0.986546,
+      "youden": 0.0,
+      "positivos_predichos": 0
+    },
+    "mejor_f1": {
+      "umbral": 0.038825,
+      "matriz_confusion": {
+        "verdaderos_negativos": 104806,
+        "falsos_positivos": 2982,
+        "falsos_negativos": 1340,
+        "verdaderos_positivos": 130
+      },
+      "sensibilidad": 0.088435,
+      "especificidad": 0.972335,
+      "precision": 0.041774,
+      "f1": 0.056744,
+      "vpn": 0.987376,
+      "balanced_accuracy": 0.530385,
+      "mcc": 0.042088,
+      "accuracy": 0.960442,
+      "youden": 0.06077,
+      "positivos_predichos": 3112
+    },
+    "youden": {
+      "umbral": 0.012662,
+      "matriz_confusion": {
+        "verdaderos_negativos": 69233,
+        "falsos_positivos": 38555,
+        "falsos_negativos": 590,
+        "verdaderos_positivos": 880
+      },
+      "sensibilidad": 0.598639,
+      "especificidad": 0.642307,
+      "precision": 0.022315,
+      "f1": 0.043027,
+      "vpn": 0.99155,
+      "balanced_accuracy": 0.620473,
+      "mcc": 0.0578,
+      "accuracy": 0.64172,
+      "youden": 0.240947,
+      "positivos_predichos": 39435
+    },
+    "orientado_sensibilidad": {
+      "umbral": 0.01183,
+      "matriz_confusion": {
+        "verdaderos_negativos": 54644,
+        "falsos_positivos": 53144,
+        "falsos_negativos": 423,
+        "verdaderos_positivos": 1047
+      },
+      "sensibilidad": 0.712245,
+      "especificidad": 0.506958,
+      "precision": 0.019321,
+      "f1": 0.037621,
+      "vpn": 0.992318,
+      "balanced_accuracy": 0.609602,
+      "mcc": 0.05051,
+      "accuracy": 0.50972,
+      "youden": 0.219203,
+      "positivos_predichos": 54191
+    },
+    "orientado_especificidad": {
+      "umbral": 0.024686,
+      "matriz_confusion": {
+        "verdaderos_negativos": 97178,
+        "falsos_positivos": 10610,
+        "falsos_negativos": 1136,
+        "verdaderos_positivos": 334
+      },
+      "sensibilidad": 0.227211,
+      "especificidad": 0.901566,
+      "precision": 0.030519,
+      "f1": 0.05381,
+      "vpn": 0.988445,
+      "balanced_accuracy": 0.564388,
+      "mcc": 0.049418,
+      "accuracy": 0.892493,
+      "youden": 0.128777,
+      "positivos_predichos": 10944
+    },
+    "seleccionado": {
+      "umbral": 0.038825,
+      "matriz_confusion": {
+        "verdaderos_negativos": 104806,
+        "falsos_positivos": 2982,
+        "falsos_negativos": 1340,
+        "verdaderos_positivos": 130
+      },
+      "sensibilidad": 0.088435,
+      "especificidad": 0.972335,
+      "precision": 0.041774,
+      "f1": 0.056744,
+      "vpn": 0.987376,
+      "balanced_accuracy": 0.530385,
+      "mcc": 0.042088,
+      "accuracy": 0.960442,
+      "youden": 0.06077,
+      "positivos_predichos": 3112
+    }
+  }
+}

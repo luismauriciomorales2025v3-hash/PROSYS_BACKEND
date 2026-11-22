@@ -1,0 +1,1461 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:59:43.071288+00:00",
+  "conteos_disponibles": false,
+  "motivo_bloqueo": "Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.",
+  "variables": [],
+  "matriz_disponibilidad_variables": [
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "esputo_motivo_cat",
+      "variable_clave": "esputo_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "fiebre_cat",
+      "variable_clave": "fiebre_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "temperatura_cat",
+      "variable_clave": "temperatura_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign (v2)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "ant_bronquitis_bronquiolitis",
+      "variable_clave": "ant_bronquitis_bronquiolitis",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "admissions+diagnoses_icd(<intime)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "tipo de tos",
+      "variable_clave": "tipo_tos",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/chartevents / notas clínicas",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "bronquitis_aguda",
+      "variable": "tabaquismo",
+      "variable_clave": "tabaquismo",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/omr / discharge notes / chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "fiebre_cat",
+      "variable_clave": "fiebre_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "temperatura_cat",
+      "variable_clave": "temperatura_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign (v2)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "fc_cat",
+      "variable_clave": "fc_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "pruebas moleculares",
+      "variable_clave": "pruebas_moleculares",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents / microbiologyevents (PCR/NAAT)",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "influenza",
+      "variable": "tipo de tos",
+      "variable_clave": "tipo_tos",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/chartevents / notas clínicas",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "fiebre_cat",
+      "variable_clave": "fiebre_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "temperatura_cat",
+      "variable_clave": "temperatura_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign (v2)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "hipoxia_motivo_cat",
+      "variable_clave": "hipoxia_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "fc_cat",
+      "variable_clave": "fc_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "pruebas moleculares",
+      "variable_clave": "pruebas_moleculares",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents / microbiologyevents (PCR/NAAT)",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "covid_19",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "esputo_motivo_cat",
+      "variable_clave": "esputo_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "fiebre_cat",
+      "variable_clave": "fiebre_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "temperatura_cat",
+      "variable_clave": "temperatura_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign (v2)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "dolor_toracico_cat",
+      "variable_clave": "dolor_toracico_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "resultados microbiológicos",
+      "variable_clave": "resultados_microbiologicos",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/microbiologyevents.csv.gz",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "tuberculosis_pulmonar",
+      "variable": "pruebas moleculares",
+      "variable_clave": "pruebas_moleculares",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents / microbiologyevents (PCR/NAAT)",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "esputo_motivo_cat",
+      "variable_clave": "esputo_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "ant_neumonia",
+      "variable_clave": "ant_neumonia",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "admissions+diagnoses_icd(<intime)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "ant_bronquitis_bronquiolitis",
+      "variable_clave": "ant_bronquitis_bronquiolitis",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "admissions+diagnoses_icd(<intime)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "tipo de tos",
+      "variable_clave": "tipo_tos",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/chartevents / notas clínicas",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "bronquiectasias",
+      "variable": "resultados microbiológicos",
+      "variable_clave": "resultados_microbiologicos",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/microbiologyevents.csv.gz",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "dolor_toracico_cat",
+      "variable_clave": "dolor_toracico_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "fc_cat",
+      "variable_clave": "fc_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "derrame_pleural",
+      "variable": "esfuerzo respiratorio",
+      "variable_clave": "esfuerzo_respiratorio",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "hipoxia_motivo_cat",
+      "variable_clave": "hipoxia_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "pruebas funcionales pulmonares",
+      "variable_clave": "pruebas_funcionales_pulmonares",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "PFT / notas ambulatorias",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "esfuerzo respiratorio",
+      "variable_clave": "esfuerzo_respiratorio",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "fibrosis_pulmonar",
+      "variable": "tabaquismo",
+      "variable_clave": "tabaquismo",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/omr / discharge notes / chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "dolor_toracico_cat",
+      "variable_clave": "dolor_toracico_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "hipoxia_motivo_cat",
+      "variable_clave": "hipoxia_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "fc_cat",
+      "variable_clave": "fc_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "pas_cat",
+      "variable_clave": "pas_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "embolia_pulmonar",
+      "variable": "gasometría",
+      "variable_clave": "gasometria",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents (arterial blood gas)",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "dolor_toracico_cat",
+      "variable_clave": "dolor_toracico_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "tabaquismo",
+      "variable_clave": "tabaquismo",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/omr / discharge notes / chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "cancer_pulmon",
+      "variable": "anatomía patológica",
+      "variable_clave": "anatomia_patologica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "pathology notes / discharge",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "hipoxia_motivo_cat",
+      "variable_clave": "hipoxia_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "fc_cat",
+      "variable_clave": "fc_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "pas_cat",
+      "variable_clave": "pas_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "PaO2",
+      "variable_clave": "PaO2",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "FiO2",
+      "variable_clave": "FiO2",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/chartevents o ed/pyxis/o2",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "PaO2/FiO2",
+      "variable_clave": "PaO2/FiO2",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents + icu/chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "gasometría",
+      "variable_clave": "gasometria",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents (arterial blood gas)",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "ventilación",
+      "variable_clave": "ventilacion",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/procedureevents / chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "imagen diagnóstica",
+      "variable_clave": "imagen_diagnostica",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-cxr / radiology notes",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "sdra",
+      "variable": "chartevents",
+      "variable_clave": "chartevents",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-iv/icu/chartevents.csv.gz",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "tos_cat",
+      "variable_clave": "tos_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "fiebre_cat",
+      "variable_clave": "fiebre_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "temperatura_cat",
+      "variable_clave": "temperatura_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign (v2)",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "laringitis_aguda",
+      "variable": "esfuerzo respiratorio",
+      "variable_clave": "esfuerzo_respiratorio",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "grupo_edad",
+      "variable_clave": "grupo_edad",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients+edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "sexo_cat",
+      "variable_clave": "sexo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "patients/edstays",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "disnea_cat",
+      "variable_clave": "disnea_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "hipoxia_motivo_cat",
+      "variable_clave": "hipoxia_motivo_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage.chiefcomplaint",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "rr_cat",
+      "variable_clave": "rr_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "spo2_cat",
+      "variable_clave": "spo2_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "fc_cat",
+      "variable_clave": "fc_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "pas_cat",
+      "variable_clave": "pas_cat",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": true,
+      "fuente": "triage/vitalsign",
+      "cobertura_real": null,
+      "estado": "PENDIENTE_FUENTE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "ventilación",
+      "variable_clave": "ventilacion",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "icu/procedureevents / chartevents",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "gasometría",
+      "variable_clave": "gasometria",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "hosp/labevents (arterial blood gas)",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    },
+    {
+      "modelo": "paro_respiratorio",
+      "variable": "chartevents",
+      "variable_clave": "chartevents",
+      "requerida": true,
+      "disponible_en_fuentes_actuales": false,
+      "fuente": "mimic-iv/icu/chartevents.csv.gz",
+      "cobertura_real": null,
+      "estado": "AUSENTE_EN_TRIAGE_VITALES_BASE"
+    }
+  ],
+  "variables_probablemente_ausentes": [
+    {
+      "clave_catalogo": "imagen_diagnostica",
+      "variable": "imagen diagnóstica",
+      "fuente_requerida_no_integrada": "mimic-cxr / radiology notes",
+      "manejo_fase2b": "No imputar ni sustituir por reglas; documentar ausencia explícita."
+    },
+    {
+      "clave_catalogo": "gasometria",
+      "variable": "gasometría",
+      "fuente_requerida_no_integrada": "hosp/labevents (arterial blood gas)",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "PaO2",
+      "variable": "PaO2",
+      "fuente_requerida_no_integrada": "hosp/labevents",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "FiO2",
+      "variable": "FiO2",
+      "fuente_requerida_no_integrada": "icu/chartevents o ed/pyxis/o2",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "PaO2/FiO2",
+      "variable": "PaO2/FiO2",
+      "fuente_requerida_no_integrada": "hosp/labevents + icu/chartevents",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "ventilacion",
+      "variable": "ventilación",
+      "fuente_requerida_no_integrada": "icu/procedureevents / chartevents",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "chartevents",
+      "variable": "chartevents",
+      "fuente_requerida_no_integrada": "mimic-iv/icu/chartevents.csv.gz",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "tabaquismo",
+      "variable": "tabaquismo",
+      "fuente_requerida_no_integrada": "hosp/omr / discharge notes / chartevents",
+      "manejo_fase2b": "Permanece como DESCONOCIDO explícito sin imputación."
+    },
+    {
+      "clave_catalogo": "tipo_tos",
+      "variable": "tipo de tos",
+      "fuente_requerida_no_integrada": "icu/chartevents / notas clínicas",
+      "manejo_fase2b": "Permanece como DESCONOCIDO explícito sin imputación."
+    },
+    {
+      "clave_catalogo": "patron_respiratorio",
+      "variable": "patrón respiratorio",
+      "fuente_requerida_no_integrada": "icu/chartevents",
+      "manejo_fase2b": "Permanece como DESCONOCIDO explícito sin imputación."
+    },
+    {
+      "clave_catalogo": "esfuerzo_respiratorio",
+      "variable": "esfuerzo respiratorio",
+      "fuente_requerida_no_integrada": "icu/chartevents",
+      "manejo_fase2b": "Permanece como DESCONOCIDO explícito sin imputación."
+    },
+    {
+      "clave_catalogo": "resultados_microbiologicos",
+      "variable": "resultados microbiológicos",
+      "fuente_requerida_no_integrada": "hosp/microbiologyevents.csv.gz",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "anatomia_patologica",
+      "variable": "anatomía patológica",
+      "fuente_requerida_no_integrada": "pathology notes / discharge",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "pruebas_moleculares",
+      "variable": "pruebas moleculares",
+      "fuente_requerida_no_integrada": "hosp/labevents / microbiologyevents (PCR/NAAT)",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    },
+    {
+      "clave_catalogo": "pruebas_funcionales_pulmonares",
+      "variable": "pruebas funcionales pulmonares",
+      "fuente_requerida_no_integrada": "PFT / notas ambulatorias",
+      "manejo_fase2b": "No imputar ni sustituir por reglas."
+    }
+  ]
+}

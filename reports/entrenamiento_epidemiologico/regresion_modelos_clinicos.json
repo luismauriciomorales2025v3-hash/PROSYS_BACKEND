@@ -1,0 +1,87 @@
+{
+  "regresion_aprobada": true,
+  "sha256_identicos": true,
+  "check_model_todos_true": true,
+  "max_abs_diff_global": 0.0,
+  "tolerancia": 1e-12,
+  "modelos_clinicos": {
+    "asma": {
+      "sha256_antes": "111fa343f25997c63e1a39c8b791cf3cd01839fc4abaee01958dded1c715feb1",
+      "sha256_despues": "111fa343f25997c63e1a39c8b791cf3cd01839fc4abaee01958dded1c715feb1",
+      "sha256_identico": true,
+      "check_model": true,
+      "tamano_bytes": 2994
+    },
+    "epoc": {
+      "sha256_antes": "f4d74ace679514a12253b4c523d1ac7a21ce68a7761c409076c6c855d181bfaa",
+      "sha256_despues": "f4d74ace679514a12253b4c523d1ac7a21ce68a7761c409076c6c855d181bfaa",
+      "sha256_identico": true,
+      "check_model": true,
+      "tamano_bytes": 3314
+    },
+    "insuficiencia_respiratoria": {
+      "sha256_antes": "b19033dda3262f6553e98a8fe90ffc4a8235f89ce1d962d9d6a5548517d57c17",
+      "sha256_despues": "b19033dda3262f6553e98a8fe90ffc4a8235f89ce1d962d9d6a5548517d57c17",
+      "sha256_identico": true,
+      "check_model": true,
+      "tamano_bytes": 3790
+    },
+    "neumonia": {
+      "sha256_antes": "12dc0d10b5e695602f569f54780f097d724a39d19ac6f5fc8061497c8adbafd0",
+      "sha256_despues": "12dc0d10b5e695602f569f54780f097d724a39d19ac6f5fc8061497c8adbafd0",
+      "sha256_identico": true,
+      "check_model": true,
+      "tamano_bytes": 3678
+    }
+  },
+  "casos_referencia": {
+    "caso_1_agudo_febril": {
+      "probabilidades_antes": {
+        "asma": 0.171105,
+        "epoc": 0.879528,
+        "insuficiencia_respiratoria": 0.978396,
+        "neumonia": 0.967077
+      },
+      "probabilidades_despues": {
+        "asma": 0.171105,
+        "epoc": 0.879528,
+        "insuficiencia_respiratoria": 0.978396,
+        "neumonia": 0.967077
+      },
+      "max_abs_diff": 0.0,
+      "dentro_tolerancia": true
+    },
+    "caso_2_cronico_obstructivo": {
+      "probabilidades_antes": {
+        "asma": 0.102566,
+        "epoc": 0.670497,
+        "insuficiencia_respiratoria": 0.273249,
+        "neumonia": 0.366167
+      },
+      "probabilidades_despues": {
+        "asma": 0.102566,
+        "epoc": 0.670497,
+        "insuficiencia_respiratoria": 0.273249,
+        "neumonia": 0.366167
+      },
+      "max_abs_diff": 0.0,
+      "dentro_tolerancia": true
+    },
+    "caso_3_parcial_minimo": {
+      "probabilidades_antes": {
+        "asma": 0.471067,
+        "epoc": 0.277027,
+        "insuficiencia_respiratoria": 0.128571,
+        "neumonia": 0.151429
+      },
+      "probabilidades_despues": {
+        "asma": 0.471067,
+        "epoc": 0.277027,
+        "insuficiencia_respiratoria": 0.128571,
+        "neumonia": 0.151429
+      },
+      "max_abs_diff": 0.0,
+      "dentro_tolerancia": true
+    }
+  }
+}

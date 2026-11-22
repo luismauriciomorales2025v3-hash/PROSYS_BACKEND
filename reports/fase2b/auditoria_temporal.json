@@ -1,0 +1,11 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:59:43.071288+00:00",
+  "conteos_disponibles": false,
+  "motivo_bloqueo": "Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.",
+  "filas_triage_leidas": null,
+  "stays_con_triage": null,
+  "filas_vitalsign_leidas": null,
+  "filas_vitalsign_descartadas_fuera_ventana_futura": null,
+  "regla": "Sin ejecución por ausencia de archivos triage/vitalsign."
+}

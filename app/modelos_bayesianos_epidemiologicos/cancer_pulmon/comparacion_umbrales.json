@@ -1,0 +1,220 @@
+{
+  "modelo_id": "cancer_pulmon",
+  "nota": "Selección realizada exclusivamente sobre conjunto de validación (nunca sobre test).",
+  "tipo_umbral": "UMBRAL_EPIDEMIOLOGICO_EXPERIMENTAL",
+  "criterio_seleccion": "mejor_f1_validacion",
+  "umbral_seleccionado": 0.022265,
+  "validacion": {
+    "0.50": {
+      "umbral": 0.5,
+      "matriz_confusion": {
+        "verdaderos_negativos": 109176,
+        "falsos_positivos": 0,
+        "falsos_negativos": 81,
+        "verdaderos_positivos": 0
+      },
+      "sensibilidad": 0.0,
+      "especificidad": 1.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "vpn": 0.999259,
+      "balanced_accuracy": 0.5,
+      "mcc": 0.0,
+      "accuracy": 0.999259,
+      "youden": 0.0,
+      "positivos_predichos": 0
+    },
+    "mejor_f1": {
+      "umbral": 0.022265,
+      "matriz_confusion": {
+        "verdaderos_negativos": 109150,
+        "falsos_positivos": 26,
+        "falsos_negativos": 80,
+        "verdaderos_positivos": 1
+      },
+      "sensibilidad": 0.012346,
+      "especificidad": 0.999762,
+      "precision": 0.037037,
+      "f1": 0.018519,
+      "vpn": 0.999268,
+      "balanced_accuracy": 0.506054,
+      "mcc": 0.020966,
+      "accuracy": 0.99903,
+      "youden": 0.012108,
+      "positivos_predichos": 27
+    },
+    "youden": {
+      "umbral": 0.000685,
+      "matriz_confusion": {
+        "verdaderos_negativos": 75032,
+        "falsos_positivos": 34144,
+        "falsos_negativos": 13,
+        "verdaderos_positivos": 68
+      },
+      "sensibilidad": 0.839506,
+      "especificidad": 0.687257,
+      "precision": 0.001988,
+      "f1": 0.003966,
+      "vpn": 0.999827,
+      "balanced_accuracy": 0.763382,
+      "mcc": 0.030915,
+      "accuracy": 0.68737,
+      "youden": 0.526763,
+      "positivos_predichos": 34212
+    },
+    "orientado_sensibilidad": {
+      "umbral": 0.001112,
+      "matriz_confusion": {
+        "verdaderos_negativos": 84746,
+        "falsos_positivos": 24430,
+        "falsos_negativos": 22,
+        "verdaderos_positivos": 59
+      },
+      "sensibilidad": 0.728395,
+      "especificidad": 0.776233,
+      "precision": 0.002409,
+      "f1": 0.004803,
+      "vpn": 0.99974,
+      "balanced_accuracy": 0.752314,
+      "mcc": 0.032936,
+      "accuracy": 0.776197,
+      "youden": 0.504628,
+      "positivos_predichos": 24489
+    },
+    "orientado_especificidad": {
+      "umbral": 0.002293,
+      "matriz_confusion": {
+        "verdaderos_negativos": 98903,
+        "falsos_positivos": 10273,
+        "falsos_negativos": 44,
+        "verdaderos_positivos": 37
+      },
+      "sensibilidad": 0.45679,
+      "especificidad": 0.905904,
+      "precision": 0.003589,
+      "f1": 0.007122,
+      "vpn": 0.999555,
+      "balanced_accuracy": 0.681347,
+      "mcc": 0.033769,
+      "accuracy": 0.905571,
+      "youden": 0.362694,
+      "positivos_predichos": 10310
+    }
+  },
+  "test_evaluado_con_umbrales_de_validacion": {
+    "0.50": {
+      "umbral": 0.5,
+      "matriz_confusion": {
+        "verdaderos_negativos": 109174,
+        "falsos_positivos": 0,
+        "falsos_negativos": 84,
+        "verdaderos_positivos": 0
+      },
+      "sensibilidad": 0.0,
+      "especificidad": 1.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "vpn": 0.999231,
+      "balanced_accuracy": 0.5,
+      "mcc": 0.0,
+      "accuracy": 0.999231,
+      "youden": 0.0,
+      "positivos_predichos": 0
+    },
+    "mejor_f1": {
+      "umbral": 0.022265,
+      "matriz_confusion": {
+        "verdaderos_negativos": 109146,
+        "falsos_positivos": 28,
+        "falsos_negativos": 84,
+        "verdaderos_positivos": 0
+      },
+      "sensibilidad": 0.0,
+      "especificidad": 0.999744,
+      "precision": 0.0,
+      "f1": 0.0,
+      "vpn": 0.999231,
+      "balanced_accuracy": 0.499872,
+      "mcc": -0.000444,
+      "accuracy": 0.998975,
+      "youden": -0.000256,
+      "positivos_predichos": 28
+    },
+    "youden": {
+      "umbral": 0.000685,
+      "matriz_confusion": {
+        "verdaderos_negativos": 75080,
+        "falsos_positivos": 34094,
+        "falsos_negativos": 13,
+        "verdaderos_positivos": 71
+      },
+      "sensibilidad": 0.845238,
+      "especificidad": 0.68771,
+      "precision": 0.002078,
+      "f1": 0.004146,
+      "vpn": 0.999827,
+      "balanced_accuracy": 0.766474,
+      "mcc": 0.031863,
+      "accuracy": 0.687831,
+      "youden": 0.532948,
+      "positivos_predichos": 34165
+    },
+    "orientado_sensibilidad": {
+      "umbral": 0.001112,
+      "matriz_confusion": {
+        "verdaderos_negativos": 84740,
+        "falsos_positivos": 24434,
+        "falsos_negativos": 23,
+        "verdaderos_positivos": 61
+      },
+      "sensibilidad": 0.72619,
+      "especificidad": 0.776192,
+      "precision": 0.00249,
+      "f1": 0.004964,
+      "vpn": 0.999729,
+      "balanced_accuracy": 0.751191,
+      "mcc": 0.033388,
+      "accuracy": 0.776154,
+      "youden": 0.502383,
+      "positivos_predichos": 24495
+    },
+    "orientado_especificidad": {
+      "umbral": 0.002293,
+      "matriz_confusion": {
+        "verdaderos_negativos": 98933,
+        "falsos_positivos": 10241,
+        "falsos_negativos": 48,
+        "verdaderos_positivos": 36
+      },
+      "sensibilidad": 0.428571,
+      "especificidad": 0.906196,
+      "precision": 0.003503,
+      "f1": 0.006949,
+      "vpn": 0.999515,
+      "balanced_accuracy": 0.667384,
+      "mcc": 0.031786,
+      "accuracy": 0.905828,
+      "youden": 0.334767,
+      "positivos_predichos": 10277
+    },
+    "seleccionado": {
+      "umbral": 0.022265,
+      "matriz_confusion": {
+        "verdaderos_negativos": 109146,
+        "falsos_positivos": 28,
+        "falsos_negativos": 84,
+        "verdaderos_positivos": 0
+      },
+      "sensibilidad": 0.0,
+      "especificidad": 0.999744,
+      "precision": 0.0,
+      "f1": 0.0,
+      "vpn": 0.999231,
+      "balanced_accuracy": 0.499872,
+      "mcc": -0.000444,
+      "accuracy": 0.998975,
+      "youden": -0.000256,
+      "positivos_predichos": 28
+    }
+  }
+}

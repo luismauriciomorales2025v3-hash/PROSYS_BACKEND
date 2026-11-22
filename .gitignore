@@ -7,7 +7,7 @@
 venv/
 .venv/
 
-# Caché de Python
+# Cache de Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -15,7 +15,7 @@ __pycache__/
 # Artefactos locales del clustering
 app/ml_artifacts/
 
-# Cachés de herramientas
+# Caches de herramientas
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -36,3 +36,19 @@ app/ml_artifacts/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Datos clinicos autorizados MIMIC-IV / MIMIC-IV-ED
+# Nunca versionar los datos restringidos
+data/mimic/*
+data/mimic/**
+!data/mimic/README.md
+
+# Cohorte respiratoria procesada
+app/datasets/procesados/prosys_cohorte_respiratoria_v2.csv
+app/datasets/procesados/prosys_cohorte_respiratoria_v2_manifest.json
+
+# Datos epidemiologicos SUSALUD Peru
+# Nunca versionar fuentes, cohortes ni particiones procesadas
+app/datasets/peru/susalud/*.csv
+app/datasets/procesados/susalud/
+app/datasets/procesados/susalud/**

@@ -1,0 +1,13 @@
+﻿modelo_id,nombre,grupo_arquitectura,pacientes_positivos_unicos,pacientes_negativos_unicos,pacientes_pos_train,pacientes_pos_val,pacientes_pos_test,clasificacion_viabilidad
+bronquitis_aguda,Bronquitis aguda,EPIDEMIOLOGICO_PREVISTO,15797,712589,11051,2384,2362,APTO_EPIDEMIOLOGICO
+laringitis_aguda,Laringitis aguda,EPIDEMIOLOGICO_PREVISTO,9796,718590,6857,1469,1470,APTO_EPIDEMIOLOGICO
+covid_19,COVID-19,EPIDEMIOLOGICO_PREVISTO,1496,726890,1050,223,223,APTO_EPIDEMIOLOGICO
+fibrosis_pulmonar,Fibrosis pulmonar,EPIDEMIOLOGICO_PREVISTO,916,727470,640,136,140,APTO_EPIDEMIOLOGICO
+cancer_pulmon,Cáncer de pulmón,EPIDEMIOLOGICO_PREVISTO,549,727837,384,81,84,APTO_EPIDEMIOLOGICO
+influenza,Influenza,EXPERIMENTAL,539,727847,377,81,81,APTO_EPIDEMIOLOGICO
+bronquiectasias,Bronquiectasias,EXPERIMENTAL,454,727932,319,67,68,EXPERIMENTAL_LIMITADO
+tuberculosis_pulmonar,Tuberculosis pulmonar,EXPERIMENTAL,259,728127,180,40,39,EXPERIMENTAL_LIMITADO
+derrame_pleural,Derrame pleural,EXPERIMENTAL,135,728251,94,21,20,EXPERIMENTAL_LIMITADO
+embolia_pulmonar,Embolia pulmonar,EXPERIMENTAL,76,728310,54,11,11,DATOS_POSITIVOS_INSUFICIENTES
+sdra,Síndrome de dificultad respiratoria aguda,EXPERIMENTAL,43,728343,31,6,6,DATOS_POSITIVOS_INSUFICIENTES
+paro_respiratorio,Paro respiratorio,EXPERIMENTAL,2,728384,1,0,1,DATOS_POSITIVOS_INSUFICIENTES

@@ -1,0 +1,6 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:14:25.897110+00:00",
+  "dataset_v2_construido": false,
+  "motivo": "No se encontraron archivos diagnósticos CIE-10 reales en el repositorio."
+}
