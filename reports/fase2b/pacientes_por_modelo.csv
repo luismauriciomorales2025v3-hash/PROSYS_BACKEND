@@ -1,0 +1,17 @@
+﻿indice_catalogo,posicion,modelo_id,nombre,tipo,familia_cie10,ola_evaluacion,etiqueta_objetivo,positivos,negativos,desconocidos,pacientes_unicos,atenciones_unicas,conteos_disponibles,entrenable,estado,motivo_bloqueo
+1,,bronquitis_aguda,Bronquitis aguda,candidato,J20,OLA_1,dx_bronquitis_aguda,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+2,,influenza,Influenza,candidato,J09-J11,OLA_1,dx_influenza,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+3,,covid_19,COVID-19,candidato,U07.1,OLA_1,dx_covid_19,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+4,,tuberculosis_pulmonar,Tuberculosis pulmonar,candidato,A15-A16,OLA_2,dx_tuberculosis_pulmonar,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+5,,bronquiectasias,Bronquiectasias,candidato,J47,OLA_2,dx_bronquiectasias,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+6,,derrame_pleural,Derrame pleural,candidato,J90,OLA_3,dx_derrame_pleural,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+7,,fibrosis_pulmonar,Fibrosis pulmonar,candidato,J84,OLA_2,dx_fibrosis_pulmonar,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+8,,embolia_pulmonar,Embolia pulmonar,candidato,I26,OLA_3,dx_embolia_pulmonar,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+9,,cancer_pulmon,Cáncer de pulmón,candidato,C34,OLA_2,dx_cancer_pulmon,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+10,,sdra,Síndrome de dificultad respiratoria aguda,candidato,J80,OLA_3,dx_sdra,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+11,,laringitis_aguda,Laringitis aguda,candidato,J04,OLA_1,dx_laringitis_aguda,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+12,,paro_respiratorio,Paro respiratorio,candidato,R09.2,OLA_3,dx_paro_respiratorio,,,,,,false,NO_DETERMINADO,BLOQUEADO_POR_FUENTE,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+13,,neumonia,Neumonía,preservado,J18,,dx_neumonia,,,,,,false,NO_DETERMINADO,PRESERVADO_FASE1,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+14,,insuficiencia_respiratoria,Insuficiencia respiratoria,preservado,J96,,dx_insuficiencia_respiratoria,,,,,,false,NO_DETERMINADO,PRESERVADO_FASE1,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+15,,epoc,EPOC,preservado,J44,,dx_epoc,,,,,,false,NO_DETERMINADO,PRESERVADO_FASE1,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.
+16,,asma,Asma,preservado,J45,,dx_asma,,,,,,false,NO_DETERMINADO,PRESERVADO_FASE1,Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.

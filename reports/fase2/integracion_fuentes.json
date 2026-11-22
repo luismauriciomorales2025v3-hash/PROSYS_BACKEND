@@ -1,0 +1,76 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:14:25.897110+00:00",
+  "dataset_base": {
+    "ruta_dataset": "app/datasets/procesados/prosys_dataset_final_v1.csv",
+    "nombre_archivo": "prosys_dataset_final_v1.csv",
+    "sha256": "95335605a9d7775a4784c04c5c4d61329d57d5e98166d2b7732705c8811f379f",
+    "tamano_bytes": 46445,
+    "codificacion": "utf-8-sig",
+    "separador": ","
+  },
+  "modalidad_detectada": "SIN_FUENTE_DIAGNOSTICA",
+  "fuentes_encontradas": [],
+  "fuentes_faltantes": [
+    {
+      "rol": "diagnoses",
+      "obligatorio": true,
+      "ruta_esperada": "data/mimic/hosp/diagnoses_icd.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "hadm_id (o stay_id)",
+        "icd_code",
+        "icd_version"
+      ],
+      "descripcion": "Diagnósticos hospitalarios o de urgencias codificados (MIMIC-IV diagnoses_icd o exportación autorizada)."
+    },
+    {
+      "rol": "dictionary",
+      "obligatorio": false,
+      "ruta_esperada": "data/mimic/hosp/d_icd_diagnoses.csv.gz",
+      "columnas_requeridas": [
+        "icd_code",
+        "icd_version",
+        "long_title"
+      ],
+      "descripcion": "Diccionario oficial de códigos ICD-9 / ICD-10."
+    },
+    {
+      "rol": "patients",
+      "obligatorio": false,
+      "ruta_esperada": "data/mimic/hosp/patients.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "gender",
+        "anchor_age"
+      ],
+      "descripcion": "Metadatos demográficos seudonimizados de pacientes."
+    },
+    {
+      "rol": "admissions",
+      "obligatorio": false,
+      "ruta_esperada": "data/mimic/hosp/admissions.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "hadm_id",
+        "admittime",
+        "dischtime"
+      ],
+      "descripcion": "Admisiones hospitalarias vinculadas por subject_id y hadm_id."
+    },
+    {
+      "rol": "edstays",
+      "obligatorio": false,
+      "ruta_esperada": "data/mimic/ed/edstays.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "stay_id",
+        "hadm_id"
+      ],
+      "descripcion": "Estancias en urgencias (MIMIC-IV-ED) para resolver hadm_id desde stay_id."
+    }
+  ],
+  "archivos_clinicos_en_repositorio": [],
+  "resultado_join": null,
+  "nota": "No se construyó prosys_dataset_cie10_v2.csv porque faltan las fuentes diagnósticas reales."
+}

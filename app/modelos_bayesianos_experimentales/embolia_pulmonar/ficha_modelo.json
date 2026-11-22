@@ -1,0 +1,44 @@
+{
+  "modelo_id": "embolia_pulmonar",
+  "nombre": "Embolia pulmonar",
+  "grupo_obligatorio": "MODELOS_EXPERIMENTALES_BLOQUEADOS_PARA_ACTIVACION",
+  "estado": "DATOS_POSITIVOS_INSUFICIENTES",
+  "uso_clinico": false,
+  "uso_epidemiologico": "bloqueado_exploratorio",
+  "mostrar_en_ranking_operativo": false,
+  "ranking": false,
+  "solo_administrador": true,
+  "validacion_clinica": false,
+  "objetivo": "dx_embolia_pulmonar",
+  "regla_cie10": "Prefijo CIE-10 I26",
+  "variables_entrada": [
+    "grupo_edad",
+    "sexo",
+    "mes"
+  ],
+  "estructura_red": "tan",
+  "estimador_cpd": "bdeu_ess10",
+  "manejo_desbalance": "ponderacion_clases",
+  "umbral_aplicado": null,
+  "tipo_umbral": "NO_ASIGNADO",
+  "resumen_test": {
+    "n_pacientes": 109258,
+    "positivos": 11,
+    "prevalencia_base": 0.00010068,
+    "roc_auc": 0.880273,
+    "pr_auc": 0.001057,
+    "brier_score": 0.00010063,
+    "brier_baseline": 0.00010067,
+    "ece": 6.94e-06
+  },
+  "evaluacion_criterios": null,
+  "limitaciones": [
+    "Modelo epidemiológico basado únicamente en variables demográficas/temporales administrativas de SUSALUD (grupo_edad, sexo, mes).",
+    "No contiene síntomas ni signos vitales clínicos; NO constituye validación clínica ni herramienta diagnóstica individual.",
+    "Se excluyeron variables con deriva numérica TEDEF en diciembre (tipo_afiliacion, tipo_cobertura, subtipo_cobertura, tipo_profesional).",
+    "Alta concentración geográfica histórica de la fuente en Lambayeque; el modelo principal excluye departamento_afiliado.",
+    "El lote de diciembre corresponde a fecha de publicación TEDEF y contiene atenciones prestadas hasta noviembre 2025.",
+    "Volumen insuficiente de pacientes positivos reales; intervalo de confianza muy amplio y sin umbral operativo."
+  ],
+  "advertencia_obligatoria": "Modelo probabilístico epidemiológico/administrativo SUSALUD 2025. No apto para diagnóstico clínico individual."
+}

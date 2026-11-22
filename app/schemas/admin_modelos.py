@@ -176,3 +176,246 @@ class ItemValidacionModeloAdmin(BaseModel):
 class RespuestaValidacionModelosAdmin(BaseModel):
     todos_validos: bool
     modelos: list[ItemValidacionModeloAdmin]
+
+
+class VariablePermitidaFase1Admin(BaseModel):
+    variable: str
+    momento_clinico: str
+
+
+class VariableExclusionFase1Admin(BaseModel):
+    variable: str
+    categoria_exclusion: str
+    momento_clinico: str
+    motivo: str
+
+
+class CandidatoModeloFase1Admin(BaseModel):
+    posicion: int
+    id_modelo: str
+    nombre: str
+    nombre_normalizado: str
+    es_candidata_inicial: bool
+    es_modelo_existente: bool
+    columna_objetivo: str
+    fuente_etiqueta: str
+    fuente_etiqueta_confiable: bool
+    codigos_cie10_encontrados: list[str]
+    registros_positivos: int
+    registros_negativos: int
+    pacientes_positivos_unicos: int
+    pacientes_negativos_unicos: int
+    prevalencia_registros_pct: float
+    prevalencia_pacientes_pct: float
+    ratio_negativos_por_positivo: float | None = None
+    clasificacion_capacidad: str
+    viabilidad: float
+    estado: str
+    viable_nuevo_modelo: bool
+    motivo_estado: str
+    variables_seleccionadas: list[str]
+    cantidad_variables_utiles: int
+    pct_faltantes_promedio_evidencias: float
+
+
+class ResumenAuditoriaDatasetAdmin(BaseModel):
+    fase: str
+    fecha_generacion_utc: str
+    semilla: int
+    parametros: dict[str, int]
+    dataset: dict[str, Any]
+    estructura_dataset: dict[str, Any]
+    diagnosticos_y_codigos: dict[str, Any]
+    inconsistencias_detectadas: list[dict[str, Any]] = Field(default_factory=list)
+    resumen_capacidad: dict[str, Any]
+
+
+class ListadoCandidatosFase1Admin(BaseModel):
+    fecha_generacion_utc: str
+    semilla: int
+    min_positive_patients: int
+    top_n: int
+    formula_viabilidad: str
+    cantidad_seleccionados_nuevos: int
+    ids_seleccionados_nuevos: list[str]
+    reemplazos: list[dict[str, Any]] = Field(default_factory=list)
+    ranking: list[CandidatoModeloFase1Admin]
+
+
+class DetalleCandidatoFase1Admin(CandidatoModeloFase1Admin):
+    codigos_cie10_referencia: list[str]
+    subcodigos_cie10_referencia: list[str]
+    sinonimos_catalogo: list[str]
+    sinonimos_encontrados: list[str]
+    desglose_viabilidad: dict[str, float]
+    variables_permitidas: list[VariablePermitidaFase1Admin]
+    variables_excluidas: list[VariableExclusionFase1Admin]
+    menciones_exploratorias_motivo: dict[str, Any]
+    antecedentes_relacionados: list[dict[str, Any]]
+    reglas_inclusion: dict[str, Any]
+    reglas_exclusion: list[str]
+
+
+class EstadoFase2Admin(BaseModel):
+    fase: str = "Fase 2"
+    estado_general: str
+    fecha_generacion_utc: str
+    modalidad_detectada: str
+    dataset_v2_construido: bool
+    dataset_base: dict[str, Any]
+    dataset_v2: dict[str, Any] | None = None
+    fuentes_encontradas: list[dict[str, Any]] = Field(default_factory=list)
+    fuentes_faltantes: list[dict[str, Any]] = Field(default_factory=list)
+    nota: str | None = None
+
+
+class CoberturaDiagnosticaFase2Admin(BaseModel):
+    fase: str = "Fase 2"
+    estado_general: str
+    fecha_generacion_utc: str
+    resumen_join: dict[str, Any] | None = None
+    cobertura_visitas_pct: float = 0.0
+    cobertura_pacientes_pct: float = 0.0
+    fuentes_faltantes: list[str] = Field(default_factory=list)
+    por_modelo: dict[str, Any] = Field(default_factory=dict)
+
+
+class CandidatoRankingFase2Admin(BaseModel):
+    posicion: int
+    modelo_id: str
+    nombre: str
+    codigos_cie10_confirmatorios: list[str] = Field(default_factory=list)
+    pacientes_positivos_unicos: int
+    pacientes_negativos_unicos: int
+    desconocidos_registros: int
+    cobertura_diagnostica_pct: float
+    prevalencia_pct: float
+    viabilidad: float
+    estado: str
+    viable_nuevo_modelo: bool
+
+
+class ListadoRankingFase2Admin(BaseModel):
+    fase: str = "Fase 2"
+    estado_general: str
+    fecha_generacion_utc: str
+    cantidad_seleccionados: int
+    ids_seleccionados: list[str] = Field(default_factory=list)
+    carpetas_creadas: list[str] = Field(default_factory=list)
+    ranking: list[CandidatoRankingFase2Admin] = Field(default_factory=list)
+
+
+class DetalleCandidatoFase2Admin(CandidatoRankingFase2Admin):
+    fase: str = "Fase 2"
+    estado_general: str
+    es_candidata_inicial: bool = False
+    es_modelo_existente: bool = False
+    columna_objetivo: str | None = None
+    codigos_excluidos: list[str] = Field(default_factory=list)
+    regla_generacion_etiqueta: str | None = None
+    fuente_diagnostico: str | None = None
+    pct_desconocidos: float = 0.0
+    variables_candidatas: list[str] = Field(default_factory=list)
+    variables_permitidas: list[dict[str, Any]] = Field(default_factory=list)
+    variables_excluidas: list[dict[str, Any]] = Field(default_factory=list)
+    particion_preliminar: dict[str, Any] = Field(default_factory=dict)
+    desglose_viabilidad: dict[str, float] = Field(default_factory=dict)
+    casos_ambiguos: int = 0
+
+
+TipoModeloCatalogoAdmin = Literal[
+    "clinico",
+    "epidemiologico",
+    "experimental",
+    "bloqueado",
+    "conceptual",
+]
+
+
+class ResumenCatalogoModeloAdmin(BaseModel):
+    tipo_categoria: TipoModeloCatalogoAdmin
+    etiqueta_categoria: str
+    clave: str
+    nombre: str
+    nombre_modelo: str
+    version: str
+    estado: str
+    objetivo: str
+    nodos: int
+    aristas: int
+    roc_auc: float | None = None
+    pr_auc: float | None = None
+    umbral: float | None = None
+    validado: bool
+    tiene_pkl: bool
+    permite_cpd: bool
+    permite_simulacion: bool
+    solo_administrador: bool = True
+    sha256_pkl: str | None = None
+    advertencias: list[str] = Field(default_factory=list)
+
+
+class DisenoConceptualAdmin(BaseModel):
+    motivo_bloqueo: str
+    pacientes_reales: int
+    regla_cie10: str
+    sin_pkl: bool = True
+    sin_cpd: bool = True
+    sin_simulador: bool = True
+    datos_sinteticos_generados: bool = False
+    variables_propuestas: list[dict[str, Any]] = Field(default_factory=list)
+    variables_clinicas_requeridas: list[str] = Field(default_factory=list)
+    estructura_conceptual: dict[str, Any] = Field(default_factory=dict)
+    contrato_simulacion_propuesto: dict[str, Any] = Field(default_factory=dict)
+    manifest: dict[str, Any] = Field(default_factory=dict)
+
+
+class DetalleCatalogoModeloAdmin(BaseModel):
+    tipo_categoria: TipoModeloCatalogoAdmin
+    clave: str
+    nombre_legible: str
+    nombre_modelo: str
+    version: str
+    estado: str
+    tipo_modelo: str
+    estructura: str
+    estimador: str | None = None
+    estrategia_desbalance: str | None = None
+    semilla_utilizada: int | None = None
+    fecha_entrenamiento: str | None = None
+    objetivo: str
+    objetivo_legible: str
+    tiene_pkl: bool
+    permite_cpd: bool
+    permite_simulacion: bool
+    validado: bool
+    numero_nodos: int
+    numero_aristas: int
+    numero_cpds: int
+    archivo_pkl: dict[str, Any] | None = None
+    nodos: list[NodoModeloAdmin] = Field(default_factory=list)
+    aristas: list[AristaModeloAdmin] = Field(default_factory=list)
+    variables_evidencia: list[str] = Field(default_factory=list)
+    advertencias: list[str] = Field(default_factory=list)
+    limitaciones: list[str] = Field(default_factory=list)
+    detalle_clinico: DetalleEstructuraModeloAdmin | None = None
+    metricas_epidemiologicas: dict[str, Any] | None = None
+    diseno_conceptual: DisenoConceptualAdmin | None = None
+    nota_probabilistica: str
+
+
+class RespuestaSimulacionCatalogoAdmin(BaseModel):
+    tipo_categoria: TipoModeloCatalogoAdmin
+    modelo_id: str
+    nombre_legible: str
+    nombre_modelo: str
+    objetivo: str
+    probabilidad_presencia: float
+    probabilidad_ausencia: float
+    probabilidad_porcentaje: float
+    prevalencia_referencia: float | None = None
+    ratio_sobre_prevalencia: float | None = None
+    evidencias_utilizadas: dict[str, str] = Field(default_factory=dict)
+    evidencias_descartadas: dict[str, Any] = Field(default_factory=dict)
+    avisos_simulacion: list[str] = Field(default_factory=list)
+    duracion_ms: float

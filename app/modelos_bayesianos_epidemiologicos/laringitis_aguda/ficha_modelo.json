@@ -1,0 +1,73 @@
+{
+  "modelo_id": "laringitis_aguda",
+  "nombre": "Laringitis aguda",
+  "grupo_obligatorio": "MODELOS_EPIDEMIOLOGICOS_PRINCIPALES",
+  "estado": "OPERATIVO_EPIDEMIOLOGICO",
+  "uso_clinico": false,
+  "uso_epidemiologico": "operativo_aprobado",
+  "mostrar_en_ranking_operativo": true,
+  "ranking": true,
+  "solo_administrador": true,
+  "validacion_clinica": false,
+  "objetivo": "dx_laringitis_aguda",
+  "regla_cie10": "Prefijo CIE-10 J04",
+  "variables_entrada": [
+    "grupo_edad",
+    "sexo",
+    "mes"
+  ],
+  "estructura_red": "tan",
+  "estimador_cpd": "bdeu_ess10",
+  "manejo_desbalance": "ponderacion_clases",
+  "umbral_aplicado": 0.038825,
+  "tipo_umbral": "UMBRAL_EPIDEMIOLOGICO_EXPERIMENTAL",
+  "resumen_test": {
+    "n_pacientes": 109258,
+    "positivos": 1470,
+    "prevalencia_base": 0.01345439,
+    "roc_auc": 0.664384,
+    "pr_auc": 0.025345,
+    "brier_score": 0.01320375,
+    "brier_baseline": 0.01327337,
+    "ece": 5.815e-05
+  },
+  "evaluacion_criterios": {
+    "aprobado_operativo": true,
+    "estado_anterior": "CANDIDATO_EPIDEMIOLOGICO",
+    "estado_final": "OPERATIVO_EPIDEMIOLOGICO",
+    "criterios": {
+      "1_check_model_true": true,
+      "2_positivos_y_negativos_en_test": true,
+      "3_cero_fuga_por_paciente": true,
+      "4_pr_auc_supera_prevalencia_materialmente": true,
+      "5_brier_supera_predictor_constante": true,
+      "6_calibracion_interpretable": true,
+      "7_metricas_no_dependen_solo_departamento": true,
+      "8_estabilidad_razonable_entre_lotes": true,
+      "9_sin_categorias_sin_soporte_ni_0_1": true,
+      "10_limitaciones_documentadas": true
+    },
+    "criterios_fallidos": [],
+    "detalle_evaluacion": {
+      "ratio_pr_auc_sobre_prevalencia_test": 1.8838,
+      "pr_auc_ic95_inf": 0.023112,
+      "prevalencia_test": 0.01345439,
+      "brier_skill_score_test": 0.005245,
+      "calibration_slope_test": 0.944456,
+      "ece_test": 5.815e-05,
+      "ratio_prob_media_prevalencia_test": 0.9957,
+      "estabilidad_lote_diciembre": true,
+      "estabilidad_fecha_real_nov": true
+    }
+  },
+  "limitaciones": [
+    "Modelo epidemiológico basado únicamente en variables demográficas/temporales administrativas de SUSALUD (grupo_edad, sexo, mes).",
+    "No contiene síntomas ni signos vitales clínicos; NO constituye validación clínica ni herramienta diagnóstica individual.",
+    "Se excluyeron variables con deriva numérica TEDEF en diciembre (tipo_afiliacion, tipo_cobertura, subtipo_cobertura, tipo_profesional).",
+    "Alta concentración geográfica histórica de la fuente en Lambayeque; el modelo principal excluye departamento_afiliado.",
+    "El lote de diciembre corresponde a fecha de publicación TEDEF y contiene atenciones prestadas hasta noviembre 2025.",
+    "Concentración excesiva de positivos en Lambayeque (67.69% en test).",
+    "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+  ],
+  "advertencia_obligatoria": "Modelo probabilístico epidemiológico/administrativo SUSALUD 2025. No apto para diagnóstico clínico individual."
+}

@@ -1,0 +1,2241 @@
+{
+  "version": "2.0.0",
+  "descripcion": "Catálogo versionado de Condiciones respiratorias y cardiorrespiratorias priorizadas de ProSys (4 modelos preservados y 12 candidatos nuevos; 16 entradas totales). No es exclusivamente J00-J99: abarca seis capítulos CIE-10 (A, C, I, J, R y U).",
+  "convencion_codigos": "CIE-10 / ICD-10-CM (versión 10 requerida). Códigos ICD-9 producen NA sin conversión automática. Códigos sintomáticos R00-R99 y antecedentes Z85-Z87 excluidos como diagnóstico actual, salvo coincidencia exacta documentada (R09.2).",
+  "codigos_sintomas_globales_excluidos": [
+    "R05",
+    "R06",
+    "R06.0",
+    "R06.00",
+    "R06.02",
+    "R06.89",
+    "R07",
+    "R07.9",
+    "R09.02",
+    "R50",
+    "R50.9"
+  ],
+  "enfermedades": {
+    "bronquitis_aguda": {
+      "id": "bronquitis_aguda",
+      "id_modelo": "bronquitis_aguda",
+      "nombre": "Bronquitis aguda",
+      "nombre_normalizado": "bronquitis_aguda",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_bronquitis_aguda",
+      "columnas_antecedente_relacionadas": [
+        "ant_bronquitis_bronquiolitis"
+      ],
+      "codigos_cie10": [
+        "J20"
+      ],
+      "subcodigos_cie10": [
+        "J20.0",
+        "J20.1",
+        "J20.2",
+        "J20.3",
+        "J20.4",
+        "J20.5",
+        "J20.6",
+        "J20.7",
+        "J20.8",
+        "J20.9"
+      ],
+      "sinonimos": [
+        "bronquitis aguda",
+        "acute bronchitis",
+        "traqueobronquitis aguda",
+        "acute tracheobronchitis"
+      ],
+      "abreviaciones": [],
+      "patrones_motivo_consulta": [
+        "\\bbronchitis\\b",
+        "\\bbronquitis\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "tipo_tos",
+        "disnea_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "tabaquismo",
+        "ant_bronquitis_bronquiolitis"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J20.0",
+          "J20.1",
+          "J20.2",
+          "J20.3",
+          "J20.4",
+          "J20.5",
+          "J20.6",
+          "J20.7",
+          "J20.8",
+          "J20.9"
+        ],
+        "prefijos_admitidos": [
+          "J20"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J21",
+          "J22",
+          "J40"
+        ],
+        "codigos_antecedentes": [
+          "Z87.09"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R06.0",
+          "R50.9"
+        ],
+        "codigos_excluidos": [
+          "J41",
+          "J42",
+          "J44"
+        ],
+        "codigos_diferenciales": [
+          "J18.9",
+          "J44.9",
+          "J45.909"
+        ],
+        "reglas_prefijo": "Coincidencia exacta de categoría J20 o subcódigo J20.* normalizado en versión ICD-10.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "bronquitis_aguda",
+      "familia_cie10": "J20",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J20.0",
+        "J20.1",
+        "J20.2",
+        "J20.3",
+        "J20.4",
+        "J20.5",
+        "J20.6",
+        "J20.7",
+        "J20.8",
+        "J20.9",
+        "J20*"
+      ],
+      "etiqueta_objetivo": "dx_bronquitis_aguda",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_1",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) en urgencias con infección bronquial aguda.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "esputo_motivo_cat",
+        "disnea_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_bronquitis_bronquiolitis",
+        "tipo_tos",
+        "tabaquismo"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Diferenciación clínica respecto a neumonía/IVRA puede requerir imagen torácica ausente en triaje.",
+        "tipo_tos y tabaquismo no disponibles en triage/vitalsign sin notas o chartevents.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "influenza": {
+      "id": "influenza",
+      "id_modelo": "influenza",
+      "nombre": "Influenza",
+      "nombre_normalizado": "influenza",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_influenza",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "J09",
+        "J10",
+        "J11"
+      ],
+      "subcodigos_cie10": [
+        "J09.X1",
+        "J09.X2",
+        "J10.0",
+        "J10.00",
+        "J10.01",
+        "J10.1",
+        "J10.2",
+        "J10.8",
+        "J11.0",
+        "J11.00",
+        "J11.1",
+        "J11.2",
+        "J11.8"
+      ],
+      "sinonimos": [
+        "influenza",
+        "gripe",
+        "flu",
+        "enfermedad similar a la influenza",
+        "influenza-like illness"
+      ],
+      "abreviaciones": [
+        "ili"
+      ],
+      "patrones_motivo_consulta": [
+        "\\bili\\b",
+        "\\binfluenza\\b",
+        "\\bflu\\b",
+        "\\bgripe\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "tos_cat",
+        "tipo_tos",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J09.X1",
+          "J09.X2",
+          "J10.0",
+          "J10.00",
+          "J10.01",
+          "J10.1",
+          "J10.2",
+          "J10.8",
+          "J11.0",
+          "J11.00",
+          "J11.1",
+          "J11.2",
+          "J11.8"
+        ],
+        "prefijos_admitidos": [
+          "J09",
+          "J10",
+          "J11"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J06.9",
+          "J22"
+        ],
+        "codigos_antecedentes": [
+          "Z23"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R50.9"
+        ],
+        "codigos_excluidos": [
+          "U07.1"
+        ],
+        "codigos_diferenciales": [
+          "U07.1",
+          "J18.9",
+          "J20.9"
+        ],
+        "reglas_prefijo": "Categorías J09, J10 o J11 y sus subcódigos en versión ICD-10; nunca por abreviatura 'ILI' en chiefcomplaint.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "influenza",
+      "familia_cie10": "J09-J11",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J09",
+        "J10",
+        "J11",
+        "J09.X1",
+        "J09.X2",
+        "J10.0",
+        "J10.1",
+        "J10.8",
+        "J11.0",
+        "J11.1",
+        "J11.8"
+      ],
+      "etiqueta_objetivo": "dx_influenza",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_1",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con diagnóstico CIE-10 confirmado de influenza (J09-J11).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "tos_cat",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pruebas_moleculares",
+        "tipo_tos"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Pruebas moleculares/antigénicas virales (PCR/panel viral) no integradas en tablas de urgencias base.",
+        "La abreviatura ambigua ILI en texto libre queda explícitamente excluida como etiqueta.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "covid_19": {
+      "id": "covid_19",
+      "id_modelo": "covid_19",
+      "nombre": "COVID-19",
+      "nombre_normalizado": "covid_19",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_covid_19",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "U07.1",
+        "U07.2"
+      ],
+      "subcodigos_cie10": [
+        "U07.1",
+        "U07.2",
+        "J12.82"
+      ],
+      "sinonimos": [
+        "covid-19",
+        "covid 19",
+        "coronavirus disease 2019",
+        "enfermedad por coronavirus 2019",
+        "sars-cov-2"
+      ],
+      "abreviaciones": [
+        "covid",
+        "sars-cov-2"
+      ],
+      "patrones_motivo_consulta": [
+        "\\bcovid\\b",
+        "sars[- ]?cov[- ]?2",
+        "\\bcoronavirus\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "tos_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "U07.1",
+          "U07.2",
+          "J12.82"
+        ],
+        "prefijos_admitidos": [
+          "U07.1",
+          "U07.2",
+          "J12.82"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "Z20.822",
+          "B97.29",
+          "B34.2"
+        ],
+        "codigos_antecedentes": [
+          "Z86.16",
+          "U09.9"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R06.0",
+          "R09.02",
+          "R50.9"
+        ],
+        "codigos_excluidos": [
+          "Z86.16",
+          "Z20.822"
+        ],
+        "codigos_diferenciales": [
+          "J10.0",
+          "J11.0",
+          "J18.9",
+          "J80"
+        ],
+        "reglas_prefijo": "Códigos confirmatorios U07.1, U07.2 o neumonía por COVID-19 J12.82 en versión ICD-10.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "covid_19",
+      "familia_cie10": "U07.1",
+      "capitulo_cie10": "U",
+      "codigos_incluidos": [
+        "U07.1",
+        "U07.2",
+        "J12.82"
+      ],
+      "etiqueta_objetivo": "dx_covid_19",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_1",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) en cohortes temporales con codificación U07.1/J12.82.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "tos_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pruebas_moleculares",
+        "imagen_diagnostica"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Fuerte dependencia temporal (cohorte previa a 2020 tendrá cero U07.1).",
+        "Pruebas moleculares SARS-CoV-2 e imagen pulmonar ausentes en triage/vitalsign.",
+        "Se evita prefijo amplio U07 para no incluir lesión pulmonar por vapeo (U07.0)."
+      ]
+    },
+    "tuberculosis_pulmonar": {
+      "id": "tuberculosis_pulmonar",
+      "id_modelo": "tuberculosis_pulmonar",
+      "nombre": "Tuberculosis pulmonar",
+      "nombre_normalizado": "tuberculosis_pulmonar",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_tuberculosis_pulmonar",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "A15",
+        "A16"
+      ],
+      "subcodigos_cie10": [
+        "A15.0",
+        "A15.1",
+        "A15.2",
+        "A15.3",
+        "A15.9",
+        "A16.0",
+        "A16.1",
+        "A16.2",
+        "A16.9"
+      ],
+      "sinonimos": [
+        "tuberculosis pulmonar",
+        "pulmonary tuberculosis",
+        "tuberculosis respiratoria",
+        "respiratory tuberculosis"
+      ],
+      "abreviaciones": [
+        "tb",
+        "tbc"
+      ],
+      "patrones_motivo_consulta": [
+        "\\btuberculosis\\b",
+        "\\btb\\b",
+        "\\btbc\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "tipo_tos",
+        "fiebre_cat",
+        "temperatura_cat",
+        "dolor_toracico_cat",
+        "disnea_cat",
+        "spo2_cat",
+        "tabaquismo"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "A15.0",
+          "A15.1",
+          "A15.2",
+          "A15.3",
+          "A15.9",
+          "A16.0",
+          "A16.1",
+          "A16.2",
+          "A16.9"
+        ],
+        "prefijos_admitidos": [
+          "A15",
+          "A16"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "R76.11",
+          "R76.12"
+        ],
+        "codigos_antecedentes": [
+          "Z86.11",
+          "B90.9"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R50.9",
+          "R76.11"
+        ],
+        "codigos_excluidos": [
+          "A17",
+          "A18",
+          "Z86.11"
+        ],
+        "codigos_diferenciales": [
+          "C34.9",
+          "J18.9",
+          "J47.9"
+        ],
+        "reglas_prefijo": "Categorías respiratorias A15 y A16 en versión ICD-10; excluye tuberculosis extrapulmonar sin foco respiratorio (A17-A18) y secuelas/antecedentes.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "tuberculosis_pulmonar",
+      "familia_cie10": "A15-A16",
+      "capitulo_cie10": "A",
+      "codigos_incluidos": [
+        "A15.0",
+        "A15.1",
+        "A15.2",
+        "A15.3",
+        "A15.9",
+        "A16.0",
+        "A16.1",
+        "A16.2",
+        "A16.9",
+        "A15*",
+        "A16*"
+      ],
+      "etiqueta_objetivo": "dx_tuberculosis_pulmonar",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_2",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con tuberculosis respiratoria confirmada (A15-A16).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "esputo_motivo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "dolor_toracico_cat",
+        "disnea_cat",
+        "spo2_cat",
+        "resultados_microbiologicos",
+        "imagen_diagnostica",
+        "pruebas_moleculares"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Frecuentemente requiere baciloscopía/cultivo, NAAT/PCR e imagen radiológica ausentes en triaje.",
+        "Prevalencia presumiblemente baja en cohortes hospitalarias norteamericanas como MIMIC-IV.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "bronquiectasias": {
+      "id": "bronquiectasias",
+      "id_modelo": "bronquiectasias",
+      "nombre": "Bronquiectasias",
+      "nombre_normalizado": "bronquiectasias",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_bronquiectasias",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "J47"
+      ],
+      "subcodigos_cie10": [
+        "J47.0",
+        "J47.1",
+        "J47.9"
+      ],
+      "sinonimos": [
+        "bronquiectasias",
+        "bronquiectasia",
+        "bronchiectasis"
+      ],
+      "abreviaciones": [],
+      "patrones_motivo_consulta": [
+        "bronquiectas",
+        "bronchiectas"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "tipo_tos",
+        "disnea_cat",
+        "spo2_cat",
+        "rr_cat",
+        "tabaquismo",
+        "ant_neumonia",
+        "ant_bronquitis_bronquiolitis"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J47.0",
+          "J47.1",
+          "J47.9"
+        ],
+        "prefijos_admitidos": [
+          "J47"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J40",
+          "J42"
+        ],
+        "codigos_antecedentes": [
+          "Q33.4"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R06.0"
+        ],
+        "codigos_excluidos": [],
+        "codigos_diferenciales": [
+          "J44.9",
+          "J45.909",
+          "A15.0"
+        ],
+        "reglas_prefijo": "Categoría J47 y subcódigos J47.* en versión ICD-10.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "bronquiectasias",
+      "familia_cie10": "J47",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J47.0",
+        "J47.1",
+        "J47.9",
+        "J47*"
+      ],
+      "etiqueta_objetivo": "dx_bronquiectasias",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_2",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con bronquiectasias codificadas en admisión.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "esputo_motivo_cat",
+        "disnea_cat",
+        "spo2_cat",
+        "rr_cat",
+        "ant_neumonia",
+        "ant_bronquitis_bronquiolitis",
+        "tipo_tos",
+        "imagen_diagnostica",
+        "resultados_microbiologicos"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Confirmación diagnóstica suele depender de TC de tórax de alta resolución e historia microbiológica.",
+        "Prevalencia potencialmente moderada/baja en población general de urgencias.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "derrame_pleural": {
+      "id": "derrame_pleural",
+      "id_modelo": "derrame_pleural",
+      "nombre": "Derrame pleural",
+      "nombre_normalizado": "derrame_pleural",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_derrame_pleural",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "J90",
+        "J91"
+      ],
+      "subcodigos_cie10": [
+        "J90",
+        "J91.0",
+        "J91.8"
+      ],
+      "sinonimos": [
+        "derrame pleural",
+        "pleural effusion",
+        "efusion pleural"
+      ],
+      "abreviaciones": [],
+      "patrones_motivo_consulta": [
+        "pleural\\s+effusion",
+        "derrame\\s+pleural"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "tos_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "esfuerzo_respiratorio"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J90",
+          "J91.0",
+          "J91.8"
+        ],
+        "prefijos_admitidos": [
+          "J90",
+          "J91"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J94.0",
+          "J94.8"
+        ],
+        "codigos_antecedentes": [],
+        "codigos_sintomas_excluidos": [
+          "R06.0",
+          "R07.9",
+          "R09.1"
+        ],
+        "codigos_excluidos": [
+          "J93"
+        ],
+        "codigos_diferenciales": [
+          "J18.9",
+          "I50.9",
+          "C34.9"
+        ],
+        "reglas_prefijo": "Categorías J90 y J91 (derrame pleural no clasificado y asociado) en versión ICD-10.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "derrame_pleural",
+      "familia_cie10": "J90",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J90",
+        "J91.0",
+        "J91.8",
+        "J90*",
+        "J91*"
+      ],
+      "etiqueta_objetivo": "dx_derrame_pleural",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_3",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con derrame pleural codificado al ingreso/egreso.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "tos_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "imagen_diagnostica",
+        "esfuerzo_respiratorio"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "La detección objetiva requiere radiografía/ecografía/TC torácica no incluida en triage/vitalsign.",
+        "Los signos de triaje pueden reflejar múltiples diagnósticos concurrentes.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "fibrosis_pulmonar": {
+      "id": "fibrosis_pulmonar",
+      "id_modelo": "fibrosis_pulmonar",
+      "nombre": "Fibrosis pulmonar",
+      "nombre_normalizado": "fibrosis_pulmonar",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_fibrosis_pulmonar",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "J84"
+      ],
+      "subcodigos_cie10": [
+        "J84.1",
+        "J84.10",
+        "J84.111",
+        "J84.112",
+        "J84.89",
+        "J84.9"
+      ],
+      "sinonimos": [
+        "fibrosis pulmonar",
+        "pulmonary fibrosis",
+        "fibrosis pulmonar idiopatica",
+        "idiopathic pulmonary fibrosis",
+        "enfermedad pulmonar intersticial",
+        "interstitial lung disease"
+      ],
+      "abreviaciones": [
+        "ipf",
+        "ild"
+      ],
+      "patrones_motivo_consulta": [
+        "pulmonary\\s+fibrosis",
+        "fibrosis\\s+pulmonar",
+        "\\bipf\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "tos_cat",
+        "hipoxia_motivo_cat",
+        "spo2_cat",
+        "rr_cat",
+        "esfuerzo_respiratorio",
+        "tabaquismo"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J84.1",
+          "J84.10",
+          "J84.111",
+          "J84.112",
+          "J84.17",
+          "J84.89",
+          "J84.9"
+        ],
+        "prefijos_admitidos": [
+          "J84.1",
+          "J84.8",
+          "J84.9"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J84.0"
+        ],
+        "codigos_antecedentes": [],
+        "codigos_sintomas_excluidos": [
+          "R06.0",
+          "R09.02"
+        ],
+        "codigos_excluidos": [
+          "J84.0"
+        ],
+        "codigos_diferenciales": [
+          "J44.9",
+          "I50.9",
+          "J96.1"
+        ],
+        "reglas_prefijo": "Subcategorías fibrosantes e intersticiales J84.1*, J84.8* y J84.9 en versión ICD-10.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "fibrosis_pulmonar",
+      "familia_cie10": "J84",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J84.1",
+        "J84.10",
+        "J84.111",
+        "J84.112",
+        "J84.17",
+        "J84.89",
+        "J84.9",
+        "J84.1*",
+        "J84.8*"
+      ],
+      "etiqueta_objetivo": "dx_fibrosis_pulmonar",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_2",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con enfermedad pulmonar intersticial fibrosante (J84.1*, J84.8*, J84.9).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "tos_cat",
+        "hipoxia_motivo_cat",
+        "spo2_cat",
+        "rr_cat",
+        "imagen_diagnostica",
+        "pruebas_funcionales_pulmonares",
+        "esfuerzo_respiratorio",
+        "tabaquismo"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Requiere habitualmente TC torácica y pruebas funcionales pulmonares/DLCO no presentes en triaje.",
+        "Se excluye J84.0 (proteinosis alveolar) para evitar mezcla clínica bajo J84 completo.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "embolia_pulmonar": {
+      "id": "embolia_pulmonar",
+      "id_modelo": "embolia_pulmonar",
+      "nombre": "Embolia pulmonar",
+      "nombre_normalizado": "embolia_pulmonar",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_embolia_pulmonar",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "I26"
+      ],
+      "subcodigos_cie10": [
+        "I26.0",
+        "I26.02",
+        "I26.09",
+        "I26.9",
+        "I26.92",
+        "I26.99"
+      ],
+      "sinonimos": [
+        "embolia pulmonar",
+        "tromboembolismo pulmonar",
+        "tromboembolia pulmonar",
+        "pulmonary embolism"
+      ],
+      "abreviaciones": [
+        "pe",
+        "tep"
+      ],
+      "patrones_motivo_consulta": [
+        "\\bpe\\b",
+        "\\btep\\b",
+        "pulmonary\\s+embol",
+        "embolia\\s+pulmonar"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "hipoxia_motivo_cat",
+        "spo2_cat",
+        "rr_cat",
+        "fc_cat",
+        "pas_cat"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "I26.0",
+          "I26.02",
+          "I26.09",
+          "I26.9",
+          "I26.92",
+          "I26.99"
+        ],
+        "prefijos_admitidos": [
+          "I26"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "I82.4",
+          "I82.40"
+        ],
+        "codigos_antecedentes": [
+          "Z86.711"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R06.0",
+          "R07.9",
+          "R09.02"
+        ],
+        "codigos_excluidos": [
+          "Z86.711"
+        ],
+        "codigos_diferenciales": [
+          "I21.9",
+          "J93.9",
+          "J18.9"
+        ],
+        "reglas_prefijo": "Categoría I26 y subcódigos I26.* en versión ICD-10; excluye antecedente personal Z86.711 y menciones 'PE' en chiefcomplaint.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "embolia_pulmonar",
+      "familia_cie10": "I26",
+      "capitulo_cie10": "I",
+      "codigos_incluidos": [
+        "I26.0",
+        "I26.02",
+        "I26.09",
+        "I26.9",
+        "I26.92",
+        "I26.99",
+        "I26*"
+      ],
+      "etiqueta_objetivo": "dx_embolia_pulmonar",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_3",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con embolia pulmonar aguda (I26).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "hipoxia_motivo_cat",
+        "spo2_cat",
+        "rr_cat",
+        "fc_cat",
+        "pas_cat",
+        "imagen_diagnostica",
+        "gasometria"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Requiere angiotomografía pulmonar (angio-TC), dímero D o gammagrafía no presentes en tablas de triaje.",
+        "Acrónimo 'PE' en chiefcomplaint excluido por ambigüedad clínica.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "cancer_pulmon": {
+      "id": "cancer_pulmon",
+      "id_modelo": "cancer_pulmon",
+      "nombre": "Cáncer de pulmón",
+      "nombre_normalizado": "cancer_pulmon",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_cancer_pulmon",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "C34"
+      ],
+      "subcodigos_cie10": [
+        "C34.0",
+        "C34.1",
+        "C34.2",
+        "C34.3",
+        "C34.8",
+        "C34.9",
+        "C34.90",
+        "C34.91",
+        "C34.92"
+      ],
+      "sinonimos": [
+        "cancer de pulmon",
+        "cáncer de pulmón",
+        "neoplasia maligna de pulmon",
+        "lung cancer",
+        "malignant neoplasm of bronchus and lung",
+        "bronchogenic carcinoma"
+      ],
+      "abreviaciones": [
+        "nsclc",
+        "sclc"
+      ],
+      "patrones_motivo_consulta": [
+        "lung\\s+cancer",
+        "cancer\\s+de\\s+pulm",
+        "pulmonary\\s+neoplasm"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "tabaquismo",
+        "spo2_cat",
+        "rr_cat"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "C34.0",
+          "C34.1",
+          "C34.2",
+          "C34.3",
+          "C34.8",
+          "C34.9",
+          "C34.90",
+          "C34.91",
+          "C34.92"
+        ],
+        "prefijos_admitidos": [
+          "C34"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "D02.2",
+          "C78.0"
+        ],
+        "codigos_antecedentes": [
+          "Z85.118"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R04.2",
+          "R05",
+          "R91.1"
+        ],
+        "codigos_excluidos": [
+          "Z85.118"
+        ],
+        "codigos_diferenciales": [
+          "A15.0",
+          "J18.9",
+          "J44.9"
+        ],
+        "reglas_prefijo": "Categoría C34 (neoplasia maligna primaria de bronquios y pulmón) en versión ICD-10; excluye Z85.118 (antecedente) y nódulo pulmonar R91.1.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "cancer_pulmon",
+      "familia_cie10": "C34",
+      "capitulo_cie10": "C",
+      "codigos_incluidos": [
+        "C34.0",
+        "C34.1",
+        "C34.2",
+        "C34.3",
+        "C34.8",
+        "C34.9",
+        "C34.90",
+        "C34.91",
+        "C34.92",
+        "C34*"
+      ],
+      "etiqueta_objetivo": "dx_cancer_pulmon",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_2",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con neoplasia maligna primaria de bronquios y pulmón (C34).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "disnea_cat",
+        "dolor_toracico_cat",
+        "spo2_cat",
+        "rr_cat",
+        "tabaquismo",
+        "imagen_diagnostica",
+        "anatomia_patologica"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Confirmación histopatológica e imagenológica no disponible en triage/vitalsign.",
+        "Exposición tabáquica acumulada ausente sin historia estructurada adicional.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "sdra": {
+      "id": "sdra",
+      "id_modelo": "sdra",
+      "nombre": "Síndrome de dificultad respiratoria aguda",
+      "nombre_normalizado": "sdra",
+      "version": "1.1.0",
+      "es_candidata_inicial": true,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_sdra",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "J80"
+      ],
+      "subcodigos_cie10": [
+        "J80"
+      ],
+      "sinonimos": [
+        "sindrome de dificultad respiratoria aguda",
+        "síndrome de dificultad respiratoria aguda",
+        "sindrome de distres respiratorio agudo",
+        "acute respiratory distress syndrome"
+      ],
+      "abreviaciones": [
+        "sdra",
+        "ards"
+      ],
+      "patrones_motivo_consulta": [
+        "\\bsdra\\b",
+        "\\bards\\b",
+        "respiratory\\s+distress"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pas_cat",
+        "esfuerzo_respiratorio",
+        "patron_respiratorio"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J80"
+        ],
+        "prefijos_admitidos": [
+          "J80"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J96.0",
+          "J81.0"
+        ],
+        "codigos_antecedentes": [],
+        "codigos_sintomas_excluidos": [
+          "R06.0",
+          "R06.00",
+          "R09.02"
+        ],
+        "codigos_excluidos": [
+          "P22.0"
+        ],
+        "codigos_diferenciales": [
+          "J96.0",
+          "J81.0",
+          "J18.9"
+        ],
+        "reglas_prefijo": "Código confirmatorio J80 (SDRA del adulto) en versión ICD-10; excluye dificultad respiratoria neonatal P22.0 y síntomas R06.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "sdra",
+      "familia_cie10": "J80",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J80"
+      ],
+      "etiqueta_objetivo": "dx_sdra",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_3",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con síndrome de dificultad respiratoria aguda (J80).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pas_cat",
+        "PaO2",
+        "FiO2",
+        "PaO2/FiO2",
+        "gasometria",
+        "ventilacion",
+        "imagen_diagnostica",
+        "chartevents"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Criterios de Berlín (PaO2/FiO2 <= 300, PEEP/ventilación e infiltrados bilaterales) ausentes en triaje ED.",
+        "Requiere integración UCI (chartevents/labevents) para validez clínica suficiente.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "laringitis_aguda": {
+      "id": "laringitis_aguda",
+      "id_modelo": "laringitis_aguda",
+      "nombre": "Laringitis aguda",
+      "nombre_normalizado": "laringitis_aguda",
+      "version": "1.1.0",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_laringitis_aguda",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "J04"
+      ],
+      "subcodigos_cie10": [
+        "J04.0",
+        "J04.1",
+        "J04.2"
+      ],
+      "sinonimos": [
+        "laringitis aguda",
+        "acute laryngitis",
+        "laringitis",
+        "laryngitis"
+      ],
+      "abreviaciones": [],
+      "patrones_motivo_consulta": [
+        "\\blaryngitis\\b",
+        "\\blaringitis\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "disnea_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J04.0",
+          "J04.1",
+          "J04.2"
+        ],
+        "prefijos_admitidos": [
+          "J04"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J05.0",
+          "J06.9"
+        ],
+        "codigos_antecedentes": [],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R49.0"
+        ],
+        "codigos_excluidos": [
+          "J37.0"
+        ],
+        "codigos_diferenciales": [
+          "J05.0",
+          "J06.9"
+        ],
+        "reglas_prefijo": "Categoría J04 (laringitis y traqueítis agudas) en versión ICD-10.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "laringitis_aguda",
+      "familia_cie10": "J04",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J04.0",
+        "J04.1",
+        "J04.2",
+        "J04*"
+      ],
+      "etiqueta_objetivo": "dx_laringitis_aguda",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_1",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) en urgencias con laringitis o traqueítis aguda (J04).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "tos_cat",
+        "disnea_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "esfuerzo_respiratorio"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Disfonía/estridor y exploración laríngea no están estructurados en variables de triaje actuales.",
+        "Puede presentar baja prevalencia hospitalaria en adultos de MIMIC-IV.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "paro_respiratorio": {
+      "id": "paro_respiratorio",
+      "id_modelo": "paro_respiratorio",
+      "nombre": "Paro respiratorio",
+      "nombre_normalizado": "paro_respiratorio",
+      "version": "2.0.0",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": false,
+      "columna_objetivo": "dx_paro_respiratorio",
+      "columnas_antecedente_relacionadas": [],
+      "codigos_cie10": [
+        "R09.2"
+      ],
+      "subcodigos_cie10": [
+        "R09.2"
+      ],
+      "sinonimos": [
+        "paro respiratorio",
+        "respiratory arrest"
+      ],
+      "abreviaciones": [
+        "resp arrest"
+      ],
+      "patrones_motivo_consulta": [
+        "\\bresp(?:iratory)?\\s+arrest\\b",
+        "paro\\s+respiratorio"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pas_cat"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "R09.2"
+        ],
+        "prefijos_admitidos": [],
+        "codigos_relacionados_no_confirmatorios": [
+          "I46.9"
+        ],
+        "codigos_antecedentes": [],
+        "codigos_sintomas_excluidos": [
+          "R06.0",
+          "R09.02"
+        ],
+        "codigos_excluidos": [
+          "R09.02"
+        ],
+        "codigos_diferenciales": [
+          "J96.0",
+          "I46.9"
+        ],
+        "reglas_prefijo": "Coincidencia exacta exclusiva con R09.2 (paro respiratorio) en versión ICD-10; no se admite prefijo amplio R09 ni síntomas R00-R99.",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "paro_respiratorio",
+      "familia_cie10": "R09.2",
+      "capitulo_cie10": "R",
+      "codigos_incluidos": [
+        "R09.2"
+      ],
+      "etiqueta_objetivo": "dx_paro_respiratorio",
+      "tipo": "candidato",
+      "estado": "BLOQUEADO_POR_FUENTE",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": "OLA_3",
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con evento codificado exactamente como R09.2 (paro respiratorio).",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "pas_cat",
+        "ventilacion",
+        "gasometria",
+        "chartevents"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Código perteneciente al capítulo R (signos y síntomas); solo se admite coincidencia exacta R09.2, nunca prefijo amplio R09.",
+        "Frecuentemente acompañado de fuga temporal o intervención inmediata en reanimación/UCI.",
+        "Conteos reales pendientes de MIMIC-IV."
+      ]
+    },
+    "neumonia": {
+      "id": "neumonia",
+      "id_modelo": "neumonia",
+      "nombre": "Neumonía",
+      "nombre_normalizado": "neumonia",
+      "version": "1.0.0",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_neumonia",
+      "columnas_antecedente_relacionadas": [
+        "ant_neumonia"
+      ],
+      "codigos_cie10": [
+        "J12",
+        "J13",
+        "J14",
+        "J15",
+        "J16",
+        "J18"
+      ],
+      "subcodigos_cie10": [
+        "J12.9",
+        "J13",
+        "J15.9",
+        "J18.0",
+        "J18.1",
+        "J18.9"
+      ],
+      "sinonimos": [
+        "neumonia",
+        "neumonía",
+        "pneumonia"
+      ],
+      "abreviaciones": [
+        "cap",
+        "nac"
+      ],
+      "patrones_motivo_consulta": [
+        "pneumon",
+        "neumon"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "fiebre_cat",
+        "dolor_toracico_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_neumonia"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "columna_binaria_y_diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J12.9",
+          "J13",
+          "J14",
+          "J15.9",
+          "J16.8",
+          "J18.0",
+          "J18.1",
+          "J18.9"
+        ],
+        "prefijos_admitidos": [
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J16",
+          "J18"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J22"
+        ],
+        "codigos_antecedentes": [
+          "Z87.01"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R50.9"
+        ],
+        "codigos_excluidos": [
+          "Z87.01"
+        ],
+        "codigos_diferenciales": [
+          "J20.9",
+          "J90",
+          "I50.9"
+        ],
+        "reglas_prefijo": "Categorías J12-J16 y J18 en versión ICD-10 (modelo existente preservado).",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "neumonia",
+      "familia_cie10": "J18",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J12.9",
+        "J13",
+        "J14",
+        "J15.9",
+        "J16.8",
+        "J18.0",
+        "J18.1",
+        "J18.9",
+        "J12*",
+        "J15*",
+        "J18*"
+      ],
+      "etiqueta_objetivo": "dx_neumonia",
+      "tipo": "preservado",
+      "estado": "PRESERVADO_FASE1",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": null,
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) en urgencias y hospitalización MIMIC-IV / ProSys v1.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "fiebre_cat",
+        "dolor_toracico_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_neumonia",
+        "imagen_diagnostica",
+        "resultados_microbiologicos"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Modelo v1 entrenado con 64 pacientes únicos y temperatura_cat v1 (sin rangos >38.0 °C).",
+        "Imagen radiológica de tórax y microbiología ausentes en triaje ED.",
+        "No reentrenar ni modificar artefactos v1 en esta fase."
+      ],
+      "artefactos_v1_preservados": {
+        "modelo_pkl": "app/modelos_bayesianos/neumonia/modelo_neumonia_v1.pkl",
+        "configuracion": "app/modelos_bayesianos/neumonia/configuracion.json",
+        "metricas": "app/modelos_bayesianos/neumonia/metricas.json",
+        "comparacion_umbrales": "app/modelos_bayesianos/neumonia/comparacion_umbrales.json"
+      }
+    },
+    "insuficiencia_respiratoria": {
+      "id": "insuficiencia_respiratoria",
+      "id_modelo": "insuficiencia_respiratoria",
+      "nombre": "Insuficiencia respiratoria",
+      "nombre_normalizado": "insuficiencia_respiratoria",
+      "version": "1.0.0",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_insuficiencia_respiratoria",
+      "columnas_antecedente_relacionadas": [
+        "ant_insuficiencia_respiratoria",
+        "ant_epoc"
+      ],
+      "codigos_cie10": [
+        "J96"
+      ],
+      "subcodigos_cie10": [
+        "J96.0",
+        "J96.00",
+        "J96.01",
+        "J96.1",
+        "J96.9"
+      ],
+      "sinonimos": [
+        "insuficiencia respiratoria",
+        "respiratory failure"
+      ],
+      "abreviaciones": [
+        "ir",
+        "arf"
+      ],
+      "patrones_motivo_consulta": [
+        "resp(?:iratory)?\\s+fail",
+        "insuf(?:iciencia)?\\s+resp"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "ant_insuficiencia_respiratoria",
+        "ant_epoc"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "columna_binaria_y_diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J96.0",
+          "J96.00",
+          "J96.01",
+          "J96.1",
+          "J96.9"
+        ],
+        "prefijos_admitidos": [
+          "J96"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J80"
+        ],
+        "codigos_antecedentes": [],
+        "codigos_sintomas_excluidos": [
+          "R09.02",
+          "R06.0"
+        ],
+        "codigos_excluidos": [],
+        "codigos_diferenciales": [
+          "J80",
+          "J44.1",
+          "I26.9"
+        ],
+        "reglas_prefijo": "Categoría J96 y subcódigos J96.* en versión ICD-10 (modelo existente preservado).",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "insuficiencia_respiratoria",
+      "familia_cie10": "J96",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J96.0",
+        "J96.00",
+        "J96.01",
+        "J96.1",
+        "J96.9",
+        "J96*"
+      ],
+      "etiqueta_objetivo": "dx_insuficiencia_respiratoria",
+      "tipo": "preservado",
+      "estado": "PRESERVADO_FASE1",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": null,
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con compromiso ventilatorio/oxigenatorio agudo o crónico.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "hipoxia_motivo_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "ant_insuficiencia_respiratoria",
+        "ant_epoc",
+        "gasometria",
+        "PaO2",
+        "FiO2",
+        "ventilacion"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Modelo v1 preservado con evidencia gasométrica (PaO2/FiO2) y soporte ventilatorio ausentes en triaje.",
+        "No modificar PKL ni JSON actuales."
+      ],
+      "artefactos_v1_preservados": {
+        "modelo_pkl": "app/modelos_bayesianos/insuficiencia_respiratoria/modelo_insuficiencia_respiratoria_v1.pkl",
+        "configuracion": "app/modelos_bayesianos/insuficiencia_respiratoria/configuracion.json",
+        "metricas": "app/modelos_bayesianos/insuficiencia_respiratoria/metricas.json",
+        "comparacion_umbrales": "app/modelos_bayesianos/insuficiencia_respiratoria/comparacion_umbrales.json"
+      }
+    },
+    "epoc": {
+      "id": "epoc",
+      "id_modelo": "epoc",
+      "nombre": "EPOC",
+      "nombre_normalizado": "epoc",
+      "version": "1.0.0",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_epoc",
+      "columnas_antecedente_relacionadas": [
+        "ant_epoc"
+      ],
+      "codigos_cie10": [
+        "J44"
+      ],
+      "subcodigos_cie10": [
+        "J44.0",
+        "J44.1",
+        "J44.9"
+      ],
+      "sinonimos": [
+        "epoc",
+        "enfermedad pulmonar obstructiva cronica",
+        "copd",
+        "chronic obstructive pulmonary disease"
+      ],
+      "abreviaciones": [
+        "epoc",
+        "copd"
+      ],
+      "patrones_motivo_consulta": [
+        "\\bcopd\\b",
+        "\\bepoc\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_epoc"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "columna_binaria_y_diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J44.0",
+          "J44.1",
+          "J44.9"
+        ],
+        "prefijos_admitidos": [
+          "J44"
+        ],
+        "codigos_relacionados_no_confirmatorios": [
+          "J41",
+          "J42",
+          "J43"
+        ],
+        "codigos_antecedentes": [
+          "Z87.891"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R05",
+          "R06.0"
+        ],
+        "codigos_excluidos": [],
+        "codigos_diferenciales": [
+          "J45.909",
+          "I50.9"
+        ],
+        "reglas_prefijo": "Categoría J44 en versión ICD-10 (modelo existente preservado).",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "epoc",
+      "familia_cie10": "J44",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J44.0",
+        "J44.1",
+        "J44.9",
+        "J44*"
+      ],
+      "etiqueta_objetivo": "dx_epoc",
+      "tipo": "preservado",
+      "estado": "PRESERVADO_FASE1",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": null,
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) con EPOC estable o exacerbada.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "sexo_cat",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_epoc",
+        "tabaquismo",
+        "pruebas_funcionales_pulmonares"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Espirometría (FEV1/FVC) y tabaquismo estructurado ausentes en tablas triage/vitalsign.",
+        "Modelo v1 preservado intacto."
+      ],
+      "artefactos_v1_preservados": {
+        "modelo_pkl": "app/modelos_bayesianos/epoc/modelo_epoc_v1.pkl",
+        "configuracion": "app/modelos_bayesianos/epoc/configuracion.json",
+        "metricas": "app/modelos_bayesianos/epoc/metricas.json",
+        "comparacion_umbrales": "app/modelos_bayesianos/epoc/comparacion_umbrales.json"
+      }
+    },
+    "asma": {
+      "id": "asma",
+      "id_modelo": "asma",
+      "nombre": "Asma",
+      "nombre_normalizado": "asma",
+      "version": "1.0.0",
+      "es_candidata_inicial": false,
+      "es_modelo_existente": true,
+      "columna_objetivo": "dx_asma",
+      "columnas_antecedente_relacionadas": [
+        "ant_asma"
+      ],
+      "codigos_cie10": [
+        "J45"
+      ],
+      "subcodigos_cie10": [
+        "J45.2",
+        "J45.3",
+        "J45.4",
+        "J45.5",
+        "J45.9"
+      ],
+      "sinonimos": [
+        "asma",
+        "asma bronquial",
+        "asthma",
+        "bronchial asthma"
+      ],
+      "abreviaciones": [],
+      "patrones_motivo_consulta": [
+        "\\basthma\\b",
+        "\\basma\\b"
+      ],
+      "variables_evidencia_sugeridas": [
+        "grupo_edad",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_asma"
+      ],
+      "objetivo": {
+        "tipo": "diagnostico_confirmado",
+        "fuente": "columna_binaria_y_diagnoses_icd",
+        "versiones_icd_admitidas": [
+          10
+        ],
+        "codigos_exactos": [
+          "J45.20",
+          "J45.30",
+          "J45.40",
+          "J45.50",
+          "J45.901",
+          "J45.909"
+        ],
+        "prefijos_admitidos": [
+          "J45"
+        ],
+        "codigos_relacionados_no_confirmatorios": [],
+        "codigos_antecedentes": [
+          "Z82.5"
+        ],
+        "codigos_sintomas_excluidos": [
+          "R06.2",
+          "R06.0"
+        ],
+        "codigos_excluidos": [
+          "Z82.5"
+        ],
+        "codigos_diferenciales": [
+          "J44.9",
+          "J20.9"
+        ],
+        "reglas_prefijo": "Categoría J45 en versión ICD-10 (modelo existente preservado).",
+        "sinonimos_solo_informativos": true
+      },
+      "restricciones": {
+        "min_pacientes_positivos": 20,
+        "min_pacientes_negativos_con_cobertura": 20,
+        "min_pacientes_recomendado": 40
+      },
+      "modelo_id": "asma",
+      "familia_cie10": "J45",
+      "capitulo_cie10": "J",
+      "codigos_incluidos": [
+        "J45.20",
+        "J45.30",
+        "J45.40",
+        "J45.50",
+        "J45.901",
+        "J45.909",
+        "J45*"
+      ],
+      "etiqueta_objetivo": "dx_asma",
+      "tipo": "preservado",
+      "estado": "PRESERVADO_FASE1",
+      "conteos_disponibles": false,
+      "entrenable": "NO_DETERMINADO",
+      "ola_evaluacion": null,
+      "poblacion_objetivo": "Pacientes adultos (>=18 años) atendidos por asma o crisis asmática.",
+      "variables_esenciales": [
+        "grupo_edad",
+        "disnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "ant_asma",
+        "esfuerzo_respiratorio",
+        "pruebas_funcionales_pulmonares"
+      ],
+      "fuentes_requeridas": [
+        "data/mimic/hosp/patients.csv.gz",
+        "data/mimic/hosp/admissions.csv.gz",
+        "data/mimic/hosp/diagnoses_icd.csv.gz",
+        "data/mimic/ed/edstays.csv.gz",
+        "data/mimic/ed/triage.csv.gz",
+        "data/mimic/ed/vitalsign.csv.gz (opcional recomendada)",
+        "data/mimic/hosp/d_icd_diagnoses.csv.gz (opcional enriquecimiento)"
+      ],
+      "limitaciones": [
+        "Sibilancias auscultatorias y flujometría/espirometría ausentes en triage/vitalsign.",
+        "Modelo v1 preservado intacto."
+      ],
+      "artefactos_v1_preservados": {
+        "modelo_pkl": "app/modelos_bayesianos/asma/modelo_asma_v1.pkl",
+        "configuracion": "app/modelos_bayesianos/asma/configuracion.json",
+        "metricas": "app/modelos_bayesianos/asma/metricas.json",
+        "comparacion_umbrales": "app/modelos_bayesianos/asma/comparacion_umbrales.json"
+      }
+    }
+  },
+  "nombre_catalogo": "Condiciones respiratorias y cardiorrespiratorias priorizadas",
+  "capitulos_cie10_incluidos": {
+    "A": "Enfermedades infecciosas",
+    "C": "Neoplasias",
+    "I": "Enfermedades circulatorias",
+    "J": "Enfermedades respiratorias",
+    "R": "Signos y afecciones no clasificadas",
+    "U": "Códigos para propósitos especiales"
+  },
+  "orden_evaluacion_futura_olas": {
+    "nota": "Clasificación preliminar por disponibilidad esperada y complejidad de variables, no aprobación ni garantía de entrenamiento. Los conteos reales de MIMIC-IV podrán cambiar el orden posteriormente.",
+    "OLA_1": [
+      "bronquitis_aguda",
+      "influenza",
+      "covid_19",
+      "laringitis_aguda"
+    ],
+    "OLA_2": [
+      "bronquiectasias",
+      "fibrosis_pulmonar",
+      "tuberculosis_pulmonar",
+      "cancer_pulmon"
+    ],
+    "OLA_3": [
+      "derrame_pleural",
+      "embolia_pulmonar",
+      "sdra",
+      "paro_respiratorio"
+    ]
+  }
+}

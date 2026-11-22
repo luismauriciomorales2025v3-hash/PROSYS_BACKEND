@@ -1,0 +1,76 @@
+{
+  "modelo_id": "influenza",
+  "nota": "Matrices de confusión sobre partición real de validación y prueba (nunca balanceadas).",
+  "umbral_principal_reportado": "seleccionado",
+  "valor_umbral": 0.001767,
+  "validacion_por_umbral": {
+    "0.50": {
+      "verdaderos_negativos": 109176,
+      "falsos_positivos": 0,
+      "falsos_negativos": 81,
+      "verdaderos_positivos": 0
+    },
+    "mejor_f1": {
+      "verdaderos_negativos": 108588,
+      "falsos_positivos": 588,
+      "falsos_negativos": 80,
+      "verdaderos_positivos": 1
+    },
+    "youden": {
+      "verdaderos_negativos": 60518,
+      "falsos_positivos": 48658,
+      "falsos_negativos": 27,
+      "verdaderos_positivos": 54
+    },
+    "orientado_sensibilidad": {
+      "verdaderos_negativos": 53143,
+      "falsos_positivos": 56033,
+      "falsos_negativos": 23,
+      "verdaderos_positivos": 58
+    },
+    "orientado_especificidad": {
+      "verdaderos_negativos": 98285,
+      "falsos_positivos": 10891,
+      "falsos_negativos": 69,
+      "verdaderos_positivos": 12
+    }
+  },
+  "test_por_umbral": {
+    "0.50": {
+      "verdaderos_negativos": 109177,
+      "falsos_positivos": 0,
+      "falsos_negativos": 81,
+      "verdaderos_positivos": 0
+    },
+    "mejor_f1": {
+      "verdaderos_negativos": 108539,
+      "falsos_positivos": 638,
+      "falsos_negativos": 81,
+      "verdaderos_positivos": 0
+    },
+    "youden": {
+      "verdaderos_negativos": 60520,
+      "falsos_positivos": 48657,
+      "falsos_negativos": 31,
+      "verdaderos_positivos": 50
+    },
+    "orientado_sensibilidad": {
+      "verdaderos_negativos": 53195,
+      "falsos_positivos": 55982,
+      "falsos_negativos": 29,
+      "verdaderos_positivos": 52
+    },
+    "orientado_especificidad": {
+      "verdaderos_negativos": 98210,
+      "falsos_positivos": 10967,
+      "falsos_negativos": 72,
+      "verdaderos_positivos": 9
+    },
+    "seleccionado": {
+      "verdaderos_negativos": 108539,
+      "falsos_positivos": 638,
+      "falsos_negativos": 81,
+      "verdaderos_positivos": 0
+    }
+  }
+}

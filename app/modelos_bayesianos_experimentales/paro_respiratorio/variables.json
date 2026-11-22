@@ -1,0 +1,21 @@
+{
+  "modelo_id": "paro_respiratorio",
+  "objetivo": {
+    "nombre": "dx_paro_respiratorio",
+    "estados": [
+      "0",
+      "1"
+    ]
+  },
+  "variables_susalud_disponibles": [
+    "grupo_edad",
+    "sexo",
+    "mes"
+  ],
+  "variables_clinicas_requeridas_faltantes": [
+    "spo2_cat",
+    "rr_cat",
+    "fc_cat",
+    "nivel_conciencia_cat"
+  ]
+}

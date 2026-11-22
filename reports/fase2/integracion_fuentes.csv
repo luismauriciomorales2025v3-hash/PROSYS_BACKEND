@@ -1,0 +1,6 @@
+﻿rol,obligatorio,ruta_esperada,columnas_requeridas,descripcion
+diagnoses,True,data/mimic/hosp/diagnoses_icd.csv.gz,"['subject_id', 'hadm_id (o stay_id)', 'icd_code', 'icd_version']",Diagnósticos hospitalarios o de urgencias codificados (MIMIC-IV diagnoses_icd o exportación autorizada).
+dictionary,False,data/mimic/hosp/d_icd_diagnoses.csv.gz,"['icd_code', 'icd_version', 'long_title']",Diccionario oficial de códigos ICD-9 / ICD-10.
+patients,False,data/mimic/hosp/patients.csv.gz,"['subject_id', 'gender', 'anchor_age']",Metadatos demográficos seudonimizados de pacientes.
+admissions,False,data/mimic/hosp/admissions.csv.gz,"['subject_id', 'hadm_id', 'admittime', 'dischtime']",Admisiones hospitalarias vinculadas por subject_id y hadm_id.
+edstays,False,data/mimic/ed/edstays.csv.gz,"['subject_id', 'stay_id', 'hadm_id']",Estancias en urgencias (MIMIC-IV-ED) para resolver hadm_id desde stay_id.

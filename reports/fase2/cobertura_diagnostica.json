@@ -1,0 +1,13 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:14:25.897110+00:00",
+  "cobertura_visitas_pct": 0.0,
+  "cobertura_pacientes_pct": 0.0,
+  "fuentes_faltantes": [
+    "diagnoses",
+    "dictionary",
+    "patients",
+    "admissions",
+    "edstays"
+  ]
+}

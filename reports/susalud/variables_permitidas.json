@@ -1,0 +1,205 @@
+{
+  "fecha_generacion_utc": "2026-11-22T18:39:38.492054+00:00",
+  "predictores_permitidos": [
+    "grupo_edad",
+    "sexo",
+    "mes",
+    "departamento_afiliado",
+    "departamento_ipress",
+    "tipo_afiliacion",
+    "tipo_cobertura",
+    "subtipo_cobertura",
+    "tipo_profesional"
+  ],
+  "reglas_supresion_privacidad": "Celdas demográficas/geográficas con 1..4 casos suprimidas como <5 en CSVs agregados.",
+  "analisis": [
+    {
+      "variable": "grupo_edad",
+      "cardinalidad": 8,
+      "categorias_raras_menor_1pct": 0,
+      "pct_desconocido": 0.04,
+      "cobertura_pct": 99.96,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": false,
+      "estabilidad_mensual_nota": "Codificación homogénea sep-dic.",
+      "top_categorias_agregadas": {
+        "30-44": 518577,
+        "45-59": 425017,
+        "0-11": 262283,
+        "60-74": 252469,
+        "18-29": 230411,
+        "12-17": 93432,
+        "75+": 78865,
+        "DESCONOCIDO": 721
+      }
+    },
+    {
+      "variable": "sexo",
+      "cardinalidad": 2,
+      "categorias_raras_menor_1pct": 0,
+      "pct_desconocido": 0.0,
+      "cobertura_pct": 100.0,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": false,
+      "estabilidad_mensual_nota": "Codificación homogénea sep-dic.",
+      "top_categorias_agregadas": {
+        "F": 1062843,
+        "M": 798932
+      }
+    },
+    {
+      "variable": "mes",
+      "cardinalidad": 12,
+      "categorias_raras_menor_1pct": 4,
+      "pct_desconocido": 0.0,
+      "cobertura_pct": 100.0,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": false,
+      "estabilidad_mensual_nota": "Codificación homogénea sep-dic.",
+      "top_categorias_agregadas": {
+        "08": 520079,
+        "07": 446652,
+        "09": 415542,
+        "10": 173624,
+        "06": 147627,
+        "05": 61188,
+        "11": 43523,
+        "04": 24151,
+        "03": 12720,
+        "02": 6090
+      }
+    },
+    {
+      "variable": "departamento_afiliado",
+      "cardinalidad": 26,
+      "categorias_raras_menor_1pct": 15,
+      "pct_desconocido": 5.51,
+      "cobertura_pct": 94.49,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": false,
+      "estabilidad_mensual_nota": "Codificación homogénea sep-dic.",
+      "top_categorias_agregadas": {
+        "LAMBAYEQUE": 1225128,
+        "AREQUIPA": 127837,
+        "DESCONOCIDO": 102663,
+        "TUMBES": 87331,
+        "JUNIN": 65539,
+        "PASCO": 65452,
+        "LA LIBERTAD": 29002,
+        "ANCASH": 28868,
+        "ICA": 28805,
+        "CAJAMARCA": 22938
+      }
+    },
+    {
+      "variable": "departamento_ipress",
+      "cardinalidad": 20,
+      "categorias_raras_menor_1pct": 12,
+      "pct_desconocido": 0.23,
+      "cobertura_pct": 99.77,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": true,
+      "estabilidad_mensual_nota": "Codificación homogénea sep-dic.",
+      "top_categorias_agregadas": {
+        "LIMA": 1442770,
+        "AREQUIPA": 160836,
+        "PIURA": 61860,
+        "LA LIBERTAD": 59626,
+        "JUNIN": 25259,
+        "LAMBAYEQUE": 24229,
+        "ANCASH": 20267,
+        "CALLAO": 18107,
+        "CAJAMARCA": 16303,
+        "ICA": 9445
+      }
+    },
+    {
+      "variable": "tipo_afiliacion",
+      "cardinalidad": 12,
+      "categorias_raras_menor_1pct": 7,
+      "pct_desconocido": 0.0,
+      "cobertura_pct": 100.0,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": true,
+      "estabilidad_mensual_nota": "En sep-nov usa etiquetas de texto descriptivo y en dic (esquema TEDEF) usa códigos numéricos; requiere tabla oficial de homologación SUSALUD antes de entrenar.",
+      "top_categorias_agregadas": {
+        "REGULAR": 1393027,
+        "1": 157556,
+        "POTESTATIVO (INDEPENDIENTE)": 124478,
+        "OTROS CONTRIBUTIVOS Y COMPLEMENTARIO": 102624,
+        "SCTR": 59081,
+        "3": 12044,
+        "2": 9487,
+        "5": 3322,
+        "SOAT": 139,
+        "6": 9
+      }
+    },
+    {
+      "variable": "tipo_cobertura",
+      "cardinalidad": 15,
+      "categorias_raras_menor_1pct": 8,
+      "pct_desconocido": 0.03,
+      "cobertura_pct": 99.97,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": true,
+      "estabilidad_mensual_nota": "En sep-nov usa etiquetas de texto descriptivo y en dic (esquema TEDEF) usa códigos numéricos; requiere tabla oficial de homologación SUSALUD antes de entrenar.",
+      "top_categorias_agregadas": {
+        "MEDICINAS ALTERNATIVAS": 1298141,
+        "OTROS": 153471,
+        "4": 141959,
+        "HOSPITALARIO": 121795,
+        "NO APLICA (SEPELIO, PRESTACIONES ECONÓMICAS, ETC.)": 68402,
+        "AMBULATORIO": 25247,
+        "1": 14624,
+        "6": 14171,
+        "EXTRA HOSPITALARIO": 11690,
+        "9": 7908
+      }
+    },
+    {
+      "variable": "subtipo_cobertura",
+      "cardinalidad": 315,
+      "categorias_raras_menor_1pct": 299,
+      "pct_desconocido": 0.0,
+      "cobertura_pct": 100.0,
+      "riesgo_identificacion_indirecta": "moderado",
+      "riesgo_sesgo_institucional": true,
+      "estabilidad_mensual_nota": "Codificación homogénea sep-dic.",
+      "top_categorias_agregadas": {
+        "100": 991266,
+        "101": 126229,
+        "200": 48048,
+        "123": 47249,
+        "150": 43147,
+        "116": 42593,
+        "600": 40391,
+        "409": 37919,
+        "004": 31532,
+        "306": 25026
+      }
+    },
+    {
+      "variable": "tipo_profesional",
+      "cardinalidad": 19,
+      "categorias_raras_menor_1pct": 16,
+      "pct_desconocido": 0.0,
+      "cobertura_pct": 100.0,
+      "riesgo_identificacion_indirecta": "bajo",
+      "riesgo_sesgo_institucional": true,
+      "estabilidad_mensual_nota": "En sep-nov usa etiquetas de texto descriptivo y en dic (esquema TEDEF) usa códigos numéricos; requiere tabla oficial de homologación SUSALUD antes de entrenar.",
+      "top_categorias_agregadas": {
+        "COLEGIO MÉDICO DEL PERÚ": 1579863,
+        "01": 175410,
+        "COLEGIO ODONTOLÓGICO DEL PERÚ": 53649,
+        "PROFESIONAL SIN COLEGIATURA": 17507,
+        "COLEGIO DE PSICÓLOGOS DEL PERÚ": 9547,
+        "COLEGIO DE NUTRICIONISTAS DEL PERÚ": 8048,
+        "COLEGIO DE TECNÓLOGOS MÉDICOS DEL PERÚ": 5591,
+        "03": 5019,
+        "COLEGIO DE ENFERMEROS DEL PERÚ": 3803,
+        "COLEGIO DE OBSTETRAS DEL PERÚ": 1323
+      }
+    }
+  ]
+}

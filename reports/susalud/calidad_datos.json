@@ -1,0 +1,155 @@
+{
+  "fecha_generacion_utc": "2026-11-22T18:39:38.492054+00:00",
+  "filas_totales": 1861775,
+  "pacientes_anonimizados_unicos": 728386,
+  "codigos_cie10_unicos": 6603,
+  "diagnostico_ausente": 0,
+  "paciente_hash_ausente": 0,
+  "fechas_prestacion_invalidas": 0,
+  "fechas_nacimiento_invalidas": 0,
+  "edades_fuera_rango_0_120": 721,
+  "edades_desconocidas": 721,
+  "sexo_desconocido": 0,
+  "ubigeo_afiliado_invalido": 102663,
+  "ubigeo_ipress_invalido": 4191,
+  "periodo_derivado_de_archivo_respaldo": 0,
+  "duplicados_exactos": 0,
+  "duplicados_correlativo": 0,
+  "politica_duplicados": "No se eliminan filas silenciosamente en la cohorte canónica; se documenta el conteo de duplicados exactos y de comprobante/correlativo y su efecto por candidato.",
+  "efecto_duplicados_por_candidato": {
+    "bronquitis_aguda": {
+      "positivos_totales": 17723,
+      "positivos_sin_duplicados_exactos": 17723,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 15797,
+      "pacientes_unicos_sin_duplicados_exactos": 15797,
+      "diferencia_pacientes_unicos": 0
+    },
+    "laringitis_aguda": {
+      "positivos_totales": 10575,
+      "positivos_sin_duplicados_exactos": 10575,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 9796,
+      "pacientes_unicos_sin_duplicados_exactos": 9796,
+      "diferencia_pacientes_unicos": 0
+    },
+    "covid_19": {
+      "positivos_totales": 1717,
+      "positivos_sin_duplicados_exactos": 1717,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 1496,
+      "pacientes_unicos_sin_duplicados_exactos": 1496,
+      "diferencia_pacientes_unicos": 0
+    },
+    "fibrosis_pulmonar": {
+      "positivos_totales": 1277,
+      "positivos_sin_duplicados_exactos": 1277,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 916,
+      "pacientes_unicos_sin_duplicados_exactos": 916,
+      "diferencia_pacientes_unicos": 0
+    },
+    "cancer_pulmon": {
+      "positivos_totales": 2331,
+      "positivos_sin_duplicados_exactos": 2331,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 549,
+      "pacientes_unicos_sin_duplicados_exactos": 549,
+      "diferencia_pacientes_unicos": 0
+    },
+    "influenza": {
+      "positivos_totales": 594,
+      "positivos_sin_duplicados_exactos": 594,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 539,
+      "pacientes_unicos_sin_duplicados_exactos": 539,
+      "diferencia_pacientes_unicos": 0
+    },
+    "bronquiectasias": {
+      "positivos_totales": 579,
+      "positivos_sin_duplicados_exactos": 579,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 454,
+      "pacientes_unicos_sin_duplicados_exactos": 454,
+      "diferencia_pacientes_unicos": 0
+    },
+    "tuberculosis_pulmonar": {
+      "positivos_totales": 329,
+      "positivos_sin_duplicados_exactos": 329,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 259,
+      "pacientes_unicos_sin_duplicados_exactos": 259,
+      "diferencia_pacientes_unicos": 0
+    },
+    "derrame_pleural": {
+      "positivos_totales": 196,
+      "positivos_sin_duplicados_exactos": 196,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 135,
+      "pacientes_unicos_sin_duplicados_exactos": 135,
+      "diferencia_pacientes_unicos": 0
+    },
+    "embolia_pulmonar": {
+      "positivos_totales": 93,
+      "positivos_sin_duplicados_exactos": 93,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 76,
+      "pacientes_unicos_sin_duplicados_exactos": 76,
+      "diferencia_pacientes_unicos": 0
+    },
+    "sdra": {
+      "positivos_totales": 44,
+      "positivos_sin_duplicados_exactos": 44,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 43,
+      "pacientes_unicos_sin_duplicados_exactos": 43,
+      "diferencia_pacientes_unicos": 0
+    },
+    "paro_respiratorio": {
+      "positivos_totales": 2,
+      "positivos_sin_duplicados_exactos": 2,
+      "duplicados_exactos_en_positivos": 0,
+      "pacientes_unicos_totales": 2,
+      "pacientes_unicos_sin_duplicados_exactos": 2,
+      "diferencia_pacientes_unicos": 0
+    }
+  },
+  "diferencias_esquema_codificacion_y_separador": [
+    {
+      "archivo": "PCM_BD_atenciones_tedef_2025_septiembre.csv",
+      "esquema": "descriptivo_40cols",
+      "codificacion": "latin-1",
+      "separador": ",",
+      "cantidad_columnas": 40,
+      "tiene_periodo_publicacion": true,
+      "filas_leidas": 557475
+    },
+    {
+      "archivo": "PCM_BD_atenciones_tedef_2025_octubre_v2.csv",
+      "esquema": "descriptivo_40cols",
+      "codificacion": "latin-1",
+      "separador": ",",
+      "cantidad_columnas": 40,
+      "tiene_periodo_publicacion": true,
+      "filas_leidas": 624806
+    },
+    {
+      "archivo": "PCM_BD_atenciones_tedef_2025_noviembre.csv",
+      "esquema": "descriptivo_40cols",
+      "codificacion": "latin-1",
+      "separador": ",",
+      "cantidad_columnas": 40,
+      "tiene_periodo_publicacion": true,
+      "filas_leidas": 497072
+    },
+    {
+      "archivo": "PCM_BD_atenciones_tedef_2025_diciembre_v2.csv",
+      "esquema": "tedef_tecnico_39cols",
+      "codificacion": "utf-8-sig",
+      "separador": ";",
+      "cantidad_columnas": 39,
+      "tiene_periodo_publicacion": false,
+      "filas_leidas": 182422
+    }
+  ]
+}

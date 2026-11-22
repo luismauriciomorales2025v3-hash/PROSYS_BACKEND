@@ -1,8 +1,10 @@
 import hashlib
 import itertools
+import json
 import time
 from datetime import datetime, timezone
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -13,17 +15,40 @@ from app.models.usuario import Usuario
 from app.schemas.admin_modelos import (
     ArchivoPklInfo,
     AristaModeloAdmin,
+    CandidatoModeloFase1Admin,
+    CandidatoRankingFase2Admin,
     CategoriaNodo,
+    CoberturaDiagnosticaFase2Admin,
     ColumnaCpdAdmin,
+    DetalleCatalogoModeloAdmin,
+    DetalleCandidatoFase1Admin,
+    DetalleCandidatoFase2Admin,
     DetalleEstructuraModeloAdmin,
+    EstadoFase2Admin,
     ItemValidacionModeloAdmin,
+    ListadoCandidatosFase1Admin,
+    ListadoRankingFase2Admin,
     MetricasModeloAdmin,
     NodoModeloAdmin,
     RespuestaSimulacionAdmin,
+    RespuestaSimulacionCatalogoAdmin,
     RespuestaValidacionModelosAdmin,
+    ResumenAuditoriaDatasetAdmin,
+    ResumenCatalogoModeloAdmin,
     ResumenModeloAdmin,
     SolicitudSimulacionAdmin,
     TablaCpdAdmin,
+)
+from app.services.inferencia_epidemiologica import (
+    DICCIONARIO_VARIABLES_EPIDEMIOLOGICAS,
+    listar_catalogo_admin as listar_catalogo_admin_srv,
+    obtener_detalle_no_clinico_catalogo,
+    obtener_modelo_bn_catalogo,
+    simular_catalogo_admin_epi_o_exp,
+    validar_tipo_y_modelo_catalogo,
+)
+from app.services.integracion_datos_clinicos import (
+    ValidadorPrivacidadClinica,
 )
 from app.services.inferencia_bayesiana import (
     cargar_archivo_json,
@@ -106,10 +131,12 @@ def _convertir_a_nativo(valor: Any) -> Any:
 
 
 def _metadatos_presentacion(nombre_variable: str) -> tuple[str, CategoriaNodo, str]:
-    return DICCIONARIO_VARIABLES.get(
-        nombre_variable,
-        (nombre_variable, "otra", "Variable clínica"),
-    )
+    if nombre_variable in DICCIONARIO_VARIABLES:
+        return DICCIONARIO_VARIABLES[nombre_variable]
+    if nombre_variable in DICCIONARIO_VARIABLES_EPIDEMIOLOGICAS:
+        nombre_leg, cat, etq = DICCIONARIO_VARIABLES_EPIDEMIOLOGICAS[nombre_variable]
+        return nombre_leg, cat, etq  # type: ignore[return-value]
+    return (nombre_variable, "otra", "Variable clínica")
 
 
 def _validar_enfermedad(enfermedad: str) -> str:
@@ -472,6 +499,177 @@ def validar_modelos_admin(
 
 
 @router.get(
+    "/catalogo",
+    response_model=list[ResumenCatalogoModeloAdmin],
+    summary="Listar catálogo completo de modelos por categoría para administrador",
+)
+def listar_catalogo_modelos_admin(
+    tipo: str | None = None,
+    admin: Usuario = Depends(exigir_admin),
+) -> list[ResumenCatalogoModeloAdmin]:
+    try:
+        items = listar_catalogo_admin_srv(tipo=tipo)
+        return [ResumenCatalogoModeloAdmin(**item) for item in items]
+    except ValueError as error:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(error),
+        ) from error
+    except FileNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Faltan artefactos de uno o más modelos del catálogo.",
+        ) from error
+
+
+@router.get(
+    "/catalogo/{tipo}/{modelo}",
+    response_model=DetalleCatalogoModeloAdmin,
+    summary="Obtener detalle administrativo por categoría y modelo (sin exponer rutas ni hashes de pacientes)",
+)
+def obtener_detalle_catalogo_admin(
+    tipo: str,
+    modelo: str,
+    admin: Usuario = Depends(exigir_admin),
+) -> DetalleCatalogoModeloAdmin:
+    try:
+        tipo_norm, clave = validar_tipo_y_modelo_catalogo(tipo, modelo)
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+    except KeyError as error:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(error)) from error
+
+    if tipo_norm == "clinico":
+        det_c = obtener_estructura_modelo_admin(clave, admin)
+        return DetalleCatalogoModeloAdmin(
+            tipo_categoria="clinico",
+            clave=det_c.clave,
+            nombre_legible=det_c.nombre_legible,
+            nombre_modelo=det_c.nombre_modelo,
+            version=det_c.version,
+            estado=det_c.estado,
+            tipo_modelo=det_c.tipo_modelo,
+            estructura=det_c.estructura,
+            estimador=det_c.estimador,
+            semilla_utilizada=det_c.semilla_utilizada,
+            fecha_entrenamiento=det_c.fecha_entrenamiento,
+            objetivo=det_c.objetivo,
+            objetivo_legible=det_c.objetivo_legible,
+            tiene_pkl=True,
+            permite_cpd=True,
+            permite_simulacion=True,
+            validado=det_c.validado,
+            numero_nodos=det_c.numero_nodos,
+            numero_aristas=det_c.numero_aristas,
+            numero_cpds=det_c.numero_cpds,
+            archivo_pkl=det_c.archivo_pkl.model_dump(),
+            nodos=det_c.nodos,
+            aristas=det_c.aristas,
+            variables_evidencia=det_c.variables_evidencia,
+            advertencias=det_c.advertencias,
+            limitaciones=det_c.limitaciones,
+            detalle_clinico=det_c,
+            nota_probabilistica=det_c.nota_probabilistica,
+        )
+
+    try:
+        det = obtener_detalle_no_clinico_catalogo(tipo_norm, clave)
+        return DetalleCatalogoModeloAdmin(**det, nota_probabilistica=NOTA_PROBABILISTICA)
+    except FileNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Artefactos no disponibles para '{clave}'.",
+        ) from error
+
+
+@router.get(
+    "/catalogo/{tipo}/{modelo}/cpds/{nodo}",
+    response_model=TablaCpdAdmin,
+    summary="Obtener tabla CPD real de un modelo del catálogo (no disponible para modelo conceptual)",
+)
+def obtener_cpd_catalogo_admin(
+    tipo: str,
+    modelo: str,
+    nodo: str,
+    admin: Usuario = Depends(exigir_admin),
+) -> TablaCpdAdmin:
+    try:
+        tipo_norm, clave = validar_tipo_y_modelo_catalogo(tipo, modelo)
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+    except KeyError as error:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(error)) from error
+
+    try:
+        bn = obtener_modelo_bn_catalogo(tipo_norm, clave)
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+    except FileNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Archivo PKL no disponible para '{clave}'.",
+        ) from error
+
+    nodos_validos = {str(n) for n in bn.nodes()}
+    if nodo not in nodos_validos:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"El nodo '{nodo}' no existe en el modelo '{clave}'.",
+        )
+    return _serializar_cpd(enfermedad=clave, modelo=bn, nodo=nodo)
+
+
+@router.post(
+    "/catalogo/{tipo}/{modelo}/simular",
+    response_model=RespuestaSimulacionCatalogoAdmin,
+    summary="Simulación administrativa de solo lectura en catálogo (bloqueada para bloqueados y conceptual)",
+)
+def simular_catalogo_admin(
+    tipo: str,
+    modelo: str,
+    solicitud: SolicitudSimulacionAdmin,
+    admin: Usuario = Depends(exigir_admin),
+) -> RespuestaSimulacionCatalogoAdmin:
+    try:
+        tipo_norm, clave = validar_tipo_y_modelo_catalogo(tipo, modelo)
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+    except KeyError as error:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(error)) from error
+
+    inicio = time.perf_counter()
+    if tipo_norm == "clinico":
+        sim_c = simular_inferencia_admin(clave, solicitud, admin)
+        return RespuestaSimulacionCatalogoAdmin(
+            tipo_categoria="clinico",
+            modelo_id=sim_c.enfermedad,
+            nombre_legible=sim_c.nombre_legible,
+            nombre_modelo=sim_c.nombre_modelo,
+            objetivo=sim_c.objetivo,
+            probabilidad_presencia=sim_c.probabilidad_presencia,
+            probabilidad_ausencia=sim_c.probabilidad_ausencia,
+            probabilidad_porcentaje=sim_c.probabilidad_porcentaje,
+            evidencias_utilizadas=sim_c.evidencias_utilizadas,
+            evidencias_descartadas=sim_c.evidencias_descartadas,
+            avisos_simulacion=sim_c.avisos_simulacion,
+            duracion_ms=sim_c.duracion_ms,
+        )
+
+    try:
+        res_sim = simular_catalogo_admin_epi_o_exp(tipo_norm, clave, solicitud.evidencias)
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+    except FileNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Artefactos no disponibles para '{clave}'.",
+        ) from error
+
+    duracion_ms = round((time.perf_counter() - inicio) * 1000, 3)
+    return RespuestaSimulacionCatalogoAdmin(**res_sim, duracion_ms=duracion_ms)
+
+
+@router.get(
     "/{enfermedad}",
     response_model=DetalleEstructuraModeloAdmin,
     summary="Obtener estructura completa, métricas y hash de un modelo bayesiano",
@@ -695,4 +893,238 @@ def simular_inferencia_admin(
             "No se guarda en el historial",
             "Resultado experimental",
         ],
+    )
+
+
+RUTA_REPORTES_FASE1 = Path(__file__).resolve().parents[2] / "reports"
+
+router_auditoria_fase1 = APIRouter(
+    prefix="/api/admin/modelos",
+    tags=["Administración - Auditoría de Modelos (Fase 1)"],
+)
+
+
+def _leer_reporte_json_fase1(nombre_archivo: str) -> dict[str, Any]:
+    ruta = RUTA_REPORTES_FASE1 / nombre_archivo
+    if not ruta.exists():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "La auditoría de modelos de Fase 1 aún no ha sido ejecutada "
+                "o el informe solicitado no se encuentra disponible."
+            ),
+        )
+    try:
+        with open(ruta, "r", encoding="utf-8") as archivo:
+            contenido = json.load(archivo)
+    except (OSError, json.JSONDecodeError) as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="El informe de auditoría de Fase 1 no pudo ser leído correctamente.",
+        ) from error
+
+    if not isinstance(contenido, dict):
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="El formato del informe de auditoría de Fase 1 es inválido.",
+        )
+    return contenido
+
+
+@router_auditoria_fase1.get(
+    "/auditoria",
+    response_model=ResumenAuditoriaDatasetAdmin,
+    summary="Obtener el resumen de auditoría del dataset (Fase 1)",
+)
+def obtener_auditoria_fase1_admin(
+    admin: Usuario = Depends(exigir_admin),
+) -> ResumenAuditoriaDatasetAdmin:
+    datos = _leer_reporte_json_fase1("auditoria_dataset_modelos.json")
+    return ResumenAuditoriaDatasetAdmin(
+        fase=datos["fase"],
+        fecha_generacion_utc=datos["fecha_generacion_utc"],
+        semilla=datos["semilla"],
+        parametros=datos["parametros"],
+        dataset={
+            "nombre_archivo": datos["dataset"].get("nombre_archivo"),
+            "ruta_dataset": datos["dataset"].get("ruta_dataset"),
+            "sha256": datos["dataset"].get("sha256"),
+            "tamano_bytes": datos["dataset"].get("tamano_bytes"),
+            "codificacion": datos["dataset"].get("codificacion"),
+            "separador": datos["dataset"].get("separador"),
+        },
+        estructura_dataset=datos["estructura_dataset"],
+        diagnosticos_y_codigos=datos["diagnosticos_y_codigos"],
+        inconsistencias_detectadas=datos.get("inconsistencias_detectadas", []),
+        resumen_capacidad=datos["resumen_capacidad"],
+    )
+
+
+@router_auditoria_fase1.get(
+    "/candidatos",
+    response_model=ListadoCandidatosFase1Admin,
+    summary="Listar el ranking reproducible de modelos candidatos evaluados (Fase 1)",
+)
+def listar_candidatos_fase1_admin(
+    admin: Usuario = Depends(exigir_admin),
+) -> ListadoCandidatosFase1Admin:
+    datos = _leer_reporte_json_fase1("ranking_modelos_candidatos.json")
+    ranking = [CandidatoModeloFase1Admin(**item) for item in datos["ranking"]]
+    return ListadoCandidatosFase1Admin(
+        fecha_generacion_utc=datos["fecha_generacion_utc"],
+        semilla=datos["semilla"],
+        min_positive_patients=datos["min_positive_patients"],
+        top_n=datos["top_n"],
+        formula_viabilidad=datos["formula_viabilidad"],
+        cantidad_seleccionados_nuevos=datos["cantidad_seleccionados_nuevos"],
+        ids_seleccionados_nuevos=datos["ids_seleccionados_nuevos"],
+        reemplazos=datos.get("reemplazos", []),
+        ranking=ranking,
+    )
+
+
+@router_auditoria_fase1.get(
+    "/candidatos/{modelo_id}",
+    response_model=DetalleCandidatoFase1Admin,
+    summary="Obtener el detalle auditado y control de fugas de un modelo candidato (Fase 1)",
+)
+def obtener_detalle_candidato_fase1_admin(
+    modelo_id: str,
+    admin: Usuario = Depends(exigir_admin),
+) -> DetalleCandidatoFase1Admin:
+    clave = modelo_id.strip().lower()
+    datos = _leer_reporte_json_fase1("ranking_modelos_candidatos.json")
+    for item in datos["ranking"]:
+        if str(item.get("id_modelo", "")).lower() == clave:
+            return DetalleCandidatoFase1Admin(**item)
+
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail=f"No existe registro de auditoría para el modelo candidato '{modelo_id}'.",
+    )
+
+
+RUTA_REPORTES_FASE2 = Path(__file__).resolve().parents[2] / "reports" / "fase2"
+
+
+def _leer_reporte_json_fase2(nombre_archivo: str) -> dict[str, Any]:
+    ruta = RUTA_REPORTES_FASE2 / nombre_archivo
+    if not ruta.exists():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "La integración y auditoría diagnóstica de Fase 2 aún no ha sido ejecutada "
+                "o el informe solicitado no se encuentra disponible."
+            ),
+        )
+    try:
+        with open(ruta, "r", encoding="utf-8") as archivo:
+            contenido = json.load(archivo)
+    except (OSError, json.JSONDecodeError) as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="El informe de Fase 2 no pudo ser leído correctamente.",
+        ) from error
+
+    if not isinstance(contenido, dict):
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="El formato del informe de Fase 2 es inválido.",
+        )
+    return ValidadorPrivacidadClinica.validar_sin_identificadores_en_endpoint(contenido)
+
+
+@router_auditoria_fase1.get(
+    "/fase2/estado",
+    response_model=EstadoFase2Admin,
+    summary="Consultar el estado de integración de fuentes clínicas (Fase 2)",
+)
+def obtener_estado_fase2_admin(
+    admin: Usuario = Depends(exigir_admin),
+) -> EstadoFase2Admin:
+    datos = _leer_reporte_json_fase2("integracion_fuentes.json")
+    dataset_v2 = datos.get("dataset_v2")
+    return EstadoFase2Admin(
+        estado_general=datos["estado_general"],
+        fecha_generacion_utc=datos["fecha_generacion_utc"],
+        modalidad_detectada=datos.get("modalidad_detectada", "DESCONOCIDA"),
+        dataset_v2_construido=bool(dataset_v2),
+        dataset_base=datos.get("dataset_base", {}),
+        dataset_v2=dataset_v2,
+        fuentes_encontradas=datos.get("fuentes_encontradas", []),
+        fuentes_faltantes=datos.get("fuentes_faltantes", []),
+        nota=datos.get("nota"),
+    )
+
+
+@router_auditoria_fase1.get(
+    "/fase2/cobertura",
+    response_model=CoberturaDiagnosticaFase2Admin,
+    summary="Consultar cobertura diagnóstica CIE-10 y resultado de integración (Fase 2)",
+)
+def obtener_cobertura_fase2_admin(
+    admin: Usuario = Depends(exigir_admin),
+) -> CoberturaDiagnosticaFase2Admin:
+    datos = _leer_reporte_json_fase2("cobertura_diagnostica.json")
+    resumen_join = datos.get("resumen_join")
+    cobertura_vis = (
+        float(resumen_join.get("porcentaje_cobertura_visitas", 0.0))
+        if isinstance(resumen_join, dict)
+        else float(datos.get("cobertura_visitas_pct", 0.0))
+    )
+    cobertura_pac = (
+        float(resumen_join.get("porcentaje_cobertura_pacientes", 0.0))
+        if isinstance(resumen_join, dict)
+        else float(datos.get("cobertura_pacientes_pct", 0.0))
+    )
+    return CoberturaDiagnosticaFase2Admin(
+        estado_general=datos["estado_general"],
+        fecha_generacion_utc=datos["fecha_generacion_utc"],
+        resumen_join=resumen_join,
+        cobertura_visitas_pct=cobertura_vis,
+        cobertura_pacientes_pct=cobertura_pac,
+        fuentes_faltantes=datos.get("fuentes_faltantes", []),
+        por_modelo=datos.get("por_modelo", {}),
+    )
+
+
+@router_auditoria_fase1.get(
+    "/fase2/ranking",
+    response_model=ListadoRankingFase2Admin,
+    summary="Listar el ranking de modelos evaluados con etiquetas CIE-10 (Fase 2)",
+)
+def obtener_ranking_fase2_admin(
+    admin: Usuario = Depends(exigir_admin),
+) -> ListadoRankingFase2Admin:
+    datos = _leer_reporte_json_fase2("ranking_modelos_fase2.json")
+    ranking = [CandidatoRankingFase2Admin(**item) for item in datos.get("ranking", [])]
+    return ListadoRankingFase2Admin(
+        estado_general=datos["estado_general"],
+        fecha_generacion_utc=datos["fecha_generacion_utc"],
+        cantidad_seleccionados=int(datos.get("cantidad_seleccionados", 0)),
+        ids_seleccionados=datos.get("ids_seleccionados", []),
+        carpetas_creadas=datos.get("carpetas_creadas", []),
+        ranking=ranking,
+    )
+
+
+@router_auditoria_fase1.get(
+    "/fase2/candidatos/{modelo_id}",
+    response_model=DetalleCandidatoFase2Admin,
+    summary="Consultar detalle de un modelo candidato en Fase 2",
+)
+def obtener_detalle_candidato_fase2_admin(
+    modelo_id: str,
+    admin: Usuario = Depends(exigir_admin),
+) -> DetalleCandidatoFase2Admin:
+    clave = modelo_id.strip().lower()
+    datos = _leer_reporte_json_fase2("ranking_modelos_fase2.json")
+    estado_gen = datos["estado_general"]
+    for item in datos.get("ranking", []):
+        if str(item.get("modelo_id", "")).lower() == clave:
+            return DetalleCandidatoFase2Admin(estado_general=estado_gen, **item)
+
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail=f"No existe registro de Fase 2 para el modelo '{modelo_id}'.",
     )

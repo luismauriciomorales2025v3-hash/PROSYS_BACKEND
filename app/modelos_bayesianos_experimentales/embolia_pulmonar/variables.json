@@ -1,0 +1,140 @@
+{
+  "modelo_id": "embolia_pulmonar",
+  "objetivo": {
+    "nombre": "dx_embolia_pulmonar",
+    "estados": [
+      "0",
+      "1"
+    ]
+  },
+  "predictores": [
+    {
+      "nombre": "grupo_edad",
+      "estados": [
+        "0-11",
+        "12-17",
+        "18-29",
+        "30-44",
+        "45-59",
+        "60-74",
+        "75+",
+        "OTROS"
+      ],
+      "regla_agrupacion_train": {
+        "umbral_frecuencia_min": 2549,
+        "categorias_frecuentes": [
+          "0-11",
+          "12-17",
+          "18-29",
+          "30-44",
+          "45-59",
+          "60-74",
+          "75+"
+        ],
+        "categorias_agrupadas": {
+          "DESCONOCIDO": "OTROS"
+        },
+        "usa_otros": true,
+        "estados_modelo": [
+          "0-11",
+          "12-17",
+          "18-29",
+          "30-44",
+          "45-59",
+          "60-74",
+          "75+",
+          "OTROS"
+        ]
+      }
+    },
+    {
+      "nombre": "sexo",
+      "estados": [
+        "F",
+        "M"
+      ],
+      "regla_agrupacion_train": {
+        "umbral_frecuencia_min": 2549,
+        "categorias_frecuentes": [
+          "F",
+          "M"
+        ],
+        "categorias_agrupadas": {},
+        "usa_otros": false,
+        "estados_modelo": [
+          "F",
+          "M"
+        ]
+      }
+    },
+    {
+      "nombre": "mes",
+      "estados": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "OTROS"
+      ],
+      "regla_agrupacion_train": {
+        "umbral_frecuencia_min": 2549,
+        "categorias_frecuentes": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11"
+        ],
+        "categorias_agrupadas": {
+          "12": "OTROS"
+        },
+        "usa_otros": true,
+        "estados_modelo": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "OTROS"
+        ]
+      }
+    }
+  ],
+  "variables_prohibidas_excluidas": [
+    "codigo_cie10_original",
+    "codigo_cie10_normalizado",
+    "paciente_hash",
+    "hashes_ipress_iafas",
+    "tipo_hospitalizacion",
+    "fecha_ingreso",
+    "fecha_egreso",
+    "tipo_egreso",
+    "dias_estancia",
+    "gastos_copagos_liquidaciones",
+    "departamento_ipress",
+    "tipo_afiliacion",
+    "tipo_cobertura",
+    "subtipo_cobertura",
+    "tipo_profesional",
+    "departamento_ipress"
+  ]
+}

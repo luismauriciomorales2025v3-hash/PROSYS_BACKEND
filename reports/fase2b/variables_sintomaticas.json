@@ -1,0 +1,46 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:59:43.071288+00:00",
+  "conteos_disponibles": false,
+  "motivo_bloqueo": "Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.",
+  "version_reglas": "2.0.0",
+  "acronimos_ambiguos_excluidos": [
+    "PE",
+    "ILI",
+    "CP",
+    "SOB+sin_contexto_dx"
+  ],
+  "manejo_negaciones": "Ventana léxica previa de hasta 28 caracteres dentro de la misma cláusula (no/denies/without/w/o/negative for/sin/niega).",
+  "reglas": {
+    "tos_cat": {
+      "descripcion": "Tos referida en motivo de consulta (triaje).",
+      "patron": "\\b(?:cough|coughing|productive\\s+cough|dry\\s+cough|tos)\\b",
+      "valor_ausente": "DESCONOCIDO"
+    },
+    "disnea_cat": {
+      "descripcion": "Disnea o dificultad respiratoria en triaje.",
+      "patron": "\\b(?:dyspnea|dyspneic|shortness\\s+of\\s+breath|sob|difficulty\\s+breathing|breathlessness|short\\s+of\\s+breath|disnea|falta\\s+de\\s+aire)\\b",
+      "valor_ausente": "DESCONOCIDO"
+    },
+    "fiebre_cat": {
+      "descripcion": "Fiebre o escalofríos febriles referidos en triaje.",
+      "patron": "\\b(?:fever|fevers|febrile|pyrexia|fiebre)\\b",
+      "valor_ausente": "NO"
+    },
+    "dolor_toracico_cat": {
+      "descripcion": "Dolor torácico o pleurítico referido en triaje.",
+      "patron": "\\b(?:chest\\s+pain|chest\\s+tightness|chest\\s+pressure|pleuritic\\s+pain|dolor\\s+toracico|dolor\\s+de\\s+pecho)\\b",
+      "valor_ausente": "NO"
+    },
+    "hipoxia_motivo_cat": {
+      "descripcion": "Hipoxia o desaturación mencionada explícitamente en triaje.",
+      "patron": "\\b(?:hypoxia|hypoxemia|desaturation|low\\s+o2|low\\s+spo2|low\\s+oxygen|hipoxia|desaturacion)\\b",
+      "valor_ausente": "NO"
+    },
+    "esputo_motivo_cat": {
+      "descripcion": "Producción de esputo o tos productiva documentada en triaje.",
+      "patron": "\\b(?:sputum|productive\\s+cough|phlegm|hemoptysis|esputo|flema)\\b",
+      "valor_ausente": "DESCONOCIDO"
+    }
+  }
+}

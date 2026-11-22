@@ -7,6 +7,7 @@ from app.database import get_db
 from app.models.usuario import Usuario
 
 ID_ROL_ADMIN = 1
+ID_ROL_ESPECIALISTA = 2
 
 esquema_bearer = HTTPBearer(auto_error=False)
 
@@ -42,5 +43,16 @@ def exigir_admin(usuario: Usuario = Depends(obtener_usuario_actual)) -> Usuario:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="No tienes permiso para esta acción",
+        )
+    return usuario
+
+
+def exigir_admin_o_especialista(usuario: Usuario = Depends(obtener_usuario_actual)) -> Usuario:
+    """Permite acceso únicamente a administradores o especialistas aprobados."""
+    roles_permitidos = {ID_ROL_ADMIN, ID_ROL_ESPECIALISTA}
+    if not any(ur.id_rol in roles_permitidos for ur in usuario.roles):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="No tienes permiso para acceder al módulo epidemiológico",
         )
     return usuario
