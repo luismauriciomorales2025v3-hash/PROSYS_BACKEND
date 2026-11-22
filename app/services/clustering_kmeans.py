@@ -1,5 +1,5 @@
 """
-Clustering de pacientes con K-Medoids (PAM) y distancia de Gower.
+Clustering de pacientes con K-Medoids y distancia de Gower.
 
 Sigue el diagrama de flujo del proyecto:
   1. Consultar y consolidar datos     -> cargar_datos()
@@ -10,15 +10,20 @@ Sigue el diagrama de flujo del proyecto:
   6. ¿Cambió algún medoide?           -> bucle de kmedoids()
   7. Guardar resultados               -> guardar_resultados()
 
-Solo necesita numpy. El algoritmo (matriz_gower, kmedoids, elegir_k) no usa la
-base de datos, así que se puede probar sin conexión:
+El núcleo numérico se prueba sin base de datos. El módulo también utiliza
+SQLAlchemy y joblib para consultar y guardar el modelo:
 
     python -m app.services.clustering_kmeans
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
+from pathlib import Path
+import unicodedata
+from uuid import uuid4
 
+import joblib
 import numpy as np
+from sqlalchemy import func
 
 # ---------------------------------------------------------------------------
 # Configuración (ajustar aquí, no dentro de las funciones)
@@ -35,10 +40,13 @@ PESOS = {
 
 # Valores de diccionario_clinico.categoria que corresponden a síntomas.
 # Se comparan sin tildes ni mayúsculas. VERIFICAR con los datos reales.
-CATEGORIAS_SINTOMA = {"sintoma", "síntoma", "sintomas", "síntomas"}
+CATEGORIAS_SINTOMA = {"sintoma", "sintomas"}
+CATEGORIAS_ANTECEDENTE = {"antecedente_respiratorio"}
 
-K_MAXIMO = 8           # mayor k que se prueba en elegir_k()
+K_MAXIMO = 9           # mayor k que se prueba en elegir_k()
+MIN_PACIENTES = 10
 MAX_ITERACIONES = 100  # tope del bucle (el diagrama no lo muestra, pero hace falta)
+RUTA_MODELO = Path(__file__).resolve().parents[1] / "ml_artifacts" / "modelo_clustering.joblib"
 
 
 # ---------------------------------------------------------------------------
@@ -51,78 +59,97 @@ class DatosClustering:
     edad: np.ndarray             # (n,) años; NaN si falta
     sexo: np.ndarray             # (n,) 0/1; NaN si falta
     signos: np.ndarray           # (n, 3) SpO2, FR, temperatura; NaN si falta
-    sintomas: np.ndarray         # (n, m) 0/1 síntoma presente
-    antecedentes: np.ndarray     # (n, p) 0/1 antecedente registrado
+    sintomas: np.ndarray         # (n, m) 0/1; NaN si no se evaluó
+    antecedentes: np.ndarray     # (n, p) 0/1; NaN si no se evaluó
     nombres_sintomas: list
     nombres_antecedentes: list
+    ids_sintomas: list[int] = field(default_factory=list)
+    ids_antecedentes: list[int] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
 # Distancia de Gower (paso 4)
 # ---------------------------------------------------------------------------
 
-def _distancia_bloque_numerico(columnas, es_categorica):
-    """Gower para columnas numéricas/categóricas. NaN donde no hay nada comparable."""
-    n = len(columnas[0])
-    suma = np.zeros((n, n))
-    comparables = np.zeros((n, n))
-
-    for x, categorica in zip(columnas, es_categorica):
-        valido = ~np.isnan(x)
-        if valido.sum() < 2:
-            continue
-        if categorica:
-            d = (x[:, None] != x[None, :]).astype(float)       # 0 si igual, 1 si distinto
-        else:
-            rango = np.nanmax(x) - np.nanmin(x)
-            if rango == 0:
-                continue
-            d = np.abs(x[:, None] - x[None, :]) / rango        # diferencia normalizada 0..1
-        ok = valido[:, None] & valido[None, :]
-        suma += np.where(ok, d, 0.0)
-        comparables += ok
-
-    with np.errstate(invalid="ignore", divide="ignore"):
-        D = suma / comparables
-    D[comparables == 0] = np.nan
-    return D
+def _rango_valido(valores: np.ndarray) -> float:
+    """Devuelve el rango observado durante el entrenamiento."""
+    validos = valores[~np.isnan(valores)]
+    return float(validos.max() - validos.min()) if validos.size else 0.0
 
 
-def _distancia_jaccard(B):
-    """Gower para binarias asimétricas: que ambos NO tengan un síntoma no los acerca."""
-    B = B.astype(float)
-    interseccion = B @ B.T
-    s = B.sum(axis=1)
-    union = s[:, None] + s[None, :] - interseccion
-    with np.errstate(invalid="ignore", divide="ignore"):
-        D = 1.0 - interseccion / union
-    D[union == 0] = np.nan   # ninguno de los dos tiene nada marcado: no hay qué comparar
-    return D
-
-
-def matriz_gower(datos: DatosClustering, pesos=PESOS) -> np.ndarray:
-    """Matriz (n x n) de distancias entre pacientes, de 0 (idénticos) a 1 (nada en común)."""
-    bloques = {
-        "demografico": _distancia_bloque_numerico([datos.edad, datos.sexo], [False, True]),
-        "signos": _distancia_bloque_numerico(
-            [datos.signos[:, j] for j in range(datos.signos.shape[1])], [False] * datos.signos.shape[1]
-        ),
-        "sintomas": _distancia_jaccard(datos.sintomas),
-        "antecedentes": _distancia_jaccard(datos.antecedentes),
+def ajustar_rangos(datos: DatosClustering) -> dict:
+    """Fija la escala numérica para entrenamiento y clasificación posterior."""
+    return {
+        "edad": _rango_valido(datos.edad),
+        "signos": [_rango_valido(datos.signos[:, j]) for j in range(datos.signos.shape[1])],
     }
 
-    n = len(datos.ids)
-    suma = np.zeros((n, n))
-    peso_total = np.zeros((n, n))
-    for nombre, Db in bloques.items():
-        ok = ~np.isnan(Db)
-        suma += np.where(ok, Db * pesos[nombre], 0.0)
-        peso_total += np.where(ok, pesos[nombre], 0.0)
 
-    # Si dos pacientes no tienen ningún dato comparable, se consideran lejanos (1.0)
-    D = np.where(peso_total > 0, suma / np.where(peso_total > 0, peso_total, 1.0), 1.0)
-    np.fill_diagonal(D, 0.0)
-    return D
+def _distancia_bloque_numerico(columnas, es_categorica, rangos, destino):
+    """Distancia entre dos conjuntos; omite pares sin valores comparables."""
+    suma = np.zeros((len(columnas[0]), len(destino[0])))
+    comparables = np.zeros_like(suma)
+
+    for x, y, categorica, rango in zip(columnas, destino, es_categorica, rangos):
+        ok = (~np.isnan(x))[:, None] & (~np.isnan(y))[None, :]
+        if not categorica and rango <= 0:
+            continue
+        if categorica:
+            distancia = (x[:, None] != y[None, :]).astype(float)
+        else:
+            distancia = np.minimum(np.abs(x[:, None] - y[None, :]) / rango, 1.0)
+        suma += np.where(ok, distancia, 0.0)
+        comparables += ok
+
+    return np.divide(suma, comparables, out=np.full_like(suma, np.nan), where=comparables > 0)
+
+
+def _distancia_jaccard(origen: np.ndarray, destino: np.ndarray) -> np.ndarray:
+    """Jaccard asimétrico: ausencias conjuntas y datos no evaluados no aportan."""
+    presentes_x = (origen == 1).astype(float)
+    presentes_y = (destino == 1).astype(float)
+    validos_x = (~np.isnan(origen)).astype(float)
+    validos_y = (~np.isnan(destino)).astype(float)
+    interseccion = presentes_x @ presentes_y.T
+    union = presentes_x @ validos_y.T + validos_x @ presentes_y.T - interseccion
+    coincidencia = np.divide(interseccion, union, out=np.zeros_like(union), where=union > 0)
+    distancia = 1.0 - coincidencia
+    distancia[union == 0] = np.nan
+    return distancia
+
+
+def distancia_gower(origen: DatosClustering, destino: DatosClustering, rangos: dict,
+                    pesos: dict = PESOS) -> np.ndarray:
+    """Compara pacientes con la escala fijada en el entrenamiento."""
+    signos_x = [origen.signos[:, j] for j in range(origen.signos.shape[1])]
+    signos_y = [destino.signos[:, j] for j in range(destino.signos.shape[1])]
+    bloques = {
+        "demografico": _distancia_bloque_numerico(
+            [origen.edad, origen.sexo], [False, True], [rangos["edad"], 1.0],
+            [destino.edad, destino.sexo],
+        ),
+        "signos": _distancia_bloque_numerico(
+            signos_x, [False] * len(signos_x), rangos["signos"], signos_y,
+        ),
+        "sintomas": _distancia_jaccard(origen.sintomas, destino.sintomas),
+        "antecedentes": _distancia_jaccard(origen.antecedentes, destino.antecedentes),
+    }
+
+    suma = np.zeros((len(origen.ids), len(destino.ids)))
+    peso_total = np.zeros_like(suma)
+    for nombre, bloque in bloques.items():
+        comparable = ~np.isnan(bloque)
+        suma += np.where(comparable, bloque * pesos[nombre], 0.0)
+        peso_total += np.where(comparable, pesos[nombre], 0.0)
+
+    return np.divide(suma, peso_total, out=np.ones_like(suma), where=peso_total > 0)
+
+
+def matriz_gower(datos: DatosClustering, pesos: dict = PESOS, rangos: dict | None = None) -> np.ndarray:
+    """Matriz simétrica de distancias; usa rangos existentes si se proporcionan."""
+    distancia = distancia_gower(datos, datos, rangos if rangos is not None else ajustar_rangos(datos), pesos)
+    np.fill_diagonal(distancia, 0.0)
+    return distancia
 
 
 # ---------------------------------------------------------------------------
@@ -209,8 +236,8 @@ def silueta(D, etiquetas) -> float:
 def elegir_k(D, k_maximo=K_MAXIMO):
     """Prueba k = 2..k_maximo y devuelve (mejor_k, {k: silueta})."""
     n = len(D)
-    if n < 3:
-        raise ValueError("Se necesitan al menos 3 pacientes con datos para agrupar.")
+    if n < MIN_PACIENTES:
+        raise ValueError(f"Se necesitan al menos {MIN_PACIENTES} pacientes con datos para agrupar.")
     puntajes = {}
     for k in range(2, min(k_maximo, n - 1) + 1):
         _, etiquetas, _ = kmedoids(D, k)
@@ -224,11 +251,17 @@ def elegir_k(D, k_maximo=K_MAXIMO):
 # ---------------------------------------------------------------------------
 
 def _sin_tildes(texto):
-    return (texto or "").strip().lower()
+    normalizado = unicodedata.normalize("NFD", (texto or "").strip().lower())
+    return "".join(caracter for caracter in normalizado if unicodedata.category(caracter) != "Mn")
 
 
 def _a_float(valor):
     return float("nan") if valor is None else float(valor)
+
+
+def _codificar_sexo(valor: str | None) -> float:
+    """Codifica M/F sin convertir cualquier texto no vacío en verdadero."""
+    return {"F": 0.0, "M": 1.0}.get((valor or "").strip().upper(), float("nan"))
 
 
 def cargar_datos(db) -> DatosClustering:
@@ -256,27 +289,29 @@ def cargar_datos(db) -> DatosClustering:
         c.id_concepto: c.nombre for c in conceptos
         if _sin_tildes(c.categoria) in CATEGORIAS_SINTOMA
     }
-    if not sintomas_vocab:
-        categorias = sorted({c.categoria for c in conceptos})
-        raise ValueError(
-            "No hay conceptos de síntomas en diccionario_clinico. "
-            f"Categorías encontradas: {categorias}. Ajusta CATEGORIAS_SINTOMA."
-        )
+    # El catálogo SINTOMA nace cuando se guarda la primera consulta con síntomas.
 
-    # --- Síntomas presentes en la última consulta de cada paciente ---
+    # --- Síntomas evaluados en la última consulta de cada paciente ---
     sintomas_por_paciente = {}
-    detalles = db.query(DetalleConsulta).filter(DetalleConsulta.presente.is_(True)).all()
+    detalles = db.query(DetalleConsulta).all()
     for d in detalles:
         paciente = consulta_a_paciente.get(d.id_consulta)
         if paciente is not None and d.id_concepto in sintomas_vocab:
-            sintomas_por_paciente.setdefault(paciente, set()).add(d.id_concepto)
+            sintomas_por_paciente.setdefault(paciente, {})[d.id_concepto] = float(d.presente)
 
     # --- Antecedentes ---
-    nombre_concepto = {c.id_concepto: c.nombre for c in conceptos}
+    antecedentes_vocab = {
+        c.id_concepto: c.nombre for c in conceptos
+        if _sin_tildes(c.categoria) in CATEGORIAS_ANTECEDENTE
+    }
     antecedentes_por_paciente = {}
-    for a in db.query(PacienteAntecedente).all():
-        antecedentes_por_paciente.setdefault(a.id_paciente, set()).add(a.id_concepto)
-    antecedentes_vocab = sorted({c for s in antecedentes_por_paciente.values() for c in s})
+    for a in db.query(PacienteAntecedente).order_by(PacienteAntecedente.id_pac_ant).all():
+        if a.id_concepto not in antecedentes_vocab:
+            continue
+        estado = (a.estado or "").strip().upper()
+        if estado in {"SI", "NO"}:
+            antecedentes_por_paciente.setdefault(a.id_paciente, {})[a.id_concepto] = float(estado == "SI")
+    ids_antecedentes = sorted(antecedentes_vocab)
 
     # --- Solo pacientes con algún dato clínico ---
     pacientes = [
@@ -290,29 +325,44 @@ def cargar_datos(db) -> DatosClustering:
     edad = np.full(n, np.nan)
     sexo = np.full(n, np.nan)
     signos = np.full((n, 3), np.nan)
-    sintomas = np.zeros((n, len(ids_sintomas)), dtype=np.uint8)
-    antecedentes = np.zeros((n, len(antecedentes_vocab)), dtype=np.uint8)
+    sintomas = np.full((n, len(ids_sintomas)), np.nan)
+    antecedentes = np.full((n, len(ids_antecedentes)), np.nan)
 
     for i, p in enumerate(pacientes):
         if p.fecha_nacim:
             edad[i] = (hoy - p.fecha_nacim).days / 365.25
-        if p.sexo is not None:
-            sexo[i] = 1.0 if p.sexo else 0.0
+        sexo[i] = _codificar_sexo(p.sexo)
         s = ultimo_signo.get(p.id_paciente)
         if s:
             signos[i] = [_a_float(s.saturacion_o2), _a_float(s.frec_respiratoria), _a_float(s.temperatura)]
         for j, idc in enumerate(ids_sintomas):
-            if idc in sintomas_por_paciente.get(p.id_paciente, ()):
-                sintomas[i, j] = 1
-        for j, idc in enumerate(antecedentes_vocab):
-            if idc in antecedentes_por_paciente.get(p.id_paciente, ()):
-                antecedentes[i, j] = 1
+            sintomas[i, j] = sintomas_por_paciente.get(p.id_paciente, {}).get(idc, np.nan)
+        for j, idc in enumerate(ids_antecedentes):
+            antecedentes[i, j] = antecedentes_por_paciente.get(p.id_paciente, {}).get(idc, np.nan)
 
     return DatosClustering(
         ids=[p.id_paciente for p in pacientes],
         edad=edad, sexo=sexo, signos=signos, sintomas=sintomas, antecedentes=antecedentes,
         nombres_sintomas=[sintomas_vocab[i] for i in ids_sintomas],
-        nombres_antecedentes=[nombre_concepto[i] for i in antecedentes_vocab],
+        nombres_antecedentes=[antecedentes_vocab[i] for i in ids_antecedentes],
+        ids_sintomas=ids_sintomas,
+        ids_antecedentes=ids_antecedentes,
+    )
+
+
+def _seleccionar_filas(datos: DatosClustering, indices: list[int]) -> DatosClustering:
+    """Conserva solo los pacientes medoides y el orden del vocabulario."""
+    return DatosClustering(
+        ids=[datos.ids[i] for i in indices],
+        edad=datos.edad[indices],
+        sexo=datos.sexo[indices],
+        signos=datos.signos[indices],
+        sintomas=datos.sintomas[indices],
+        antecedentes=datos.antecedentes[indices],
+        nombres_sintomas=datos.nombres_sintomas,
+        nombres_antecedentes=datos.nombres_antecedentes,
+        ids_sintomas=datos.ids_sintomas,
+        ids_antecedentes=datos.ids_antecedentes,
     )
 
 
@@ -320,15 +370,16 @@ def cargar_datos(db) -> DatosClustering:
 # Paso 7: guardar resultados
 # ---------------------------------------------------------------------------
 
-def guardar_resultados(db, datos: DatosClustering, medoides, etiquetas):
+def guardar_resultados(db, datos: DatosClustering, medoides, etiquetas, rangos: dict):
     """
     Crea un cluster_perfil por grupo y un paciente_cluster por paciente.
     No borra nada: cada corrida queda como una nueva fecha, lo que conserva el
-    historial (la asignación vigente de un paciente es la de fecha más reciente).
+    historial. Un artefacto local conserva los medoides y rangos de esta corrida.
     """
     from app.models import ClusterPerfil, PacienteCluster
 
     ahora = datetime.now()
+    ruta_temporal = RUTA_MODELO.with_name(f".{RUTA_MODELO.name}.{uuid4().hex}.tmp")
     try:
         perfiles = []
         for c, fila_medoide in enumerate(medoides):
@@ -347,9 +398,20 @@ def guardar_resultados(db, datos: DatosClustering, medoides, etiquetas):
                 id_paciente=datos.ids[fila],
                 fecha_asignacion=ahora.date(),
             ))
+        modelo = {
+            "version": 1,
+            "fecha_entrenamiento": ahora,
+            "rangos": rangos,
+            "medoides": _seleccionar_filas(datos, list(medoides)),
+            "ids_cluster": [perfil.id_cluster for perfil in perfiles],
+        }
+        RUTA_MODELO.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump(modelo, ruta_temporal)
         db.commit()
+        ruta_temporal.replace(RUTA_MODELO)
     except Exception:
         db.rollback()
+        ruta_temporal.unlink(missing_ok=True)
         raise
 
 
@@ -360,7 +422,12 @@ def guardar_resultados(db, datos: DatosClustering, medoides, etiquetas):
 def entrenar_clustering(db, k=None, guardar=True) -> dict:
     """Corre los 7 pasos. Si k es None se elige con la silueta."""
     datos = cargar_datos(db)
-    D = matriz_gower(datos)
+    if len(datos.ids) < MIN_PACIENTES:
+        raise ValueError(f"Se necesitan al menos {MIN_PACIENTES} pacientes con datos para agrupar.")
+    if k is not None and not 2 <= k <= min(K_MAXIMO, len(datos.ids) - 1):
+        raise ValueError(f"k debe estar entre 2 y {min(K_MAXIMO, len(datos.ids) - 1)}.")
+    rangos = ajustar_rangos(datos)
+    D = matriz_gower(datos, rangos=rangos)
 
     puntajes = {}
     if k is None:
@@ -368,7 +435,7 @@ def entrenar_clustering(db, k=None, guardar=True) -> dict:
     medoides, etiquetas, iteraciones = kmedoids(D, k)
 
     if guardar:
-        guardar_resultados(db, datos, medoides, etiquetas)
+        guardar_resultados(db, datos, medoides, etiquetas, rangos)
 
     return {
         "k": k,
@@ -378,6 +445,148 @@ def entrenar_clustering(db, k=None, guardar=True) -> dict:
         "pacientes": len(datos.ids),
         "medoides": [datos.ids[m] for m in medoides],
         "tamanos": [int((etiquetas == c).sum()) for c in range(k)],
+    }
+
+
+def obtener_asignacion_vigente(db, id_paciente: int):
+    """Devuelve la asignación de la corrida más reciente de un paciente."""
+    from app.models import ClusterPerfil, PacienteCluster
+
+    fecha_vigente = db.query(func.max(ClusterPerfil.fecha_actualizacion)).scalar()
+    if fecha_vigente is None:
+        return None
+    return (
+        db.query(PacienteCluster)
+        .join(ClusterPerfil, PacienteCluster.id_cluster == ClusterPerfil.id_cluster)
+        .filter(
+            PacienteCluster.id_paciente == id_paciente,
+            ClusterPerfil.fecha_actualizacion == fecha_vigente,
+        )
+        .order_by(PacienteCluster.id_asignacion.desc())
+        .first()
+    )
+
+
+def _datos_paciente_nuevo(paciente: dict, medoides: DatosClustering) -> DatosClustering:
+    """Alinea la entrada con el vocabulario de la corrida entrenada."""
+    evaluados = paciente.get("sintomas") or {}
+    if not isinstance(evaluados, dict):
+        raise ValueError("sintomas debe ser un mapa de id_concepto a presente/ausente/no evaluado.")
+    sintomas = np.full((1, len(medoides.ids_sintomas)), np.nan)
+    for j, id_concepto in enumerate(medoides.ids_sintomas):
+        valor = evaluados.get(id_concepto, evaluados.get(str(id_concepto)))
+        if valor is not None:
+            if not isinstance(valor, bool):
+                raise ValueError("Los síntomas evaluados deben tener valores booleanos.")
+            sintomas[0, j] = float(valor)
+
+    antecedentes_evaluados = paciente.get("antecedentes") or {}
+    if not isinstance(antecedentes_evaluados, dict):
+        raise ValueError("antecedentes debe ser un mapa de id_concepto a sí/no/no evaluado.")
+    antecedentes = np.full((1, len(medoides.ids_antecedentes)), np.nan)
+    for j, id_concepto in enumerate(medoides.ids_antecedentes):
+        valor = antecedentes_evaluados.get(id_concepto, antecedentes_evaluados.get(str(id_concepto)))
+        if valor is not None:
+            if not isinstance(valor, bool):
+                raise ValueError("Los antecedentes evaluados deben tener valores booleanos.")
+            antecedentes[0, j] = float(valor)
+    return DatosClustering(
+        ids=[0],
+        edad=np.array([_a_float(paciente.get("edad"))]),
+        sexo=np.array([_codificar_sexo(paciente.get("sexo"))]),
+        signos=np.array([[
+            _a_float(paciente.get("saturacion_o2")),
+            _a_float(paciente.get("frec_respiratoria")),
+            _a_float(paciente.get("temperatura")),
+        ]]),
+        sintomas=sintomas,
+        antecedentes=antecedentes,
+        nombres_sintomas=medoides.nombres_sintomas,
+        nombres_antecedentes=medoides.nombres_antecedentes,
+        ids_sintomas=medoides.ids_sintomas,
+        ids_antecedentes=medoides.ids_antecedentes,
+    )
+
+
+def _diagnosticos_frecuentes(db, id_cluster: int) -> tuple[list[dict], int]:
+    """Cuenta la última conclusión específica de cada paciente del grupo."""
+    from app.models import Consulta, PacienteCluster
+
+    ultimas = (
+        db.query(
+            Consulta.id_paciente.label("id_paciente"),
+            Consulta.diagnostico_principal.label("diagnostico"),
+            func.row_number().over(
+                partition_by=Consulta.id_paciente,
+                order_by=(Consulta.fecha_hora.desc(), Consulta.id_consulta.desc()),
+            ).label("orden"),
+        )
+        .subquery()
+    )
+    diagnostico = func.lower(func.trim(ultimas.c.diagnostico))
+    cantidad = func.count(func.distinct(PacienteCluster.id_paciente))
+    filas = (
+        db.query(diagnostico.label("diagnostico"), cantidad.label("cantidad"))
+        .join(PacienteCluster, PacienteCluster.id_paciente == ultimas.c.id_paciente)
+        .filter(
+            PacienteCluster.id_cluster == id_cluster,
+            ultimas.c.orden == 1,
+            diagnostico.notin_(("", "otro", "sin_conclusion")),
+        )
+        .group_by(diagnostico)
+        .order_by(cantidad.desc(), diagnostico)
+        .all()
+    )
+    total = sum(int(fila.cantidad) for fila in filas)
+    frecuentes = [
+        {
+            "diagnostico": fila.diagnostico,
+            "pacientes": int(fila.cantidad),
+            "porcentaje": round(100 * fila.cantidad / total, 1),
+        }
+        for fila in filas[:5]
+    ] if total else []
+    return frecuentes, total
+
+
+def clasificar_paciente(db, paciente: dict) -> dict:
+    """Asigna un perfil usando únicamente los medoides y rangos entrenados."""
+    from app.models import ClusterPerfil, PacienteCluster
+
+    if not RUTA_MODELO.exists():
+        raise FileNotFoundError("No hay un modelo de clustering entrenado.")
+    modelo = joblib.load(RUTA_MODELO)
+    if modelo.get("version") != 1:
+        raise ValueError("La versión del modelo de clustering no es compatible.")
+    fecha_vigente = db.query(func.max(ClusterPerfil.fecha_actualizacion)).scalar()
+    if fecha_vigente != modelo["fecha_entrenamiento"]:
+        raise RuntimeError("El modelo local no coincide con la última corrida de la base de datos.")
+
+    nuevo = _datos_paciente_nuevo(paciente, modelo["medoides"])
+    if (
+        np.isnan(nuevo.edad).all()
+        and np.isnan(nuevo.sexo).all()
+        and np.isnan(nuevo.signos).all()
+        and np.isnan(nuevo.sintomas).all()
+        and not (nuevo.antecedentes == 1).any()
+    ):
+        raise ValueError("Se necesita al menos una variable evaluada para clasificar al paciente.")
+    distancias = distancia_gower(nuevo, modelo["medoides"], modelo["rangos"])[0]
+    posicion = int(np.argmin(distancias))
+    id_cluster = int(modelo["ids_cluster"][posicion])
+    tamano = (
+        db.query(func.count(PacienteCluster.id_asignacion))
+        .filter(PacienteCluster.id_cluster == id_cluster)
+        .scalar()
+    )
+    diagnosticos, total_con_diagnostico = _diagnosticos_frecuentes(db, id_cluster)
+    return {
+        "id_cluster": id_cluster,
+        "distancia_al_medoid": float(distancias[posicion]),
+        "tamano_cluster": int(tamano),
+        "confianza": "baja" if tamano < 5 else "normal",
+        "pacientes_con_diagnostico": total_con_diagnostico,
+        "diagnosticos_frecuentes": diagnosticos,
     }
 
 
