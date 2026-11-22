@@ -1,0 +1,151 @@
+{
+  "semilla": 42,
+  "estrategia": "agrupada_por_paciente_estratificada_por_diagnostico_mas_raro",
+  "archivo_definitivo_creado": false,
+  "fracciones_objetivo": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "pacientes_totales": 728386,
+  "pacientes_train": 509871,
+  "pacientes_validation": 109257,
+  "pacientes_test": 109258,
+  "interseccion_train_val": 0,
+  "interseccion_train_test": 0,
+  "interseccion_val_test": 0,
+  "por_candidato": {
+    "bronquitis_aguda": {
+      "pacientes_positivos_train": 11051,
+      "pacientes_positivos_val": 2384,
+      "pacientes_positivos_test": 2362,
+      "pacientes_negativos_train": 498820,
+      "pacientes_negativos_val": 106873,
+      "pacientes_negativos_test": 106896,
+      "prestaciones_positivas_train": 12380,
+      "prestaciones_positivas_val": 2686,
+      "prestaciones_positivas_test": 2657
+    },
+    "laringitis_aguda": {
+      "pacientes_positivos_train": 6857,
+      "pacientes_positivos_val": 1469,
+      "pacientes_positivos_test": 1470,
+      "pacientes_negativos_train": 503014,
+      "pacientes_negativos_val": 107788,
+      "pacientes_negativos_test": 107788,
+      "prestaciones_positivas_train": 7406,
+      "prestaciones_positivas_val": 1590,
+      "prestaciones_positivas_test": 1579
+    },
+    "covid_19": {
+      "pacientes_positivos_train": 1050,
+      "pacientes_positivos_val": 223,
+      "pacientes_positivos_test": 223,
+      "pacientes_negativos_train": 508821,
+      "pacientes_negativos_val": 109034,
+      "pacientes_negativos_test": 109035,
+      "prestaciones_positivas_train": 1211,
+      "prestaciones_positivas_val": 251,
+      "prestaciones_positivas_test": 255
+    },
+    "fibrosis_pulmonar": {
+      "pacientes_positivos_train": 640,
+      "pacientes_positivos_val": 136,
+      "pacientes_positivos_test": 140,
+      "pacientes_negativos_train": 509231,
+      "pacientes_negativos_val": 109121,
+      "pacientes_negativos_test": 109118,
+      "prestaciones_positivas_train": 887,
+      "prestaciones_positivas_val": 179,
+      "prestaciones_positivas_test": 211
+    },
+    "cancer_pulmon": {
+      "pacientes_positivos_train": 384,
+      "pacientes_positivos_val": 81,
+      "pacientes_positivos_test": 84,
+      "pacientes_negativos_train": 509487,
+      "pacientes_negativos_val": 109176,
+      "pacientes_negativos_test": 109174,
+      "prestaciones_positivas_train": 1577,
+      "prestaciones_positivas_val": 371,
+      "prestaciones_positivas_test": 383
+    },
+    "influenza": {
+      "pacientes_positivos_train": 377,
+      "pacientes_positivos_val": 81,
+      "pacientes_positivos_test": 81,
+      "pacientes_negativos_train": 509494,
+      "pacientes_negativos_val": 109176,
+      "pacientes_negativos_test": 109177,
+      "prestaciones_positivas_train": 426,
+      "prestaciones_positivas_val": 83,
+      "prestaciones_positivas_test": 85
+    },
+    "bronquiectasias": {
+      "pacientes_positivos_train": 319,
+      "pacientes_positivos_val": 67,
+      "pacientes_positivos_test": 68,
+      "pacientes_negativos_train": 509552,
+      "pacientes_negativos_val": 109190,
+      "pacientes_negativos_test": 109190,
+      "prestaciones_positivas_train": 395,
+      "prestaciones_positivas_val": 94,
+      "prestaciones_positivas_test": 90
+    },
+    "tuberculosis_pulmonar": {
+      "pacientes_positivos_train": 180,
+      "pacientes_positivos_val": 40,
+      "pacientes_positivos_test": 39,
+      "pacientes_negativos_train": 509691,
+      "pacientes_negativos_val": 109217,
+      "pacientes_negativos_test": 109219,
+      "prestaciones_positivas_train": 231,
+      "prestaciones_positivas_val": 43,
+      "prestaciones_positivas_test": 55
+    },
+    "derrame_pleural": {
+      "pacientes_positivos_train": 94,
+      "pacientes_positivos_val": 21,
+      "pacientes_positivos_test": 20,
+      "pacientes_negativos_train": 509777,
+      "pacientes_negativos_val": 109236,
+      "pacientes_negativos_test": 109238,
+      "prestaciones_positivas_train": 141,
+      "prestaciones_positivas_val": 27,
+      "prestaciones_positivas_test": 28
+    },
+    "embolia_pulmonar": {
+      "pacientes_positivos_train": 54,
+      "pacientes_positivos_val": 11,
+      "pacientes_positivos_test": 11,
+      "pacientes_negativos_train": 509817,
+      "pacientes_negativos_val": 109246,
+      "pacientes_negativos_test": 109247,
+      "prestaciones_positivas_train": 65,
+      "prestaciones_positivas_val": 14,
+      "prestaciones_positivas_test": 14
+    },
+    "sdra": {
+      "pacientes_positivos_train": 31,
+      "pacientes_positivos_val": 6,
+      "pacientes_positivos_test": 6,
+      "pacientes_negativos_train": 509840,
+      "pacientes_negativos_val": 109251,
+      "pacientes_negativos_test": 109252,
+      "prestaciones_positivas_train": 32,
+      "prestaciones_positivas_val": 6,
+      "prestaciones_positivas_test": 6
+    },
+    "paro_respiratorio": {
+      "pacientes_positivos_train": 1,
+      "pacientes_positivos_val": 0,
+      "pacientes_positivos_test": 1,
+      "pacientes_negativos_train": 509870,
+      "pacientes_negativos_val": 109257,
+      "pacientes_negativos_test": 109257,
+      "prestaciones_positivas_train": 1,
+      "prestaciones_positivas_val": 0,
+      "prestaciones_positivas_test": 1
+    }
+  }
+}

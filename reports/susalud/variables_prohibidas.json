@@ -1,0 +1,81 @@
+{
+  "fecha_generacion_utc": "2026-11-22T18:39:38.492054+00:00",
+  "variables_prohibidas": [
+    {
+      "variable": "codigo_cie10_original / codigo_cie10_normalizado / PRIMER_DIAGNOSTICO / VPRIDIAGCIE_ATE",
+      "motivo": "Fuga directa de etiqueta objetivo (es el diagnóstico mismo)."
+    },
+    {
+      "variable": "tipo_hospitalizacion (TIPO_HOSPITALIZACION / VTIPOHOSPI_ATE)",
+      "motivo": "Desenlace asistencial/administrativo posterior o concurrente al diagnóstico inicial."
+    },
+    {
+      "variable": "fecha_ingreso (FECHA_INGRESO_HOSPITALARIO / VFECINGRHOSP_ATE)",
+      "motivo": "Variable hospitalaria posterior o condicionada por el episodio diagnóstico."
+    },
+    {
+      "variable": "fecha_egreso (FECHA_EGRESO_HOSPITALARIO / VFECEGRHOSP_ATE)",
+      "motivo": "Fuga temporal explícita: ocurre al término de la estancia."
+    },
+    {
+      "variable": "tipo_egreso (TIPO_EGRESO_HOSPITALARIO / VTIPEGREHOSP_ATE)",
+      "motivo": "Desenlace clínico final al alta/defunción; fuga temporal grave."
+    },
+    {
+      "variable": "dias_estancia (NRO_DIAS_ESTANCIA_FACTURABLE / VDIASESTFAC_ATE)",
+      "motivo": "Calculado tras concluir la hospitalización; fuga temporal y gravedad post-evento."
+    },
+    {
+      "variable": "gasto_honorarios (GASTO_HONORARIOS_Y_PROCED / VGASTHONPROSIGV_ATE)",
+      "motivo": "Dato de facturación/liquidación posterior al acto médico; riesgo de sesgo económico."
+    },
+    {
+      "variable": "gasto_odontologicos (GASTO_PROCED_ODONTOLOGICOS / VGASTPRODOSIGV_ATE)",
+      "motivo": "Dato financiero posterior; no es variable clínica."
+    },
+    {
+      "variable": "gasto_hoteleria (GASTO_HOTELERIA_SERVICIO_CLINICO_Y_TOPICO / VGASTHTSCLITOPSIGV_ATE)",
+      "motivo": "Dato de facturación de estancia/servicios posterior a la atención."
+    },
+    {
+      "variable": "gasto_laboratorio (GASTO_EXAMENES_LABORATORIO / VGASTEXAUXLABSIGV_ATE)",
+      "motivo": "Gasto financiero en laboratorio; no representa un resultado clínico de laboratorio."
+    },
+    {
+      "variable": "gasto_imagenes (GASTO_EXAMENES_DE_IMAGENES / VGASTEXAUXIMGSIGV_ATE)",
+      "motivo": "Gasto financiero en imágenes; no equivale a un hallazgo radiológico."
+    },
+    {
+      "variable": "gasto_farmacia (GASTO_EN_FARMACIA / VGASTFARINSSIGV_ATE)",
+      "motivo": "Gasto posterior en medicamentos prescritos como consecuencia del diagnóstico."
+    },
+    {
+      "variable": "gasto_protesis (GASTO_EN_PROTESIS / VGASTPROTSIGV_ATE)",
+      "motivo": "Gasto de facturación posterior; prohibido como predictor."
+    },
+    {
+      "variable": "gasto_exonerados (GASTO_PRODUCTOS_SERVICIOS_MEDICAMENTOS_EXONERADOS / VGASTMEDEXOIGV_ATE)",
+      "motivo": "Gasto financiero posterior; prohibido como predictor."
+    },
+    {
+      "variable": "gasto_otros (GASTO_OTROS / VOGPRESSLDSIGV_ATE)",
+      "motivo": "Gasto financiero posterior; prohibido como predictor."
+    },
+    {
+      "variable": "copagos (TOTAL_COPAGO_FIJO*, TOTAL_COPAGO_VARIABLE*, VCOPAGO*, VCPAGO*)",
+      "motivo": "Variables económicas de cobertura/liquidación; sesgo administrativo."
+    },
+    {
+      "variable": "total_gastos_cubiertos (TOTAL_GASTOS_CUBIERTOS / VTOTGASTCUBSIGV_ATE)",
+      "motivo": "Agregado financiero posterior a toda la prestación."
+    },
+    {
+      "variable": "total_liquidado (TOTAL_LIQUIDADO_IAFAS / VTOTLIQIAFAS_ATE)",
+      "motivo": "Liquidación financiera final; fuga administrativa y económica."
+    },
+    {
+      "variable": "paciente_hash / codigo_ipress_hash / codigo_iafas_hash / correlativo_atencion / prestacion_id",
+      "motivo": "Identificadores de persona, establecimiento, aseguradora o comprobante; prohibidos como predictores y en reportes."
+    }
+  ]
+}

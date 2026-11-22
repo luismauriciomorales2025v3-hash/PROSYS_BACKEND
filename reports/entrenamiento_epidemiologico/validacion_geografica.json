@@ -1,0 +1,754 @@
+{
+  "bronquitis_aguda": {
+    "modelo_id": "bronquitis_aguda",
+    "concentracion_lambayeque_test_pct": 54.28,
+    "comparacion_test": {
+      "base_roc_auc": 0.65511,
+      "base_pr_auc": 0.041859,
+      "base_brier": 0.02097232,
+      "geo_roc_auc": 0.674418,
+      "geo_pr_auc": 0.045209,
+      "geo_brier": 0.0209488
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71044,
+        "positivos": 1282,
+        "prevalencia": 0.018045,
+        "roc_auc": 0.664219,
+        "pr_auc": 0.037077,
+        "ratio_pr_prevalencia": 2.0547,
+        "brier_score": 0.01757445
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7259,
+        "positivos": 242,
+        "prevalencia": 0.033338,
+        "roc_auc": 0.62078,
+        "pr_auc": 0.052005,
+        "ratio_pr_prevalencia": 1.5599,
+        "brier_score": 0.03203545
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": 132,
+        "prevalencia": 0.026379,
+        "roc_auc": 0.658481,
+        "pr_auc": 0.054231,
+        "ratio_pr_prevalencia": 2.0558,
+        "brier_score": 0.0253584
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": 96,
+        "prevalencia": 0.023916,
+        "roc_auc": 0.733774,
+        "pr_auc": 0.057847,
+        "ratio_pr_prevalencia": 2.4187,
+        "brier_score": 0.02295508
+      },
+      "PASCO": {
+        "n_pacientes": 4084,
+        "positivos": 135,
+        "prevalencia": 0.033056,
+        "roc_auc": 0.665203,
+        "pr_auc": 0.063286,
+        "ratio_pr_prevalencia": 1.9145,
+        "brier_score": 0.03170368
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38214,
+        "positivos": 1080,
+        "prevalencia": 0.028262,
+        "roc_auc": 0.656886,
+        "pr_auc": 0.052735,
+        "ratio_pr_prevalencia": 1.866,
+        "brier_score": 0.02722209
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 5128,
+      "positivos_test_en_lambayeque": 1282,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.659444,
+      "pr_auc_en_lambayeque": 0.036731,
+      "prevalencia_en_lambayeque": 0.018045,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 2.0355,
+      "brier_en_lambayeque": 0.01763694,
+      "caida_roc_vs_global": 0.014974,
+      "ratio_con_lambayeque_en_train": 2.0547
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (54.28% en test).",
+      "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "laringitis_aguda": {
+    "modelo_id": "laringitis_aguda",
+    "concentracion_lambayeque_test_pct": 67.69,
+    "comparacion_test": {
+      "base_roc_auc": 0.664384,
+      "base_pr_auc": 0.025345,
+      "base_brier": 0.01320375,
+      "geo_roc_auc": 0.673581,
+      "geo_pr_auc": 0.028632,
+      "geo_brier": 0.01318868
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 995,
+        "prevalencia": 0.014006,
+        "roc_auc": 0.667405,
+        "pr_auc": 0.026117,
+        "ratio_pr_prevalencia": 1.8647,
+        "brier_score": 0.01373733
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7260,
+        "positivos": 109,
+        "prevalencia": 0.015014,
+        "roc_auc": 0.69681,
+        "pr_auc": 0.039738,
+        "ratio_pr_prevalencia": 2.6468,
+        "brier_score": 0.01460524
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": 62,
+        "prevalencia": 0.01239,
+        "roc_auc": 0.685662,
+        "pr_auc": 0.029686,
+        "ratio_pr_prevalencia": 2.396,
+        "brier_score": 0.01214248
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": 43,
+        "prevalencia": 0.010713,
+        "roc_auc": 0.569144,
+        "pr_auc": 0.015614,
+        "ratio_pr_prevalencia": 1.4575,
+        "brier_score": 0.01059742
+      },
+      "PASCO": {
+        "n_pacientes": 4084,
+        "positivos": 42,
+        "prevalencia": 0.010284,
+        "roc_auc": 0.511431,
+        "pr_auc": 0.010343,
+        "ratio_pr_prevalencia": 1.0058,
+        "brier_score": 0.01023906
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": 475,
+        "prevalencia": 0.012429,
+        "roc_auc": 0.682999,
+        "pr_auc": 0.033371,
+        "ratio_pr_prevalencia": 2.6849,
+        "brier_score": 0.01216879
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 2274,
+      "positivos_test_en_lambayeque": 995,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.662035,
+      "pr_auc_en_lambayeque": 0.025898,
+      "prevalencia_en_lambayeque": 0.014006,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 1.849,
+      "brier_en_lambayeque": 0.0138086,
+      "caida_roc_vs_global": 0.011546,
+      "ratio_con_lambayeque_en_train": 1.8647
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (67.69% en test).",
+      "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "covid_19": {
+    "modelo_id": "covid_19",
+    "concentracion_lambayeque_test_pct": 61.43,
+    "comparacion_test": {
+      "base_roc_auc": 0.652388,
+      "base_pr_auc": 0.012329,
+      "base_brier": 0.00202691,
+      "geo_roc_auc": 0.744076,
+      "geo_pr_auc": 0.019925,
+      "geo_brier": 0.00202014
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 137,
+        "prevalencia": 0.001928,
+        "roc_auc": 0.725965,
+        "pr_auc": 0.018477,
+        "ratio_pr_prevalencia": 9.5814,
+        "brier_score": 0.00190271
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7261,
+        "positivos": 15,
+        "prevalencia": 0.002066,
+        "roc_auc": 0.742203,
+        "pr_auc": 0.005464,
+        "ratio_pr_prevalencia": 2.645,
+        "brier_score": 0.00206009
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": 13,
+        "prevalencia": 0.002598,
+        "roc_auc": 0.797636,
+        "pr_auc": 0.033607,
+        "ratio_pr_prevalencia": 12.936,
+        "brier_score": 0.002618
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": 5,
+        "prevalencia": 0.001246,
+        "roc_auc": 0.67982,
+        "pr_auc": 0.002571,
+        "ratio_pr_prevalencia": 2.064,
+        "brier_score": 0.00124456
+      },
+      "PASCO": {
+        "n_pacientes": 4084,
+        "positivos": "<5",
+        "prevalencia": 0.00049,
+        "roc_auc": 0.806835,
+        "pr_auc": 0.004341,
+        "ratio_pr_prevalencia": 8.8651,
+        "brier_score": 0.00049238
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": 86,
+        "prevalencia": 0.00225,
+        "roc_auc": 0.771111,
+        "pr_auc": 0.01792,
+        "ratio_pr_prevalencia": 7.9635,
+        "brier_score": 0.00223842
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 415,
+      "positivos_test_en_lambayeque": 137,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.553658,
+      "pr_auc_en_lambayeque": 0.009623,
+      "prevalencia_en_lambayeque": 0.001928,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 4.99,
+      "brier_en_lambayeque": 0.00191656,
+      "caida_roc_vs_global": 0.190418,
+      "ratio_con_lambayeque_en_train": 9.5814
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (61.43% en test).",
+      "Pérdida de desempeño al entrenar sin Lambayeque (caída ROC-AUC=0.190418).",
+      "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "fibrosis_pulmonar": {
+    "modelo_id": "fibrosis_pulmonar",
+    "concentracion_lambayeque_test_pct": 74.29,
+    "comparacion_test": {
+      "base_roc_auc": 0.836602,
+      "base_pr_auc": 0.009881,
+      "base_brier": 0.00127353,
+      "geo_roc_auc": 0.850005,
+      "geo_pr_auc": 0.010045,
+      "geo_brier": 0.00127464
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 104,
+        "prevalencia": 0.001464,
+        "roc_auc": 0.836931,
+        "pr_auc": 0.008918,
+        "ratio_pr_prevalencia": 6.0918,
+        "brier_score": 0.00145546
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7259,
+        "positivos": 8,
+        "prevalencia": 0.001102,
+        "roc_auc": 0.833506,
+        "pr_auc": 0.007559,
+        "ratio_pr_prevalencia": 6.8589,
+        "brier_score": 0.00110134
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": 6,
+        "prevalencia": 0.001199,
+        "roc_auc": 0.914116,
+        "pr_auc": 0.017651,
+        "ratio_pr_prevalencia": 14.721,
+        "brier_score": 0.00120807
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": "<5",
+        "prevalencia": 0.000747,
+        "roc_auc": 0.879498,
+        "pr_auc": 0.003822,
+        "ratio_pr_prevalencia": 5.1143,
+        "brier_score": 0.00074614
+      },
+      "PASCO": {
+        "n_pacientes": 4084,
+        "positivos": 6,
+        "prevalencia": 0.001469,
+        "roc_auc": 0.870198,
+        "pr_auc": 0.019442,
+        "ratio_pr_prevalencia": 13.2336,
+        "brier_score": 0.00145941
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": 36,
+        "prevalencia": 0.000942,
+        "roc_auc": 0.874658,
+        "pr_auc": 0.012743,
+        "ratio_pr_prevalencia": 13.5276,
+        "brier_score": 0.00093853
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 209,
+      "positivos_test_en_lambayeque": 104,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.816906,
+      "pr_auc_en_lambayeque": 0.011243,
+      "prevalencia_en_lambayeque": 0.001464,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 7.6799,
+      "brier_en_lambayeque": 0.00145646,
+      "caida_roc_vs_global": 0.033099,
+      "ratio_con_lambayeque_en_train": 6.0918
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (74.29% en test).",
+      "Pérdida de desempeño al entrenar sin Lambayeque (caída ROC-AUC=0.033099).",
+      "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "cancer_pulmon": {
+    "modelo_id": "cancer_pulmon",
+    "concentracion_lambayeque_test_pct": 77.38,
+    "comparacion_test": {
+      "base_roc_auc": 0.838486,
+      "base_pr_auc": 0.003895,
+      "base_brier": 0.00076719,
+      "geo_roc_auc": 0.836658,
+      "geo_pr_auc": 0.003967,
+      "geo_brier": 0.00076721
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 65,
+        "prevalencia": 0.000915,
+        "roc_auc": 0.836253,
+        "pr_auc": 0.004557,
+        "ratio_pr_prevalencia": 4.9806,
+        "brier_score": 0.00091268
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7260,
+        "positivos": "<5",
+        "prevalencia": 0.000551,
+        "roc_auc": 0.880719,
+        "pr_auc": 0.009176,
+        "ratio_pr_prevalencia": 16.6541,
+        "brier_score": 0.00054944
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": "<5",
+        "prevalencia": 0.0004,
+        "roc_auc": 0.973261,
+        "pr_auc": 0.010228,
+        "ratio_pr_prevalencia": 25.5916,
+        "brier_score": 0.00039851
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": "<5",
+        "prevalencia": 0.000747,
+        "roc_auc": 0.629976,
+        "pr_auc": 0.001796,
+        "ratio_pr_prevalencia": 2.4034,
+        "brier_score": 0.00074756
+      },
+      "PASCO": {
+        "n_pacientes": 4084,
+        "positivos": "<5",
+        "prevalencia": 0.000245,
+        "roc_auc": 0.980896,
+        "pr_auc": 0.011236,
+        "ratio_pr_prevalencia": 45.8876,
+        "brier_score": 0.00024617
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": 19,
+        "prevalencia": 0.000497,
+        "roc_auc": 0.815175,
+        "pr_auc": 0.00293,
+        "ratio_pr_prevalencia": 5.893,
+        "brier_score": 0.00049682
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 121,
+      "positivos_test_en_lambayeque": 65,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.82959,
+      "pr_auc_en_lambayeque": 0.003891,
+      "prevalencia_en_lambayeque": 0.000915,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 4.2524,
+      "brier_en_lambayeque": 0.00092417,
+      "caida_roc_vs_global": 0.007068,
+      "ratio_con_lambayeque_en_train": 4.9806
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (77.38% en test).",
+      "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "influenza": {
+    "modelo_id": "influenza",
+    "concentracion_lambayeque_test_pct": 50.62,
+    "comparacion_test": {
+      "base_roc_auc": 0.584746,
+      "base_pr_auc": 0.000904,
+      "base_brier": 0.00074081,
+      "geo_roc_auc": 0.633908,
+      "geo_pr_auc": 0.002102,
+      "geo_brier": 0.00074045
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 41,
+        "prevalencia": 0.000577,
+        "roc_auc": 0.541442,
+        "pr_auc": 0.000625,
+        "ratio_pr_prevalencia": 1.0836,
+        "brier_score": 0.00057684
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7260,
+        "positivos": 8,
+        "prevalencia": 0.001102,
+        "roc_auc": 0.682769,
+        "pr_auc": 0.001984,
+        "ratio_pr_prevalencia": 1.8006,
+        "brier_score": 0.00110031
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": "<5",
+        "prevalencia": 0.0006,
+        "roc_auc": 0.529794,
+        "pr_auc": 0.000811,
+        "ratio_pr_prevalencia": 1.3528,
+        "brier_score": 0.00059928
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": "<5",
+        "prevalencia": 0.000997,
+        "roc_auc": 0.603928,
+        "pr_auc": 0.001956,
+        "ratio_pr_prevalencia": 1.9625,
+        "brier_score": 0.00099565
+      },
+      "PASCO": {
+        "n_pacientes": 4084,
+        "positivos": 15,
+        "prevalencia": 0.003673,
+        "roc_auc": 0.618686,
+        "pr_auc": 0.00587,
+        "ratio_pr_prevalencia": 1.5981,
+        "brier_score": 0.00365793
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": 40,
+        "prevalencia": 0.001047,
+        "roc_auc": 0.697671,
+        "pr_auc": 0.00338,
+        "ratio_pr_prevalencia": 3.2297,
+        "brier_score": 0.00104459
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 183,
+      "positivos_test_en_lambayeque": 41,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.515739,
+      "pr_auc_en_lambayeque": 0.000592,
+      "prevalencia_en_lambayeque": 0.000577,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 1.0257,
+      "brier_en_lambayeque": 0.00057693,
+      "caida_roc_vs_global": 0.118169,
+      "ratio_con_lambayeque_en_train": 1.0836
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (50.62% en test).",
+      "Diferencia interdepartamental marcada en discriminación (ROC-AUC Lambayeque=0.541442 vs Otros=0.697671).",
+      "Pérdida de desempeño al entrenar sin Lambayeque (caída ROC-AUC=0.118169).",
+      "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "bronquiectasias": {
+    "modelo_id": "bronquiectasias",
+    "concentracion_lambayeque_test_pct": 67.65,
+    "comparacion_test": {
+      "base_roc_auc": 0.823099,
+      "base_pr_auc": 0.002768,
+      "base_brier": 0.00062123,
+      "geo_roc_auc": 0.81656,
+      "geo_pr_auc": 0.003324,
+      "geo_brier": 0.00062117
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 46,
+        "prevalencia": 0.000648,
+        "roc_auc": 0.822779,
+        "pr_auc": 0.002229,
+        "ratio_pr_prevalencia": 3.443,
+        "brier_score": 0.00064643
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7260,
+        "positivos": "<5",
+        "prevalencia": 0.000275,
+        "roc_auc": 0.466382,
+        "pr_auc": 0.000374,
+        "ratio_pr_prevalencia": 1.357,
+        "brier_score": 0.0002756
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": "<5",
+        "prevalencia": 0.000799,
+        "roc_auc": 0.912375,
+        "pr_auc": 0.041595,
+        "ratio_pr_prevalencia": 52.0354,
+        "brier_score": 0.0007954
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": "<5",
+        "prevalencia": 0.000747,
+        "roc_auc": 0.93497,
+        "pr_auc": 0.009456,
+        "ratio_pr_prevalencia": 12.6525,
+        "brier_score": 0.00074443
+      },
+      "PASCO": {
+        "n_pacientes": 4084,
+        "positivos": "<5",
+        "prevalencia": 0.000245,
+        "roc_auc": 0.982611,
+        "pr_auc": 0.011364,
+        "ratio_pr_prevalencia": 46.4091,
+        "brier_score": 0.00024441
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": 22,
+        "prevalencia": 0.000576,
+        "roc_auc": 0.810105,
+        "pr_auc": 0.005477,
+        "ratio_pr_prevalencia": 9.5135,
+        "brier_score": 0.00057421
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 100,
+      "positivos_test_en_lambayeque": 46,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.810273,
+      "pr_auc_en_lambayeque": 0.003743,
+      "prevalencia_en_lambayeque": 0.000648,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 5.7798,
+      "brier_en_lambayeque": 0.00064692,
+      "caida_roc_vs_global": 0.006287,
+      "ratio_con_lambayeque_en_train": 3.443
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (67.65% en test).",
+      "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "tuberculosis_pulmonar": {
+    "modelo_id": "tuberculosis_pulmonar",
+    "concentracion_lambayeque_test_pct": 64.1,
+    "comparacion_test": {
+      "base_roc_auc": 0.554209,
+      "base_pr_auc": 0.000438,
+      "base_brier": 0.00035682,
+      "geo_roc_auc": 0.554209,
+      "geo_pr_auc": 0.000438,
+      "geo_brier": 0.00035682
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 25,
+        "prevalencia": 0.000352,
+        "roc_auc": 0.504318,
+        "pr_auc": 0.000389,
+        "ratio_pr_prevalencia": 1.104,
+        "brier_score": 0.00035179
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7260,
+        "positivos": "<5",
+        "prevalencia": 0.000275,
+        "roc_auc": 0.356503,
+        "pr_auc": 0.000267,
+        "ratio_pr_prevalencia": 0.9694,
+        "brier_score": 0.0002755
+      },
+      "TUMBES": {
+        "n_pacientes": 5004,
+        "positivos": "<5",
+        "prevalencia": 0.0004,
+        "roc_auc": 0.613155,
+        "pr_auc": 0.000738,
+        "ratio_pr_prevalencia": 1.8472,
+        "brier_score": 0.00039949
+      },
+      "JUNIN": {
+        "n_pacientes": 4014,
+        "positivos": "<5",
+        "prevalencia": 0.000747,
+        "roc_auc": 0.684493,
+        "pr_auc": 0.001572,
+        "ratio_pr_prevalencia": 2.1029,
+        "brier_score": 0.00074684
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": 14,
+        "prevalencia": 0.000366,
+        "roc_auc": 0.63682,
+        "pr_auc": 0.000566,
+        "ratio_pr_prevalencia": 1.5438,
+        "brier_score": 0.00036618
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 53,
+      "positivos_test_en_lambayeque": 25,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.576769,
+      "pr_auc_en_lambayeque": 0.000426,
+      "prevalencia_en_lambayeque": 0.000352,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 1.2117,
+      "brier_en_lambayeque": 0.00035181,
+      "caida_roc_vs_global": -0.02256,
+      "ratio_con_lambayeque_en_train": 1.104
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (64.1% en test).",
+      "Diferencia interdepartamental marcada en discriminación (ROC-AUC Lambayeque=0.504318 vs Otros=0.63682)."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "derrame_pleural": {
+    "modelo_id": "derrame_pleural",
+    "concentracion_lambayeque_test_pct": 80.0,
+    "comparacion_test": {
+      "base_roc_auc": 0.797436,
+      "base_pr_auc": 0.000963,
+      "base_brier": 0.00018296,
+      "geo_roc_auc": 0.788415,
+      "geo_pr_auc": 0.000874,
+      "geo_brier": 0.00018297
+    },
+    "desempeno_por_departamento": {
+      "LAMBAYEQUE": {
+        "n_pacientes": 71041,
+        "positivos": 16,
+        "prevalencia": 0.000225,
+        "roc_auc": 0.811474,
+        "pr_auc": 0.001144,
+        "ratio_pr_prevalencia": 5.0774,
+        "brier_score": 0.00022509
+      },
+      "AREQUIPA": {
+        "n_pacientes": 7260,
+        "positivos": "<5",
+        "prevalencia": 0.000413,
+        "roc_auc": 0.868587,
+        "pr_auc": 0.008375,
+        "ratio_pr_prevalencia": 20.2665,
+        "brier_score": 0.000413
+      },
+      "OTROS_SIN_LAMBAYEQUE": {
+        "n_pacientes": 38217,
+        "positivos": "<5",
+        "prevalencia": 0.000105,
+        "roc_auc": 0.723824,
+        "pr_auc": 0.000469,
+        "ratio_pr_prevalencia": 4.4856,
+        "brier_score": 0.00010467
+      }
+    },
+    "sensibilidad_entrenar_sin_lambayeque": {
+      "positivos_train_sin_lambayeque": 27,
+      "positivos_test_en_lambayeque": 16,
+      "ejecutado": true,
+      "roc_auc_en_lambayeque": 0.758848,
+      "pr_auc_en_lambayeque": 0.000769,
+      "prevalencia_en_lambayeque": 0.000225,
+      "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 3.4135,
+      "brier_en_lambayeque": 0.00022596,
+      "caida_roc_vs_global": 0.029567,
+      "ratio_con_lambayeque_en_train": 5.0774
+    },
+    "modelo_geografico_seleccionable_como_principal": false,
+    "motivos_no_seleccion_geografico": [
+      "Concentración excesiva de positivos en Lambayeque (80.0% en test).",
+      "Diferencia interdepartamental marcada en discriminación (ROC-AUC Lambayeque=0.811474 vs Otros=0.723824)."
+    ],
+    "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+  },
+  "embolia_pulmonar": {
+    "modelo_id": "embolia_pulmonar",
+    "omitido": true,
+    "motivo": "Positivos insuficientes para sensibilidad por departamento (pos_test=11)."
+  },
+  "sdra": {
+    "modelo_id": "sdra",
+    "omitido": true,
+    "motivo": "Positivos insuficientes para sensibilidad por departamento (pos_test=6)."
+  }
+}

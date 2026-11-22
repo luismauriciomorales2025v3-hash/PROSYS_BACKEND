@@ -1,0 +1,17 @@
+﻿id_modelo,nombre,es_candidata_inicial,es_modelo_existente,fuente_etiqueta_confiable,fuente_etiqueta,codigos_cie10_encontrados,codigos_cie10_referencia,registros_positivos,registros_negativos,pacientes_positivos_unicos,pacientes_negativos_unicos,prevalencia_registros_pct,prevalencia_pacientes_pct,ratio_negativos_por_positivo,variables_utiles,pct_faltantes_promedio_evidencias,clasificacion_capacidad,viabilidad,estado,viable_nuevo_modelo
+neumonia,Neumonía,False,True,True,columna_binaria:dx_neumonia,,J12|J13|J14|J15|J16|J18,33,189,24,40,14.86,37.5,1.67,7,4.7,EXPLORATORIO,69.5,CANDIDATO,False
+insuficiencia_respiratoria,Insuficiencia respiratoria,False,True,True,columna_binaria:dx_insuficiencia_respiratoria,,J96,26,196,21,43,11.71,32.81,2.05,7,4.57,EXPLORATORIO,66.9,CANDIDATO,False
+epoc,EPOC,False,True,True,columna_binaria:dx_epoc,,J44,14,208,7,57,6.31,10.94,8.14,6,16.67,NO ENTRENABLE,50.16,CANDIDATO,False
+asma,Asma,False,True,True,columna_binaria:dx_asma,,J45,13,209,7,57,5.86,10.94,8.14,5,20.0,NO ENTRENABLE,48.84,CANDIDATO,False
+embolia_pulmonar,Embolia pulmonar,True,False,False,sin_columna_diagnostica_confirmada,,I26,0,222,0,64,0.0,0.0,,9,13.46,NO ENTRENABLE,23.99,DATOS_INSUFICIENTES,False
+paro_respiratorio,Paro respiratorio,False,False,False,sin_columna_diagnostica_confirmada,,R09.2,0,222,0,64,0.0,0.0,,8,15.15,NO ENTRENABLE,23.86,DATOS_INSUFICIENTES,False
+covid_19,COVID-19,True,False,False,sin_columna_diagnostica_confirmada,,U07.1|U07.2,0,222,0,64,0.0,0.0,,10,19.59,NO ENTRENABLE,23.53,DATOS_INSUFICIENTES,False
+laringitis_aguda,Laringitis aguda,False,False,False,sin_columna_diagnostica_confirmada,,J04,0,222,0,64,0.0,0.0,,8,23.14,NO ENTRENABLE,23.26,DATOS_INSUFICIENTES,False
+influenza,Influenza,True,False,False,sin_columna_diagnostica_confirmada,,J09|J10|J11,0,222,0,64,0.0,0.0,,10,27.07,NO ENTRENABLE,22.97,DATOS_INSUFICIENTES,False
+sdra,Síndrome de dificultad respiratoria aguda,True,False,False,sin_columna_diagnostica_confirmada,,J80,0,222,0,64,0.0,0.0,,10,28.87,NO ENTRENABLE,22.83,DATOS_INSUFICIENTES,False
+derrame_pleural,Derrame pleural,True,False,False,sin_columna_diagnostica_confirmada,,J90|J91,0,222,0,64,0.0,0.0,,9,29.78,NO ENTRENABLE,22.77,DATOS_INSUFICIENTES,False
+bronquitis_aguda,Bronquitis aguda,True,False,False,sin_columna_diagnostica_confirmada,,J20,0,222,0,64,0.0,0.0,,11,31.37,NO ENTRENABLE,22.65,DATOS_INSUFICIENTES,False
+cancer_pulmon,Cáncer de pulmón,True,False,False,sin_columna_diagnostica_confirmada,,C34,0,222,0,64,0.0,0.0,,8,32.32,NO ENTRENABLE,22.58,DATOS_INSUFICIENTES,False
+bronquiectasias,Bronquiectasias,True,False,False,sin_columna_diagnostica_confirmada,,J47,0,222,0,64,0.0,0.0,,10,33.33,NO ENTRENABLE,22.5,DATOS_INSUFICIENTES,False
+tuberculosis_pulmonar,Tuberculosis pulmonar,True,False,False,sin_columna_diagnostica_confirmada,,A15|A16,0,222,0,64,0.0,0.0,,10,33.47,NO ENTRENABLE,22.49,DATOS_INSUFICIENTES,False
+fibrosis_pulmonar,Fibrosis pulmonar,True,False,False,sin_columna_diagnostica_confirmada,,J84,0,222,0,64,0.0,0.0,,9,38.04,NO ENTRENABLE,22.15,DATOS_INSUFICIENTES,False

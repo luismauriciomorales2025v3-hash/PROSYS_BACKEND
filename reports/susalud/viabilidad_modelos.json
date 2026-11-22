@@ -1,0 +1,331 @@
+{
+  "fecha_generacion_utc": "2026-11-22T18:39:38.492054+00:00",
+  "arquitectura": {
+    "clinicos_actuales_intactos": [
+      "neumonia",
+      "insuficiencia_respiratoria",
+      "epoc",
+      "asma"
+    ],
+    "epidemiologicos_previstos_5": [
+      "bronquitis_aguda",
+      "laringitis_aguda",
+      "covid_19",
+      "fibrosis_pulmonar",
+      "cancer_pulmon"
+    ],
+    "experimentales_7": [
+      "influenza",
+      "bronquiectasias",
+      "tuberculosis_pulmonar",
+      "derrame_pleural",
+      "embolia_pulmonar",
+      "sdra",
+      "paro_respiratorio"
+    ]
+  },
+  "modelos": [
+    {
+      "modelo_id": "bronquitis_aguda",
+      "nombre": "Bronquitis aguda",
+      "grupo_arquitectura": "EPIDEMIOLOGICO_PREVISTO",
+      "regla_cie10": "Prefijo CIE-10 J20",
+      "prestaciones_positivas": 17723,
+      "pacientes_positivos_unicos": 15797,
+      "positivos_test_previstos": 2362,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.343,
+      "concentracion_max_departamento_pct": 52.85,
+      "media_prestaciones_por_paciente": 1.122,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "APTO_EPIDEMIOLOGICO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "laringitis_aguda",
+      "nombre": "Laringitis aguda",
+      "grupo_arquitectura": "EPIDEMIOLOGICO_PREVISTO",
+      "regla_cie10": "Prefijo CIE-10 J04",
+      "prestaciones_positivas": 10575,
+      "pacientes_positivos_unicos": 9796,
+      "positivos_test_previstos": 1470,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.348,
+      "concentracion_max_departamento_pct": 66.71,
+      "media_prestaciones_por_paciente": 1.08,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "APTO_EPIDEMIOLOGICO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Alta concentración geográfica (66.7% de casos positivos en un departamento)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "covid_19",
+      "nombre": "COVID-19",
+      "grupo_arquitectura": "EPIDEMIOLOGICO_PREVISTO",
+      "regla_cie10": "Exactos/prefijos U07.1, U07.2 y J12.82 (excluye U07.0)",
+      "prestaciones_positivas": 1717,
+      "pacientes_positivos_unicos": 1496,
+      "positivos_test_previstos": 223,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.572,
+      "concentracion_max_departamento_pct": 58.77,
+      "media_prestaciones_por_paciente": 1.148,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "APTO_EPIDEMIOLOGICO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Inestabilidad temporal intermensual significativa (CV=0.57)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "fibrosis_pulmonar",
+      "nombre": "Fibrosis pulmonar",
+      "grupo_arquitectura": "EPIDEMIOLOGICO_PREVISTO",
+      "regla_cie10": "Prefijos específicos J84.1, J84.8, J84.9 (excluye J84 completo / J84.0)",
+      "prestaciones_positivas": 1277,
+      "pacientes_positivos_unicos": 916,
+      "positivos_test_previstos": 140,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.334,
+      "concentracion_max_departamento_pct": 68.13,
+      "media_prestaciones_por_paciente": 1.394,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "APTO_EPIDEMIOLOGICO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Alta concentración geográfica (68.1% de casos positivos en un departamento)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "cancer_pulmon",
+      "nombre": "Cáncer de pulmón",
+      "grupo_arquitectura": "EPIDEMIOLOGICO_PREVISTO",
+      "regla_cie10": "Prefijo CIE-10 C34",
+      "prestaciones_positivas": 2331,
+      "pacientes_positivos_unicos": 549,
+      "positivos_test_previstos": 84,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.291,
+      "concentracion_max_departamento_pct": 79.84,
+      "media_prestaciones_por_paciente": 4.246,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "APTO_EPIDEMIOLOGICO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Alta concentración geográfica (79.8% de casos positivos en un departamento).",
+        "Alta repetición de prestaciones por paciente positivo (4.25x)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "influenza",
+      "nombre": "Influenza",
+      "grupo_arquitectura": "EXPERIMENTAL",
+      "regla_cie10": "Prefijos CIE-10 J09, J10, J11",
+      "prestaciones_positivas": 594,
+      "pacientes_positivos_unicos": 539,
+      "positivos_test_previstos": 81,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.546,
+      "concentracion_max_departamento_pct": 51.52,
+      "media_prestaciones_por_paciente": 1.102,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "APTO_EPIDEMIOLOGICO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Inestabilidad temporal intermensual significativa (CV=0.55)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "bronquiectasias",
+      "nombre": "Bronquiectasias",
+      "grupo_arquitectura": "EXPERIMENTAL",
+      "regla_cie10": "Prefijo CIE-10 J47",
+      "prestaciones_positivas": 579,
+      "pacientes_positivos_unicos": 454,
+      "positivos_test_previstos": 68,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.274,
+      "concentracion_max_departamento_pct": 70.47,
+      "media_prestaciones_por_paciente": 1.275,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "EXPERIMENTAL_LIMITADO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Alta concentración geográfica (70.5% de casos positivos en un departamento)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "tuberculosis_pulmonar",
+      "nombre": "Tuberculosis pulmonar",
+      "grupo_arquitectura": "EXPERIMENTAL",
+      "regla_cie10": "Prefijos CIE-10 A15, A16",
+      "prestaciones_positivas": 329,
+      "pacientes_positivos_unicos": 259,
+      "positivos_test_previstos": 39,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.428,
+      "concentracion_max_departamento_pct": 70.82,
+      "media_prestaciones_por_paciente": 1.27,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "EXPERIMENTAL_LIMITADO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Alta concentración geográfica (70.8% de casos positivos en un departamento)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "derrame_pleural",
+      "nombre": "Derrame pleural",
+      "grupo_arquitectura": "EXPERIMENTAL",
+      "regla_cie10": "Prefijos CIE-10 J90, J91",
+      "prestaciones_positivas": 196,
+      "pacientes_positivos_unicos": 135,
+      "positivos_test_previstos": 20,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.319,
+      "concentracion_max_departamento_pct": 67.35,
+      "media_prestaciones_por_paciente": 1.452,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "EXPERIMENTAL_LIMITADO",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Alta concentración geográfica (67.3% de casos positivos en un departamento)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "embolia_pulmonar",
+      "nombre": "Embolia pulmonar",
+      "grupo_arquitectura": "EXPERIMENTAL",
+      "regla_cie10": "Prefijo CIE-10 I26",
+      "prestaciones_positivas": 93,
+      "pacientes_positivos_unicos": 76,
+      "positivos_test_previstos": 11,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.438,
+      "concentracion_max_departamento_pct": 56.99,
+      "media_prestaciones_por_paciente": 1.224,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "DATOS_POSITIVOS_INSUFICIENTES",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Volumen insuficiente para partición robusta (76 pacientes positivos únicos; 11 en test 15%)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "sdra",
+      "nombre": "Síndrome de dificultad respiratoria aguda",
+      "grupo_arquitectura": "EXPERIMENTAL",
+      "regla_cie10": "Prefijo CIE-10 J80",
+      "prestaciones_positivas": 44,
+      "pacientes_positivos_unicos": 43,
+      "positivos_test_previstos": 6,
+      "meses_con_positivos": 4,
+      "coeficiente_variacion_mensual": 0.391,
+      "concentracion_max_departamento_pct": 54.55,
+      "media_prestaciones_por_paciente": 1.023,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "DATOS_POSITIVOS_INSUFICIENTES",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Volumen insuficiente para partición robusta (43 pacientes positivos únicos; 6 en test 15%)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    },
+    {
+      "modelo_id": "paro_respiratorio",
+      "nombre": "Paro respiratorio",
+      "grupo_arquitectura": "EXPERIMENTAL",
+      "regla_cie10": "Coincidencia exacta exclusiva R09.2 (no R09 completo ni R09.02)",
+      "prestaciones_positivas": 2,
+      "pacientes_positivos_unicos": 2,
+      "positivos_test_previstos": 1,
+      "meses_con_positivos": 2,
+      "coeficiente_variacion_mensual": 0.0,
+      "concentracion_max_departamento_pct": 50.0,
+      "media_prestaciones_por_paciente": 1.0,
+      "cobertura_predictores_core_pct": {
+        "grupo_edad": 99.96,
+        "sexo": 100.0,
+        "departamento_afiliado": 94.49
+      },
+      "clasificacion": "DATOS_POSITIVOS_INSUFICIENTES",
+      "riesgos_y_limitaciones": [
+        "Solo predictores demográficos/administrativos disponibles (sin síntomas ni signos vitales clínicos).",
+        "Deriva de codificación en diciembre (esquema TEDEF numérico vs descriptivo Sep-Nov en tipo_afiliacion, tipo_cobertura y tipo_profesional).",
+        "Presente solo en 2/4 periodos mensuales analizados.",
+        "Volumen insuficiente para partición robusta (2 pacientes positivos únicos; 1 en test 15%)."
+      ],
+      "nota_validacion": "Auditoría epidemiológica sobre registros administrativos TEDEF/SUSALUD; NO constituye validación clínica ni diagnóstico médico completo."
+    }
+  ],
+  "advertencia_metodologica": "Ningún candidato está aprobado ni entrenado. Clasificación preliminar exclusivamente epidemiológica/administrativa."
+}

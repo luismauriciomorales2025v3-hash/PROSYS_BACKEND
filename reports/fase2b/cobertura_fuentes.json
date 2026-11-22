@@ -1,0 +1,91 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:59:43.071288+00:00",
+  "conteos_disponibles": false,
+  "motivo_bloqueo": "Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.",
+  "disponible": false,
+  "version_mimic_hosp": "NO_DETECTADA",
+  "version_mimic_ed": "NO_DETECTADA",
+  "fuentes_encontradas": [],
+  "fuentes_faltantes": [
+    {
+      "rol": "patients",
+      "obligatorio": true,
+      "ruta_esperada": "data/mimic/hosp/patients.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "gender",
+        "anchor_age"
+      ],
+      "descripcion": "Tabla de pacientes MIMIC-IV (sexo, edad ancla, año ancla)."
+    },
+    {
+      "rol": "admissions",
+      "obligatorio": true,
+      "ruta_esperada": "data/mimic/hosp/admissions.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "hadm_id",
+        "admittime"
+      ],
+      "descripcion": "Tabla de admisiones hospitalarias MIMIC-IV."
+    },
+    {
+      "rol": "diagnoses",
+      "obligatorio": true,
+      "ruta_esperada": "data/mimic/hosp/diagnoses_icd.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "hadm_id",
+        "icd_code",
+        "icd_version"
+      ],
+      "descripcion": "Diagnósticos hospitalarios codificados ICD-9 / ICD-10."
+    },
+    {
+      "rol": "dictionary",
+      "obligatorio": false,
+      "ruta_esperada": "data/mimic/hosp/d_icd_diagnoses.csv.gz",
+      "columnas_requeridas": [
+        "icd_code",
+        "icd_version",
+        "long_title"
+      ],
+      "descripcion": "Diccionario oficial de códigos diagnósticos MIMIC-IV."
+    },
+    {
+      "rol": "edstays",
+      "obligatorio": true,
+      "ruta_esperada": "data/mimic/ed/edstays.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "stay_id",
+        "intime"
+      ],
+      "descripcion": "Estancias en urgencias MIMIC-IV-ED (unidad principal stay_id)."
+    },
+    {
+      "rol": "triage",
+      "obligatorio": true,
+      "ruta_esperada": "data/mimic/ed/triage.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "stay_id"
+      ],
+      "descripcion": "Signos vitales y motivo de consulta al triaje de urgencias."
+    },
+    {
+      "rol": "vitalsign",
+      "obligatorio": false,
+      "ruta_esperada": "data/mimic/ed/vitalsign.csv.gz",
+      "columnas_requeridas": [
+        "subject_id",
+        "stay_id",
+        "charttime"
+      ],
+      "descripcion": "Serie temporal de signos vitales en urgencias (respaldo temprano)."
+    }
+  ],
+  "errores_esquema": [],
+  "columnas_por_fuente": {}
+}

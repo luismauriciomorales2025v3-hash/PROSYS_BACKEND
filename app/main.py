@@ -11,7 +11,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.routers import pacientes, auth, admin, diagnostico, consulta, admin_modelos
+from app.routers import pacientes, auth, admin, diagnostico, consulta, admin_modelos, epidemiologia
 
 app = FastAPI(
     title="ProSys API",
@@ -68,6 +68,8 @@ app.include_router(admin.router)
 app.include_router(diagnostico.router)
 app.include_router(consulta.router)
 app.include_router(admin_modelos.router)
+app.include_router(admin_modelos.router_auditoria_fase1)
+app.include_router(epidemiologia.router)
 
 # ENDPOINTS GENERALES
 

@@ -1,0 +1,4627 @@
+{
+  "modelo_id": "bronquitis_aguda",
+  "objetivo": "dx_bronquitis_aguda",
+  "estado": "OPERATIVO_EPIDEMIOLOGICO",
+  "uso_clinico": false,
+  "uso_epidemiologico": "operativo_aprobado",
+  "mostrar_en_ranking_operativo": true,
+  "solo_administrador": true,
+  "variante_principal": "BASE",
+  "semilla": 42,
+  "validacion": {
+    "n_pacientes": 109257,
+    "positivos_reales": 2384,
+    "negativos_reales": 106873,
+    "prevalencia_base": 0.02182011,
+    "prob_media_predicha": 0.02170202,
+    "roc_auc": 0.667724,
+    "pr_auc": 0.043532,
+    "ratio_pr_auc_sobre_prevalencia": 1.995,
+    "diferencia_pr_auc_sobre_prevalencia": 0.021712,
+    "brier_score": 0.02113849,
+    "brier_baseline_constante": 0.02134399,
+    "brier_skill_score": 0.009628,
+    "log_loss": 0.10104613,
+    "log_loss_baseline_constante": 0.10504056,
+    "calibration_intercept": -0.187712,
+    "calibration_slope": 0.946615,
+    "calibration_in_the_large": 0.005548,
+    "ece": 0.0001236,
+    "ece_cuantil": 0.00093034,
+    "curva_calibracion": [
+      {
+        "bin": 1,
+        "rango_min": 7.011e-05,
+        "rango_max": 0.00938859,
+        "n_pacientes": 10784,
+        "prob_media_predicha": 0.00618743,
+        "frecuencia_observada": 0.00723294
+      },
+      {
+        "bin": 2,
+        "rango_min": 0.00938859,
+        "rango_max": 0.01174607,
+        "n_pacientes": 10357,
+        "prob_media_predicha": 0.01079056,
+        "frecuencia_observada": 0.01081394
+      },
+      {
+        "bin": 3,
+        "rango_min": 0.01174607,
+        "rango_max": 0.01382889,
+        "n_pacientes": 11516,
+        "prob_media_predicha": 0.0124524,
+        "frecuencia_observada": 0.01432789
+      },
+      {
+        "bin": 4,
+        "rango_min": 0.01382889,
+        "rango_max": 0.01461233,
+        "n_pacientes": 9212,
+        "prob_media_predicha": 0.01390612,
+        "frecuencia_observada": 0.01335215
+      },
+      {
+        "bin": 5,
+        "rango_min": 0.01461233,
+        "rango_max": 0.01632194,
+        "n_pacientes": 11693,
+        "prob_media_predicha": 0.01504162,
+        "frecuencia_observada": 0.01359788
+      },
+      {
+        "bin": 6,
+        "rango_min": 0.01632194,
+        "rango_max": 0.01830139,
+        "n_pacientes": 10579,
+        "prob_media_predicha": 0.01721949,
+        "frecuencia_observada": 0.01918896
+      },
+      {
+        "bin": 7,
+        "rango_min": 0.01830139,
+        "rango_max": 0.02297127,
+        "n_pacientes": 11101,
+        "prob_media_predicha": 0.01971415,
+        "frecuencia_observada": 0.01981803
+      },
+      {
+        "bin": 8,
+        "rango_min": 0.02297127,
+        "rango_max": 0.02915886,
+        "n_pacientes": 11622,
+        "prob_media_predicha": 0.02545378,
+        "frecuencia_observada": 0.02374806
+      },
+      {
+        "bin": 9,
+        "rango_min": 0.02915886,
+        "rango_max": 0.04572969,
+        "n_pacientes": 11376,
+        "prob_media_predicha": 0.03804755,
+        "frecuencia_observada": 0.0382384
+      },
+      {
+        "bin": 10,
+        "rango_min": 0.04572969,
+        "rango_max": 0.10020565,
+        "n_pacientes": 11017,
+        "prob_media_predicha": 0.05587389,
+        "frecuencia_observada": 0.05564128
+      }
+    ],
+    "curva_roc": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0,
+        "umbral": null
+      },
+      {
+        "fpr": 0.013633,
+        "tpr": 0.049077,
+        "umbral": 0.07901782
+      },
+      {
+        "fpr": 0.069597,
+        "tpr": 0.192534,
+        "umbral": 0.04727022
+      },
+      {
+        "fpr": 0.097443,
+        "tpr": 0.257131,
+        "umbral": 0.04447934
+      },
+      {
+        "fpr": 0.137425,
+        "tpr": 0.34396,
+        "umbral": 0.0419032
+      },
+      {
+        "fpr": 0.150655,
+        "tpr": 0.371225,
+        "umbral": 0.04017014
+      },
+      {
+        "fpr": 0.167161,
+        "tpr": 0.392198,
+        "umbral": 0.03514182
+      },
+      {
+        "fpr": 0.175086,
+        "tpr": 0.404782,
+        "umbral": 0.03434842
+      },
+      {
+        "fpr": 0.189711,
+        "tpr": 0.424497,
+        "umbral": 0.02993092
+      },
+      {
+        "fpr": 0.200612,
+        "tpr": 0.439597,
+        "umbral": 0.02881847
+      },
+      {
+        "fpr": 0.222732,
+        "tpr": 0.46896,
+        "umbral": 0.02759162
+      },
+      {
+        "fpr": 0.234147,
+        "tpr": 0.480705,
+        "umbral": 0.02604348
+      },
+      {
+        "fpr": 0.257801,
+        "tpr": 0.503775,
+        "umbral": 0.02566851
+      },
+      {
+        "fpr": 0.268459,
+        "tpr": 0.514681,
+        "umbral": 0.02412167
+      },
+      {
+        "fpr": 0.305886,
+        "tpr": 0.555369,
+        "umbral": 0.02297127
+      },
+      {
+        "fpr": 0.310022,
+        "tpr": 0.560403,
+        "umbral": 0.02206147
+      },
+      {
+        "fpr": 0.339103,
+        "tpr": 0.58557,
+        "umbral": 0.02154869
+      },
+      {
+        "fpr": 0.353055,
+        "tpr": 0.598993,
+        "umbral": 0.01934729
+      },
+      {
+        "fpr": 0.358687,
+        "tpr": 0.604866,
+        "umbral": 0.01870687
+      },
+      {
+        "fpr": 0.429089,
+        "tpr": 0.669044,
+        "umbral": 0.01819637
+      },
+      {
+        "fpr": 0.432831,
+        "tpr": 0.67156,
+        "umbral": 0.01756071
+      },
+      {
+        "fpr": 0.461969,
+        "tpr": 0.695889,
+        "umbral": 0.01739528
+      },
+      {
+        "fpr": 0.46283,
+        "tpr": 0.697148,
+        "umbral": 0.01696372
+      },
+      {
+        "fpr": 0.482545,
+        "tpr": 0.714346,
+        "umbral": 0.01675054
+      },
+      {
+        "fpr": 0.504786,
+        "tpr": 0.732802,
+        "umbral": 0.01632194
+      },
+      {
+        "fpr": 0.548754,
+        "tpr": 0.761745,
+        "umbral": 0.01546525
+      },
+      {
+        "fpr": 0.612709,
+        "tpr": 0.799497,
+        "umbral": 0.01461233
+      },
+      {
+        "fpr": 0.640433,
+        "tpr": 0.815436,
+        "umbral": 0.01392805
+      },
+      {
+        "fpr": 0.697753,
+        "tpr": 0.851091,
+        "umbral": 0.01382889
+      },
+      {
+        "fpr": 0.72458,
+        "tpr": 0.867869,
+        "umbral": 0.01302789
+      },
+      {
+        "fpr": 0.754943,
+        "tpr": 0.887164,
+        "umbral": 0.01223203
+      },
+      {
+        "fpr": 0.78888,
+        "tpr": 0.908138,
+        "umbral": 0.01193714
+      },
+      {
+        "fpr": 0.819721,
+        "tpr": 0.92953,
+        "umbral": 0.01139169
+      },
+      {
+        "fpr": 0.838098,
+        "tpr": 0.940856,
+        "umbral": 0.01111113
+      },
+      {
+        "fpr": 0.844647,
+        "tpr": 0.941275,
+        "umbral": 0.01095955
+      },
+      {
+        "fpr": 0.880335,
+        "tpr": 0.957634,
+        "umbral": 0.01027432
+      },
+      {
+        "fpr": 0.892695,
+        "tpr": 0.964346,
+        "umbral": 0.00994206
+      },
+      {
+        "fpr": 0.909322,
+        "tpr": 0.971896,
+        "umbral": 0.00931052
+      },
+      {
+        "fpr": 0.91867,
+        "tpr": 0.974413,
+        "umbral": 0.00880303
+      },
+      {
+        "fpr": 0.927119,
+        "tpr": 0.97651,
+        "umbral": 0.00802159
+      },
+      {
+        "fpr": 0.936373,
+        "tpr": 0.979866,
+        "umbral": 0.00760266
+      },
+      {
+        "fpr": 0.939059,
+        "tpr": 0.981124,
+        "umbral": 0.00690176
+      },
+      {
+        "fpr": 0.951157,
+        "tpr": 0.985738,
+        "umbral": 0.00628772
+      },
+      {
+        "fpr": 0.958792,
+        "tpr": 0.988255,
+        "umbral": 0.0057508
+      },
+      {
+        "fpr": 0.961038,
+        "tpr": 0.989513,
+        "umbral": 0.00540156
+      },
+      {
+        "fpr": 0.963882,
+        "tpr": 0.990772,
+        "umbral": 0.00539294
+      },
+      {
+        "fpr": 0.965922,
+        "tpr": 0.991191,
+        "umbral": 0.00496031
+      },
+      {
+        "fpr": 0.970675,
+        "tpr": 0.993289,
+        "umbral": 0.00456474
+      },
+      {
+        "fpr": 0.9757,
+        "tpr": 0.994547,
+        "umbral": 0.00452313
+      },
+      {
+        "fpr": 0.982278,
+        "tpr": 0.996644,
+        "umbral": 0.00413626
+      },
+      {
+        "fpr": 0.987312,
+        "tpr": 0.998322,
+        "umbral": 0.00366008
+      },
+      {
+        "fpr": 0.990213,
+        "tpr": 0.998742,
+        "umbral": 0.00334859
+      },
+      {
+        "fpr": 0.992664,
+        "tpr": 0.998742,
+        "umbral": 0.00306728
+      },
+      {
+        "fpr": 0.993927,
+        "tpr": 0.999161,
+        "umbral": 0.00281856
+      },
+      {
+        "fpr": 0.99534,
+        "tpr": 0.999161,
+        "umbral": 0.00265926
+      },
+      {
+        "fpr": 0.996622,
+        "tpr": 0.999161,
+        "umbral": 0.00223037
+      },
+      {
+        "fpr": 0.997492,
+        "tpr": 0.999161,
+        "umbral": 0.00114678
+      },
+      {
+        "fpr": 0.997913,
+        "tpr": 0.999161,
+        "umbral": 0.0004114
+      },
+      {
+        "fpr": 0.998344,
+        "tpr": 0.999161,
+        "umbral": 0.00023621
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0,
+        "umbral": 7.011e-05
+      }
+    ],
+    "curva_pr": [
+      {
+        "recall": 0.0,
+        "precision": 0.0,
+        "umbral": 0.10020565
+      },
+      {
+        "recall": 0.090185,
+        "precision": 0.069579,
+        "umbral": 0.07261788
+      },
+      {
+        "recall": 0.235319,
+        "precision": 0.056297,
+        "umbral": 0.04698627
+      },
+      {
+        "recall": 0.282299,
+        "precision": 0.056009,
+        "umbral": 0.04384561
+      },
+      {
+        "recall": 0.351091,
+        "precision": 0.051997,
+        "umbral": 0.04156838
+      },
+      {
+        "recall": 0.379614,
+        "precision": 0.051444,
+        "umbral": 0.03870974
+      },
+      {
+        "recall": 0.396393,
+        "precision": 0.049784,
+        "umbral": 0.03460649
+      },
+      {
+        "recall": 0.410654,
+        "precision": 0.049181,
+        "umbral": 0.03223582
+      },
+      {
+        "recall": 0.430369,
+        "precision": 0.047443,
+        "umbral": 0.02965454
+      },
+      {
+        "recall": 0.458054,
+        "precision": 0.045102,
+        "umbral": 0.02858512
+      },
+      {
+        "recall": 0.47651,
+        "precision": 0.044103,
+        "umbral": 0.02712946
+      },
+      {
+        "recall": 0.489513,
+        "precision": 0.043136,
+        "umbral": 0.02576802
+      },
+      {
+        "recall": 0.510906,
+        "precision": 0.041347,
+        "umbral": 0.02533839
+      },
+      {
+        "recall": 0.52349,
+        "precision": 0.040497,
+        "umbral": 0.02396879
+      },
+      {
+        "recall": 0.559564,
+        "precision": 0.038728,
+        "umbral": 0.02235606
+      },
+      {
+        "recall": 0.57802,
+        "precision": 0.03762,
+        "umbral": 0.02174955
+      },
+      {
+        "recall": 0.58599,
+        "precision": 0.037078,
+        "umbral": 0.02004897
+      },
+      {
+        "recall": 0.604866,
+        "precision": 0.036341,
+        "umbral": 0.01920075
+      },
+      {
+        "recall": 0.634648,
+        "precision": 0.034656,
+        "umbral": 0.018377
+      },
+      {
+        "recall": 0.669883,
+        "precision": 0.033523,
+        "umbral": 0.01792765
+      },
+      {
+        "recall": 0.67198,
+        "precision": 0.033458,
+        "umbral": 0.01750604
+      },
+      {
+        "recall": 0.697148,
+        "precision": 0.032526,
+        "umbral": 0.01739187
+      },
+      {
+        "recall": 0.697567,
+        "precision": 0.032403,
+        "umbral": 0.01693045
+      },
+      {
+        "recall": 0.715604,
+        "precision": 0.031928,
+        "umbral": 0.0166665
+      },
+      {
+        "recall": 0.736577,
+        "precision": 0.031129,
+        "umbral": 0.0158871
+      },
+      {
+        "recall": 0.763003,
+        "precision": 0.029986,
+        "umbral": 0.01518857
+      },
+      {
+        "recall": 0.800336,
+        "precision": 0.028235,
+        "umbral": 0.0142345
+      },
+      {
+        "recall": 0.831795,
+        "precision": 0.027059,
+        "umbral": 0.01389125
+      },
+      {
+        "recall": 0.859899,
+        "precision": 0.026301,
+        "umbral": 0.01364329
+      },
+      {
+        "recall": 0.880872,
+        "precision": 0.025745,
+        "umbral": 0.01274708
+      },
+      {
+        "recall": 0.887584,
+        "precision": 0.02554,
+        "umbral": 0.01222581
+      },
+      {
+        "recall": 0.920302,
+        "precision": 0.024899,
+        "umbral": 0.01174607
+      },
+      {
+        "recall": 0.936242,
+        "precision": 0.024488,
+        "umbral": 0.01129549
+      },
+      {
+        "recall": 0.941275,
+        "precision": 0.024279,
+        "umbral": 0.01108786
+      },
+      {
+        "recall": 0.951342,
+        "precision": 0.023865,
+        "umbral": 0.0107481
+      },
+      {
+        "recall": 0.96057,
+        "precision": 0.023595,
+        "umbral": 0.01017639
+      },
+      {
+        "recall": 0.965604,
+        "precision": 0.023466,
+        "umbral": 0.00958502
+      },
+      {
+        "recall": 0.971896,
+        "precision": 0.023285,
+        "umbral": 0.00925834
+      },
+      {
+        "recall": 0.974413,
+        "precision": 0.023114,
+        "umbral": 0.00880303
+      },
+      {
+        "recall": 0.97651,
+        "precision": 0.022956,
+        "umbral": 0.00802159
+      },
+      {
+        "recall": 0.979866,
+        "precision": 0.02281,
+        "umbral": 0.00760266
+      },
+      {
+        "recall": 0.981124,
+        "precision": 0.022775,
+        "umbral": 0.00690176
+      },
+      {
+        "recall": 0.985738,
+        "precision": 0.022596,
+        "umbral": 0.00628772
+      },
+      {
+        "recall": 0.988255,
+        "precision": 0.022476,
+        "umbral": 0.0057508
+      },
+      {
+        "recall": 0.989513,
+        "precision": 0.022452,
+        "umbral": 0.00540156
+      },
+      {
+        "recall": 0.990772,
+        "precision": 0.022415,
+        "umbral": 0.00539294
+      },
+      {
+        "recall": 0.991191,
+        "precision": 0.022378,
+        "umbral": 0.00496031
+      },
+      {
+        "recall": 0.993289,
+        "precision": 0.022317,
+        "umbral": 0.00456474
+      },
+      {
+        "recall": 0.994547,
+        "precision": 0.022232,
+        "umbral": 0.00452313
+      },
+      {
+        "recall": 0.996644,
+        "precision": 0.022132,
+        "umbral": 0.00413626
+      },
+      {
+        "recall": 0.998322,
+        "precision": 0.022058,
+        "umbral": 0.00366008
+      },
+      {
+        "recall": 0.998742,
+        "precision": 0.022004,
+        "umbral": 0.00334859
+      },
+      {
+        "recall": 0.998742,
+        "precision": 0.021951,
+        "umbral": 0.00306728
+      },
+      {
+        "recall": 0.999161,
+        "precision": 0.021932,
+        "umbral": 0.00281856
+      },
+      {
+        "recall": 0.999161,
+        "precision": 0.021902,
+        "umbral": 0.00265926
+      },
+      {
+        "recall": 0.999161,
+        "precision": 0.021874,
+        "umbral": 0.00223037
+      },
+      {
+        "recall": 0.999161,
+        "precision": 0.021856,
+        "umbral": 0.00114678
+      },
+      {
+        "recall": 0.999161,
+        "precision": 0.021847,
+        "umbral": 0.0004114
+      },
+      {
+        "recall": 0.999161,
+        "precision": 0.021838,
+        "umbral": 0.00023621
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.02182,
+        "umbral": 7.011e-05
+      }
+    ],
+    "por_umbral": {
+      "0.50": {
+        "umbral": 0.5,
+        "matriz_confusion": {
+          "verdaderos_negativos": 106873,
+          "falsos_positivos": 0,
+          "falsos_negativos": 2384,
+          "verdaderos_positivos": 0
+        },
+        "sensibilidad": 0.0,
+        "especificidad": 1.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "vpn": 0.97818,
+        "balanced_accuracy": 0.5,
+        "mcc": 0.0,
+        "accuracy": 0.97818,
+        "youden": 0.0,
+        "positivos_predichos": 0
+      },
+      "mejor_f1": {
+        "umbral": 0.043321,
+        "matriz_confusion": {
+          "verdaderos_negativos": 95530,
+          "falsos_positivos": 11343,
+          "falsos_negativos": 1711,
+          "verdaderos_positivos": 673
+        },
+        "sensibilidad": 0.282299,
+        "especificidad": 0.893865,
+        "precision": 0.056009,
+        "f1": 0.093472,
+        "vpn": 0.982405,
+        "balanced_accuracy": 0.588082,
+        "mcc": 0.082262,
+        "accuracy": 0.88052,
+        "youden": 0.176163,
+        "positivos_predichos": 12016
+      },
+      "youden": {
+        "umbral": 0.022061,
+        "matriz_confusion": {
+          "verdaderos_negativos": 73740,
+          "falsos_positivos": 33133,
+          "falsos_negativos": 1048,
+          "verdaderos_positivos": 1336
+        },
+        "sensibilidad": 0.560403,
+        "especificidad": 0.689978,
+        "precision": 0.038759,
+        "f1": 0.072504,
+        "vpn": 0.985987,
+        "balanced_accuracy": 0.62519,
+        "mcc": 0.078715,
+        "accuracy": 0.68715,
+        "youden": 0.250381,
+        "positivos_predichos": 34469
+      },
+      "orientado_sensibilidad": {
+        "umbral": 0.016751,
+        "matriz_confusion": {
+          "verdaderos_negativos": 56947,
+          "falsos_positivos": 49926,
+          "falsos_negativos": 715,
+          "verdaderos_positivos": 1669
+        },
+        "sensibilidad": 0.700084,
+        "especificidad": 0.532847,
+        "precision": 0.032348,
+        "f1": 0.061839,
+        "vpn": 0.9876,
+        "balanced_accuracy": 0.616466,
+        "mcc": 0.068166,
+        "accuracy": 0.536497,
+        "youden": 0.232931,
+        "positivos_predichos": 51595
+      },
+      "orientado_especificidad": {
+        "umbral": 0.043846,
+        "matriz_confusion": {
+          "verdaderos_negativos": 96459,
+          "falsos_positivos": 10414,
+          "falsos_negativos": 1771,
+          "verdaderos_positivos": 613
+        },
+        "sensibilidad": 0.257131,
+        "especificidad": 0.902557,
+        "precision": 0.055591,
+        "f1": 0.091417,
+        "vpn": 0.981971,
+        "balanced_accuracy": 0.579844,
+        "mcc": 0.077448,
+        "accuracy": 0.888474,
+        "youden": 0.159688,
+        "positivos_predichos": 11027
+      },
+      "seleccionado": {
+        "umbral": 0.043321,
+        "matriz_confusion": {
+          "verdaderos_negativos": 95530,
+          "falsos_positivos": 11343,
+          "falsos_negativos": 1711,
+          "verdaderos_positivos": 673
+        },
+        "sensibilidad": 0.282299,
+        "especificidad": 0.893865,
+        "precision": 0.056009,
+        "f1": 0.093472,
+        "vpn": 0.982405,
+        "balanced_accuracy": 0.588082,
+        "mcc": 0.082262,
+        "accuracy": 0.88052,
+        "youden": 0.176163,
+        "positivos_predichos": 12016
+      }
+    }
+  },
+  "test": {
+    "n_pacientes": 109258,
+    "positivos_reales": 2362,
+    "negativos_reales": 106896,
+    "prevalencia_base": 0.02161855,
+    "prob_media_predicha": 0.02168735,
+    "roc_auc": 0.65511,
+    "pr_auc": 0.041859,
+    "ratio_pr_auc_sobre_prevalencia": 1.9363,
+    "diferencia_pr_auc_sobre_prevalencia": 0.02024,
+    "brier_score": 0.02097232,
+    "brier_baseline_constante": 0.02115119,
+    "brier_skill_score": 0.008457,
+    "log_loss": 0.10084077,
+    "log_loss_baseline_constante": 0.1042731,
+    "calibration_intercept": -0.416953,
+    "calibration_slope": 0.886142,
+    "calibration_in_the_large": -0.003248,
+    "ece": 6.88e-05,
+    "ece_cuantil": 0.00150326,
+    "curva_calibracion": [
+      {
+        "bin": 1,
+        "rango_min": 7.011e-05,
+        "rango_max": 0.00938859,
+        "n_pacientes": 10834,
+        "prob_media_predicha": 0.00620981,
+        "frecuencia_observada": 0.00858409
+      },
+      {
+        "bin": 2,
+        "rango_min": 0.00938859,
+        "rango_max": 0.01174607,
+        "n_pacientes": 10401,
+        "prob_media_predicha": 0.01080136,
+        "frecuencia_observada": 0.01182579
+      },
+      {
+        "bin": 3,
+        "rango_min": 0.01174607,
+        "rango_max": 0.01382889,
+        "n_pacientes": 11421,
+        "prob_media_predicha": 0.01245857,
+        "frecuencia_observada": 0.01365905
+      },
+      {
+        "bin": 4,
+        "rango_min": 0.01382889,
+        "rango_max": 0.01461233,
+        "n_pacientes": 9136,
+        "prob_media_predicha": 0.01390559,
+        "frecuencia_observada": 0.01455779
+      },
+      {
+        "bin": 5,
+        "rango_min": 0.01461233,
+        "rango_max": 0.01632194,
+        "n_pacientes": 11867,
+        "prob_media_predicha": 0.01503784,
+        "frecuencia_observada": 0.01499958
+      },
+      {
+        "bin": 6,
+        "rango_min": 0.01632194,
+        "rango_max": 0.01830139,
+        "n_pacientes": 10603,
+        "prob_media_predicha": 0.01722947,
+        "frecuencia_observada": 0.01933415
+      },
+      {
+        "bin": 7,
+        "rango_min": 0.01830139,
+        "rango_max": 0.02297127,
+        "n_pacientes": 11041,
+        "prob_media_predicha": 0.01972699,
+        "frecuencia_observada": 0.01856716
+      },
+      {
+        "bin": 8,
+        "rango_min": 0.02297127,
+        "rango_max": 0.02915886,
+        "n_pacientes": 11613,
+        "prob_media_predicha": 0.02543633,
+        "frecuencia_observada": 0.0248859
+      },
+      {
+        "bin": 9,
+        "rango_min": 0.02915886,
+        "rango_max": 0.04572969,
+        "n_pacientes": 11410,
+        "prob_media_predicha": 0.03796408,
+        "frecuencia_observada": 0.03435583
+      },
+      {
+        "bin": 10,
+        "rango_min": 0.04572969,
+        "rango_max": 0.07901782,
+        "n_pacientes": 10932,
+        "prob_media_predicha": 0.05607922,
+        "frecuencia_observada": 0.05378705
+      }
+    ],
+    "curva_roc": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0,
+        "umbral": null
+      },
+      {
+        "fpr": 0.027382,
+        "tpr": 0.093141,
+        "umbral": 0.07261788
+      },
+      {
+        "fpr": 0.087609,
+        "tpr": 0.232854,
+        "umbral": 0.04698627
+      },
+      {
+        "fpr": 0.105355,
+        "tpr": 0.263336,
+        "umbral": 0.04384561
+      },
+      {
+        "fpr": 0.14211,
+        "tpr": 0.337003,
+        "umbral": 0.04156838
+      },
+      {
+        "fpr": 0.155057,
+        "tpr": 0.361558,
+        "umbral": 0.03870974
+      },
+      {
+        "fpr": 0.168042,
+        "tpr": 0.377646,
+        "umbral": 0.03460649
+      },
+      {
+        "fpr": 0.176246,
+        "tpr": 0.390347,
+        "umbral": 0.03223582
+      },
+      {
+        "fpr": 0.192149,
+        "tpr": 0.408129,
+        "umbral": 0.02965454
+      },
+      {
+        "fpr": 0.216126,
+        "tpr": 0.434378,
+        "umbral": 0.02858512
+      },
+      {
+        "fpr": 0.229653,
+        "tpr": 0.453429,
+        "umbral": 0.02712946
+      },
+      {
+        "fpr": 0.241674,
+        "tpr": 0.466554,
+        "umbral": 0.02576802
+      },
+      {
+        "fpr": 0.263415,
+        "tpr": 0.494496,
+        "umbral": 0.02533839
+      },
+      {
+        "fpr": 0.277045,
+        "tpr": 0.508044,
+        "umbral": 0.02396879
+      },
+      {
+        "fpr": 0.30945,
+        "tpr": 0.543607,
+        "umbral": 0.02235606
+      },
+      {
+        "fpr": 0.329956,
+        "tpr": 0.562659,
+        "umbral": 0.02174955
+      },
+      {
+        "fpr": 0.339405,
+        "tpr": 0.572396,
+        "umbral": 0.02004897
+      },
+      {
+        "fpr": 0.357675,
+        "tpr": 0.585521,
+        "umbral": 0.01920075
+      },
+      {
+        "fpr": 0.394477,
+        "tpr": 0.613887,
+        "umbral": 0.018377
+      },
+      {
+        "fpr": 0.431232,
+        "tpr": 0.651566,
+        "umbral": 0.01792765
+      },
+      {
+        "fpr": 0.433599,
+        "tpr": 0.654107,
+        "umbral": 0.01750604
+      },
+      {
+        "fpr": 0.462449,
+        "tpr": 0.674852,
+        "umbral": 0.01739187
+      },
+      {
+        "fpr": 0.464358,
+        "tpr": 0.675699,
+        "umbral": 0.01693045
+      },
+      {
+        "fpr": 0.483432,
+        "tpr": 0.692633,
+        "umbral": 0.0166665
+      },
+      {
+        "fpr": 0.51117,
+        "tpr": 0.714225,
+        "umbral": 0.0158871
+      },
+      {
+        "fpr": 0.550367,
+        "tpr": 0.740474,
+        "umbral": 0.01518857
+      },
+      {
+        "fpr": 0.61558,
+        "tpr": 0.787045,
+        "umbral": 0.0142345
+      },
+      {
+        "fpr": 0.667069,
+        "tpr": 0.820491,
+        "umbral": 0.01389125
+      },
+      {
+        "fpr": 0.7107,
+        "tpr": 0.851397,
+        "umbral": 0.01364329
+      },
+      {
+        "fpr": 0.74362,
+        "tpr": 0.872989,
+        "umbral": 0.01274708
+      },
+      {
+        "fpr": 0.755024,
+        "tpr": 0.87934,
+        "umbral": 0.01222581
+      },
+      {
+        "fpr": 0.80337,
+        "tpr": 0.908552,
+        "umbral": 0.01174607
+      },
+      {
+        "fpr": 0.832491,
+        "tpr": 0.922947,
+        "umbral": 0.01129549
+      },
+      {
+        "fpr": 0.84454,
+        "tpr": 0.932684,
+        "umbral": 0.01108786
+      },
+      {
+        "fpr": 0.867713,
+        "tpr": 0.946655,
+        "umbral": 0.0107481
+      },
+      {
+        "fpr": 0.886563,
+        "tpr": 0.953429,
+        "umbral": 0.01017639
+      },
+      {
+        "fpr": 0.896189,
+        "tpr": 0.957663,
+        "umbral": 0.00958502
+      },
+      {
+        "fpr": 0.909239,
+        "tpr": 0.966554,
+        "umbral": 0.00925834
+      },
+      {
+        "fpr": 0.919202,
+        "tpr": 0.969517,
+        "umbral": 0.00880303
+      },
+      {
+        "fpr": 0.927893,
+        "tpr": 0.973328,
+        "umbral": 0.00802159
+      },
+      {
+        "fpr": 0.937163,
+        "tpr": 0.975021,
+        "umbral": 0.00760266
+      },
+      {
+        "fpr": 0.939783,
+        "tpr": 0.975868,
+        "umbral": 0.00690176
+      },
+      {
+        "fpr": 0.951467,
+        "tpr": 0.983065,
+        "umbral": 0.00628772
+      },
+      {
+        "fpr": 0.958698,
+        "tpr": 0.986029,
+        "umbral": 0.0057508
+      },
+      {
+        "fpr": 0.961018,
+        "tpr": 0.986452,
+        "umbral": 0.00540156
+      },
+      {
+        "fpr": 0.96375,
+        "tpr": 0.987299,
+        "umbral": 0.00539294
+      },
+      {
+        "fpr": 0.965752,
+        "tpr": 0.990262,
+        "umbral": 0.00496031
+      },
+      {
+        "fpr": 0.970729,
+        "tpr": 0.991956,
+        "umbral": 0.00456474
+      },
+      {
+        "fpr": 0.976005,
+        "tpr": 0.99492,
+        "umbral": 0.00452313
+      },
+      {
+        "fpr": 0.982553,
+        "tpr": 0.996613,
+        "umbral": 0.00413626
+      },
+      {
+        "fpr": 0.987502,
+        "tpr": 0.99746,
+        "umbral": 0.00366008
+      },
+      {
+        "fpr": 0.990327,
+        "tpr": 0.997883,
+        "umbral": 0.00334859
+      },
+      {
+        "fpr": 0.992479,
+        "tpr": 0.998307,
+        "umbral": 0.00306728
+      },
+      {
+        "fpr": 0.993657,
+        "tpr": 0.99873,
+        "umbral": 0.00281856
+      },
+      {
+        "fpr": 0.994967,
+        "tpr": 0.999153,
+        "umbral": 0.00265926
+      },
+      {
+        "fpr": 0.996352,
+        "tpr": 0.999577,
+        "umbral": 0.00223037
+      },
+      {
+        "fpr": 0.997278,
+        "tpr": 0.999577,
+        "umbral": 0.00114678
+      },
+      {
+        "fpr": 0.997633,
+        "tpr": 0.999577,
+        "umbral": 0.0004114
+      },
+      {
+        "fpr": 0.998054,
+        "tpr": 0.999577,
+        "umbral": 0.00023621
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0,
+        "umbral": 7.011e-05
+      }
+    ],
+    "curva_pr": [
+      {
+        "recall": 0.047417,
+        "precision": 0.069738,
+        "umbral": 0.07901782
+      },
+      {
+        "recall": 0.140982,
+        "precision": 0.063392,
+        "umbral": 0.0512521
+      },
+      {
+        "recall": 0.248942,
+        "precision": 0.053787,
+        "umbral": 0.04572969
+      },
+      {
+        "recall": 0.310754,
+        "precision": 0.050806,
+        "umbral": 0.04332068
+      },
+      {
+        "recall": 0.337426,
+        "precision": 0.049819,
+        "umbral": 0.04142917
+      },
+      {
+        "recall": 0.367909,
+        "precision": 0.048602,
+        "umbral": 0.03754801
+      },
+      {
+        "recall": 0.38315,
+        "precision": 0.04695,
+        "umbral": 0.03438147
+      },
+      {
+        "recall": 0.393311,
+        "precision": 0.04623,
+        "umbral": 0.03199484
+      },
+      {
+        "recall": 0.414903,
+        "precision": 0.043864,
+        "umbral": 0.02915886
+      },
+      {
+        "recall": 0.439881,
+        "precision": 0.042446,
+        "umbral": 0.02799398
+      },
+      {
+        "recall": 0.454276,
+        "precision": 0.041723,
+        "umbral": 0.02636795
+      },
+      {
+        "recall": 0.468247,
+        "precision": 0.04084,
+        "umbral": 0.02574764
+      },
+      {
+        "recall": 0.494496,
+        "precision": 0.039828,
+        "umbral": 0.02533839
+      },
+      {
+        "recall": 0.508044,
+        "precision": 0.038942,
+        "umbral": 0.02396879
+      },
+      {
+        "recall": 0.543607,
+        "precision": 0.037366,
+        "umbral": 0.02235606
+      },
+      {
+        "recall": 0.563082,
+        "precision": 0.036311,
+        "umbral": 0.02156046
+      },
+      {
+        "recall": 0.578747,
+        "precision": 0.035276,
+        "umbral": 0.01998653
+      },
+      {
+        "recall": 0.585944,
+        "precision": 0.034922,
+        "umbral": 0.01914917
+      },
+      {
+        "recall": 0.624047,
+        "precision": 0.032758,
+        "umbral": 0.01830139
+      },
+      {
+        "recall": 0.651566,
+        "precision": 0.032289,
+        "umbral": 0.01785973
+      },
+      {
+        "recall": 0.65707,
+        "precision": 0.03219,
+        "umbral": 0.01742746
+      },
+      {
+        "recall": 0.675275,
+        "precision": 0.031248,
+        "umbral": 0.01709349
+      },
+      {
+        "recall": 0.678239,
+        "precision": 0.031102,
+        "umbral": 0.0168019
+      },
+      {
+        "recall": 0.693057,
+        "precision": 0.030684,
+        "umbral": 0.0163254
+      },
+      {
+        "recall": 0.714225,
+        "precision": 0.029949,
+        "umbral": 0.0158871
+      },
+      {
+        "recall": 0.740474,
+        "precision": 0.02887,
+        "umbral": 0.01518857
+      },
+      {
+        "recall": 0.787045,
+        "precision": 0.027475,
+        "umbral": 0.0142345
+      },
+      {
+        "recall": 0.820491,
+        "precision": 0.026459,
+        "umbral": 0.01389125
+      },
+      {
+        "recall": 0.851397,
+        "precision": 0.025788,
+        "umbral": 0.01364329
+      },
+      {
+        "recall": 0.872989,
+        "precision": 0.025284,
+        "umbral": 0.01274708
+      },
+      {
+        "recall": 0.88823,
+        "precision": 0.024898,
+        "umbral": 0.01201379
+      },
+      {
+        "recall": 0.915326,
+        "precision": 0.02426,
+        "umbral": 0.01174044
+      },
+      {
+        "recall": 0.927604,
+        "precision": 0.023855,
+        "umbral": 0.0112288
+      },
+      {
+        "recall": 0.932684,
+        "precision": 0.023806,
+        "umbral": 0.01102627
+      },
+      {
+        "recall": 0.947502,
+        "precision": 0.023448,
+        "umbral": 0.01047527
+      },
+      {
+        "recall": 0.95597,
+        "precision": 0.023119,
+        "umbral": 0.01013051
+      },
+      {
+        "recall": 0.957663,
+        "precision": 0.023067,
+        "umbral": 0.00958502
+      },
+      {
+        "recall": 0.966554,
+        "precision": 0.02295,
+        "umbral": 0.00925834
+      },
+      {
+        "recall": 0.969517,
+        "precision": 0.022775,
+        "umbral": 0.00880303
+      },
+      {
+        "recall": 0.973328,
+        "precision": 0.022653,
+        "umbral": 0.00802159
+      },
+      {
+        "recall": 0.975021,
+        "precision": 0.022472,
+        "umbral": 0.00760266
+      },
+      {
+        "recall": 0.975868,
+        "precision": 0.02243,
+        "umbral": 0.00690176
+      },
+      {
+        "recall": 0.983065,
+        "precision": 0.02232,
+        "umbral": 0.00628772
+      },
+      {
+        "recall": 0.986029,
+        "precision": 0.022221,
+        "umbral": 0.0057508
+      },
+      {
+        "recall": 0.986452,
+        "precision": 0.022178,
+        "umbral": 0.00540156
+      },
+      {
+        "recall": 0.988146,
+        "precision": 0.022141,
+        "umbral": 0.00536007
+      },
+      {
+        "recall": 0.990262,
+        "precision": 0.022113,
+        "umbral": 0.00493763
+      },
+      {
+        "recall": 0.994073,
+        "precision": 0.022036,
+        "umbral": 0.00453392
+      },
+      {
+        "recall": 0.99492,
+        "precision": 0.022028,
+        "umbral": 0.00452313
+      },
+      {
+        "recall": 0.996613,
+        "precision": 0.021921,
+        "umbral": 0.00413626
+      },
+      {
+        "recall": 0.99746,
+        "precision": 0.021832,
+        "umbral": 0.00366008
+      },
+      {
+        "recall": 0.997883,
+        "precision": 0.02178,
+        "umbral": 0.00334859
+      },
+      {
+        "recall": 0.998307,
+        "precision": 0.021743,
+        "umbral": 0.00306728
+      },
+      {
+        "recall": 0.99873,
+        "precision": 0.021727,
+        "umbral": 0.00281856
+      },
+      {
+        "recall": 0.999153,
+        "precision": 0.021708,
+        "umbral": 0.00265926
+      },
+      {
+        "recall": 0.999577,
+        "precision": 0.021687,
+        "umbral": 0.00223037
+      },
+      {
+        "recall": 0.999577,
+        "precision": 0.021667,
+        "umbral": 0.00114678
+      },
+      {
+        "recall": 0.999577,
+        "precision": 0.02166,
+        "umbral": 0.0004114
+      },
+      {
+        "recall": 0.999577,
+        "precision": 0.021651,
+        "umbral": 0.00023621
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.021619,
+        "umbral": 7.011e-05
+      }
+    ],
+    "por_umbral": {
+      "0.50": {
+        "umbral": 0.5,
+        "matriz_confusion": {
+          "verdaderos_negativos": 106896,
+          "falsos_positivos": 0,
+          "falsos_negativos": 2362,
+          "verdaderos_positivos": 0
+        },
+        "sensibilidad": 0.0,
+        "especificidad": 1.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "vpn": 0.978381,
+        "balanced_accuracy": 0.5,
+        "mcc": 0.0,
+        "accuracy": 0.978381,
+        "youden": 0.0,
+        "positivos_predichos": 0
+      },
+      "mejor_f1": {
+        "umbral": 0.043321,
+        "matriz_confusion": {
+          "verdaderos_negativos": 95634,
+          "falsos_positivos": 11262,
+          "falsos_negativos": 1740,
+          "verdaderos_positivos": 622
+        },
+        "sensibilidad": 0.263336,
+        "especificidad": 0.894645,
+        "precision": 0.052339,
+        "f1": 0.087323,
+        "vpn": 0.982131,
+        "balanced_accuracy": 0.578991,
+        "mcc": 0.073794,
+        "accuracy": 0.880997,
+        "youden": 0.157981,
+        "positivos_predichos": 11884
+      },
+      "youden": {
+        "umbral": 0.022061,
+        "matriz_confusion": {
+          "verdaderos_negativos": 73777,
+          "falsos_positivos": 33119,
+          "falsos_negativos": 1075,
+          "verdaderos_positivos": 1287
+        },
+        "sensibilidad": 0.544877,
+        "especificidad": 0.690175,
+        "precision": 0.037406,
+        "f1": 0.070007,
+        "vpn": 0.985638,
+        "balanced_accuracy": 0.617526,
+        "mcc": 0.073598,
+        "accuracy": 0.687034,
+        "youden": 0.235053,
+        "positivos_predichos": 34406
+      },
+      "orientado_sensibilidad": {
+        "umbral": 0.016751,
+        "matriz_confusion": {
+          "verdaderos_negativos": 56990,
+          "falsos_positivos": 49906,
+          "falsos_negativos": 760,
+          "verdaderos_positivos": 1602
+        },
+        "sensibilidad": 0.678239,
+        "especificidad": 0.533135,
+        "precision": 0.031102,
+        "f1": 0.059477,
+        "vpn": 0.98684,
+        "balanced_accuracy": 0.605687,
+        "mcc": 0.061583,
+        "accuracy": 0.536272,
+        "youden": 0.211374,
+        "positivos_predichos": 51508
+      },
+      "orientado_especificidad": {
+        "umbral": 0.043846,
+        "matriz_confusion": {
+          "verdaderos_negativos": 96542,
+          "falsos_positivos": 10354,
+          "falsos_negativos": 1774,
+          "verdaderos_positivos": 588
+        },
+        "sensibilidad": 0.248942,
+        "especificidad": 0.90314,
+        "precision": 0.053738,
+        "f1": 0.088394,
+        "vpn": 0.981956,
+        "balanced_accuracy": 0.576041,
+        "mcc": 0.073678,
+        "accuracy": 0.888997,
+        "youden": 0.152081,
+        "positivos_predichos": 10942
+      },
+      "seleccionado": {
+        "umbral": 0.043321,
+        "matriz_confusion": {
+          "verdaderos_negativos": 95634,
+          "falsos_positivos": 11262,
+          "falsos_negativos": 1740,
+          "verdaderos_positivos": 622
+        },
+        "sensibilidad": 0.263336,
+        "especificidad": 0.894645,
+        "precision": 0.052339,
+        "f1": 0.087323,
+        "vpn": 0.982131,
+        "balanced_accuracy": 0.578991,
+        "mcc": 0.073794,
+        "accuracy": 0.880997,
+        "youden": 0.157981,
+        "positivos_predichos": 11884
+      }
+    }
+  },
+  "bootstrap_test_ic95": {
+    "metodo": "bootstrap_agrupado_por_paciente",
+    "n_bootstrap": 500,
+    "semilla": 42,
+    "intervalos": {
+      "roc_auc": {
+        "ic95_inf": 0.643069,
+        "mediana": 0.655137,
+        "ic95_sup": 0.667153
+      },
+      "pr_auc": {
+        "ic95_inf": 0.03881,
+        "mediana": 0.041903,
+        "ic95_sup": 0.044915
+      },
+      "brier_score": {
+        "ic95_inf": 0.02017185,
+        "mediana": 0.02096554,
+        "ic95_sup": 0.02176644
+      },
+      "log_loss": {
+        "ic95_inf": 0.09770417,
+        "mediana": 0.10082932,
+        "ic95_sup": 0.10414693
+      },
+      "ece": {
+        "ic95_inf": 1.725e-05,
+        "mediana": 0.00031074,
+        "ic95_sup": 0.00102914
+      },
+      "sensibilidad": {
+        "ic95_inf": 0.244182,
+        "mediana": 0.262388,
+        "ic95_sup": 0.279813
+      },
+      "especificidad": {
+        "ic95_inf": 0.893,
+        "mediana": 0.894655,
+        "ic95_sup": 0.8966
+      },
+      "precision": {
+        "ic95_inf": 0.048277,
+        "mediana": 0.052189,
+        "ic95_sup": 0.056537
+      },
+      "f1": {
+        "ic95_inf": 0.080735,
+        "mediana": 0.086984,
+        "ic95_sup": 0.09403
+      },
+      "vpn": {
+        "ic95_inf": 0.981196,
+        "mediana": 0.982109,
+        "ic95_sup": 0.982908
+      },
+      "balanced_accuracy": {
+        "ic95_inf": 0.569671,
+        "mediana": 0.578582,
+        "ic95_sup": 0.587531
+      },
+      "mcc": {
+        "ic95_inf": 0.064853,
+        "mediana": 0.073231,
+        "ic95_sup": 0.082099
+      }
+    }
+  },
+  "experimentos_validacion": [
+    {
+      "estructura": "naive_bayes",
+      "estimador": "mle",
+      "equivalent_sample_size": null,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "naive_bayes",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": true,
+      "min_prob_cpd": 0.0,
+      "max_prob_cpd": 0.9783258903,
+      "pr_auc_val": 0.042914,
+      "roc_auc_val": 0.664048,
+      "brier_val": 0.02114376,
+      "log_loss_val": 0.10105744
+    },
+    {
+      "estructura": "naive_bayes",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "naive_bayes",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 5.65304e-05,
+      "max_prob_cpd": 0.9783165091,
+      "pr_auc_val": 0.042914,
+      "roc_auc_val": 0.664036,
+      "brier_val": 0.02114374,
+      "log_loss_val": 0.10105846
+    },
+    {
+      "estructura": "naive_bayes",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "naive_bayes",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.0004936156,
+      "max_prob_cpd": 0.9782320956,
+      "pr_auc_val": 0.042898,
+      "roc_auc_val": 0.663795,
+      "brier_val": 0.02114406,
+      "log_loss_val": 0.10106998
+    },
+    {
+      "estructura": "tan",
+      "estimador": "mle",
+      "equivalent_sample_size": null,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "tan",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": true,
+      "min_prob_cpd": 0.0,
+      "max_prob_cpd": 0.9916666667,
+      "pr_auc_val": 0.043398,
+      "roc_auc_val": 0.667539,
+      "brier_val": 0.02113823,
+      "log_loss_val": 0.10116669
+    },
+    {
+      "estructura": "tan",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "tan",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 2.3646e-05,
+      "max_prob_cpd": 0.9903896104,
+      "pr_auc_val": 0.043398,
+      "roc_auc_val": 0.66754,
+      "brier_val": 0.02113823,
+      "log_loss_val": 0.1010502
+    },
+    {
+      "estructura": "tan",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "tan",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.000235858,
+      "max_prob_cpd": 0.9791878173,
+      "pr_auc_val": 0.043382,
+      "roc_auc_val": 0.667494,
+      "brier_val": 0.02113847,
+      "log_loss_val": 0.10101546
+    },
+    {
+      "estructura": "estructura_restringida",
+      "estimador": "mle",
+      "equivalent_sample_size": null,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "dx_bronquitis_aguda"
+        ],
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "mes",
+          "dx_bronquitis_aguda"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "estructura_restringida",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": true,
+      "min_prob_cpd": 0.0,
+      "max_prob_cpd": 1.0,
+      "pr_auc_val": 0.04257,
+      "roc_auc_val": 0.666321,
+      "brier_val": 0.0211401,
+      "log_loss_val": 0.10119733
+    },
+    {
+      "estructura": "estructura_restringida",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "dx_bronquitis_aguda"
+        ],
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "mes",
+          "dx_bronquitis_aguda"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "estructura_restringida",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 6.01352e-05,
+      "max_prob_cpd": 0.9999398648,
+      "pr_auc_val": 0.042569,
+      "roc_auc_val": 0.666312,
+      "brier_val": 0.02114011,
+      "log_loss_val": 0.10108142
+    },
+    {
+      "estructura": "estructura_restringida",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "distribucion_real",
+      "info_desbalance": {
+        "estrategia": "distribucion_real",
+        "n_train_efectivo": 509871,
+        "n_pos_train": 11051,
+        "n_neg_train": 498820,
+        "prevalencia_efectiva": 0.02167411,
+        "recalibrado_a_prevalencia_real": false
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "dx_bronquitis_aguda"
+        ],
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "mes",
+          "dx_bronquitis_aguda"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "estructura_restringida",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.0004951262,
+      "max_prob_cpd": 0.9993992984,
+      "pr_auc_val": 0.042547,
+      "roc_auc_val": 0.666149,
+      "brier_val": 0.02114087,
+      "log_loss_val": 0.1010522
+    },
+    {
+      "estructura": "naive_bayes",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "submuestreo_controlado",
+      "info_desbalance": {
+        "estrategia": "submuestreo_controlado",
+        "razon_negativos_por_positivo": "10.00:1",
+        "semilla": 42,
+        "n_train_efectivo": 121561,
+        "n_pos_train": 11051,
+        "n_neg_train": 110510,
+        "prevalencia_efectiva": 0.09090909,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "naive_bayes",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 5.65304e-05,
+      "max_prob_cpd": 0.978317256,
+      "pr_auc_val": 0.042972,
+      "roc_auc_val": 0.664234,
+      "brier_val": 0.02114392,
+      "log_loss_val": 0.1010601
+    },
+    {
+      "estructura": "naive_bayes",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "submuestreo_controlado",
+      "info_desbalance": {
+        "estrategia": "submuestreo_controlado",
+        "razon_negativos_por_positivo": "10.00:1",
+        "semilla": 42,
+        "n_train_efectivo": 121561,
+        "n_pos_train": 11051,
+        "n_neg_train": 110510,
+        "prevalencia_efectiva": 0.09090909,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "naive_bayes",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.0005630123,
+      "max_prob_cpd": 0.978239592,
+      "pr_auc_val": 0.042824,
+      "roc_auc_val": 0.663706,
+      "brier_val": 0.02114411,
+      "log_loss_val": 0.10106958
+    },
+    {
+      "estructura": "tan",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "submuestreo_controlado",
+      "info_desbalance": {
+        "estrategia": "submuestreo_controlado",
+        "razon_negativos_por_positivo": "10.00:1",
+        "semilla": 42,
+        "n_train_efectivo": 121561,
+        "n_pos_train": 11051,
+        "n_neg_train": 110510,
+        "prevalencia_efectiva": 0.09090909,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "tan",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 2.3646e-05,
+      "max_prob_cpd": 0.9946695096,
+      "pr_auc_val": 0.043532,
+      "roc_auc_val": 0.667724,
+      "brier_val": 0.02113849,
+      "log_loss_val": 0.10104613
+    },
+    {
+      "estructura": "tan",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "submuestreo_controlado",
+      "info_desbalance": {
+        "estrategia": "submuestreo_controlado",
+        "razon_negativos_por_positivo": "10.00:1",
+        "semilla": 42,
+        "n_train_efectivo": 121561,
+        "n_pos_train": 11051,
+        "n_neg_train": 110510,
+        "prevalencia_efectiva": 0.09090909,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "tan",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.000235858,
+      "max_prob_cpd": 0.978239592,
+      "pr_auc_val": 0.043509,
+      "roc_auc_val": 0.667504,
+      "brier_val": 0.0211386,
+      "log_loss_val": 0.10100956
+    },
+    {
+      "estructura": "estructura_restringida",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "submuestreo_controlado",
+      "info_desbalance": {
+        "estrategia": "submuestreo_controlado",
+        "razon_negativos_por_positivo": "10.00:1",
+        "semilla": 42,
+        "n_train_efectivo": 121561,
+        "n_pos_train": 11051,
+        "n_neg_train": 110510,
+        "prevalencia_efectiva": 0.09090909,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "dx_bronquitis_aguda"
+        ],
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "mes",
+          "dx_bronquitis_aguda"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "estructura_restringida",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 7.25413e-05,
+      "max_prob_cpd": 0.9999274587,
+      "pr_auc_val": 0.042546,
+      "roc_auc_val": 0.666395,
+      "brier_val": 0.02114081,
+      "log_loss_val": 0.10107884
+    },
+    {
+      "estructura": "estructura_restringida",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "submuestreo_controlado",
+      "info_desbalance": {
+        "estrategia": "submuestreo_controlado",
+        "razon_negativos_por_positivo": "10.00:1",
+        "semilla": 42,
+        "n_train_efectivo": 121561,
+        "n_pos_train": 11051,
+        "n_neg_train": 110510,
+        "prevalencia_efectiva": 0.09090909,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "dx_bronquitis_aguda"
+        ],
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "mes",
+          "dx_bronquitis_aguda"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "estructura_restringida",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.000579479,
+      "max_prob_cpd": 0.9992771885,
+      "pr_auc_val": 0.042523,
+      "roc_auc_val": 0.666201,
+      "brier_val": 0.02114106,
+      "log_loss_val": 0.10104575
+    },
+    {
+      "estructura": "naive_bayes",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "ponderacion_clases",
+      "info_desbalance": {
+        "estrategia": "ponderacion_clases",
+        "esquema_pesos": "sqrt_desbalance_normalizado",
+        "peso_positivo_relativo": 6.7185,
+        "n_train_efectivo": 509871,
+        "prevalencia_efectiva": 0.12955916,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "naive_bayes",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 9.4606e-06,
+      "max_prob_cpd": 0.9783245244,
+      "pr_auc_val": 0.042914,
+      "roc_auc_val": 0.664046,
+      "brier_val": 0.02114376,
+      "log_loss_val": 0.10105761
+    },
+    {
+      "estructura": "naive_bayes",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "ponderacion_clases",
+      "info_desbalance": {
+        "estrategia": "ponderacion_clases",
+        "esquema_pesos": "sqrt_desbalance_normalizado",
+        "peso_positivo_relativo": 6.7185,
+        "n_train_efectivo": 509871,
+        "prevalencia_efectiva": 0.12955916,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "naive_bayes",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 9.45416e-05,
+      "max_prob_cpd": 0.9783122314,
+      "pr_auc_val": 0.042914,
+      "roc_auc_val": 0.664037,
+      "brier_val": 0.02114374,
+      "log_loss_val": 0.10105916
+    },
+    {
+      "estructura": "tan",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "ponderacion_clases",
+      "info_desbalance": {
+        "estrategia": "ponderacion_clases",
+        "esquema_pesos": "sqrt_desbalance_normalizado",
+        "peso_positivo_relativo": 6.7185,
+        "n_train_efectivo": 509871,
+        "prevalencia_efectiva": 0.12955916,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "tan",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 3.9567e-06,
+      "max_prob_cpd": 0.9902317901,
+      "pr_auc_val": 0.043398,
+      "roc_auc_val": 0.667537,
+      "brier_val": 0.02113823,
+      "log_loss_val": 0.1010825
+    },
+    {
+      "estructura": "tan",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "ponderacion_clases",
+      "info_desbalance": {
+        "estrategia": "ponderacion_clases",
+        "esquema_pesos": "sqrt_desbalance_normalizado",
+        "peso_positivo_relativo": 6.7185,
+        "n_train_efectivo": 509871,
+        "prevalencia_efectiva": 0.12955916,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "tan",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 3.95502e-05,
+      "max_prob_cpd": 0.9783122314,
+      "pr_auc_val": 0.043398,
+      "roc_auc_val": 0.66754,
+      "brier_val": 0.02113823,
+      "log_loss_val": 0.10104111
+    },
+    {
+      "estructura": "estructura_restringida",
+      "estimador": "bdeu_ess10",
+      "equivalent_sample_size": 10,
+      "desbalance": "ponderacion_clases",
+      "info_desbalance": {
+        "estrategia": "ponderacion_clases",
+        "esquema_pesos": "sqrt_desbalance_normalizado",
+        "peso_positivo_relativo": 6.7185,
+        "n_train_efectivo": 509871,
+        "prevalencia_efectiva": 0.12955916,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "dx_bronquitis_aguda"
+        ],
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "mes",
+          "dx_bronquitis_aguda"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "estructura_restringida",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 1.00605e-05,
+      "max_prob_cpd": 0.9999899395,
+      "pr_auc_val": 0.04257,
+      "roc_auc_val": 0.666321,
+      "brier_val": 0.0211401,
+      "log_loss_val": 0.10111312
+    },
+    {
+      "estructura": "estructura_restringida",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "ponderacion_clases",
+      "info_desbalance": {
+        "estrategia": "ponderacion_clases",
+        "esquema_pesos": "sqrt_desbalance_normalizado",
+        "peso_positivo_relativo": 6.7185,
+        "n_train_efectivo": 509871,
+        "prevalencia_efectiva": 0.12955916,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "dx_bronquitis_aguda"
+        ],
+        [
+          "grupo_edad",
+          "mes"
+        ],
+        [
+          "mes",
+          "dx_bronquitis_aguda"
+        ]
+      ],
+      "meta_estructura": {
+        "tipo": "estructura_restringida",
+        "notas": []
+      },
+      "valido": true,
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.0001005349,
+      "max_prob_cpd": 0.9998994651,
+      "pr_auc_val": 0.042568,
+      "roc_auc_val": 0.666289,
+      "brier_val": 0.02114012,
+      "log_loss_val": 0.10107268
+    }
+  ],
+  "variante_geografica_desafiante": {
+    "predictores": [
+      "grupo_edad",
+      "sexo",
+      "mes",
+      "departamento_afiliado"
+    ],
+    "ganador": {
+      "estructura": "tan",
+      "estimador": "bdeu_ess100",
+      "equivalent_sample_size": 100,
+      "desbalance": "submuestreo_controlado",
+      "info_desbalance": {
+        "estrategia": "submuestreo_controlado",
+        "razon_negativos_por_positivo": "10.00:1",
+        "semilla": 42,
+        "n_train_efectivo": 121561,
+        "n_pos_train": 11051,
+        "n_neg_train": 110510,
+        "prevalencia_efectiva": 0.09090909,
+        "prevalencia_real_train": 0.02167411,
+        "recalibrado_a_prevalencia_real": true
+      },
+      "aristas": [
+        [
+          "grupo_edad",
+          "departamento_afiliado"
+        ],
+        [
+          "grupo_edad",
+          "sexo"
+        ],
+        [
+          "departamento_afiliado",
+          "mes"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "grupo_edad"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "sexo"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "mes"
+        ],
+        [
+          "dx_bronquitis_aguda",
+          "departamento_afiliado"
+        ]
+      ],
+      "tiene_prob_0_o_1": false,
+      "min_prob_cpd": 0.0002400983,
+      "max_prob_cpd": 0.978239592,
+      "check_model": true
+    },
+    "validacion": {
+      "n_pacientes": 109257,
+      "positivos_reales": 2384,
+      "negativos_reales": 106873,
+      "prevalencia_base": 0.02182011,
+      "prob_media_predicha": 0.0218882,
+      "roc_auc": 0.687747,
+      "pr_auc": 0.051909,
+      "ratio_pr_auc_sobre_prevalencia": 2.3789,
+      "diferencia_pr_auc_sobre_prevalencia": 0.030089,
+      "brier_score": 0.02106418,
+      "brier_baseline_constante": 0.02134399,
+      "brier_skill_score": 0.01311,
+      "log_loss": 0.09992646,
+      "log_loss_baseline_constante": 0.10504056,
+      "calibration_intercept": -0.219616,
+      "calibration_slope": 0.939203,
+      "calibration_in_the_large": -0.003185,
+      "ece": 0.00013564,
+      "ece_cuantil": 0.00121307,
+      "curva_calibracion": [
+        {
+          "bin": 1,
+          "rango_min": 0.00017919,
+          "rango_max": 0.00864634,
+          "n_pacientes": 10688,
+          "prob_media_predicha": 0.00518123,
+          "frecuencia_observada": 0.00636228
+        },
+        {
+          "bin": 2,
+          "rango_min": 0.00864634,
+          "rango_max": 0.0101355,
+          "n_pacientes": 11004,
+          "prob_media_predicha": 0.00942841,
+          "frecuencia_observada": 0.01026899
+        },
+        {
+          "bin": 3,
+          "rango_min": 0.0101355,
+          "rango_max": 0.0110789,
+          "n_pacientes": 7918,
+          "prob_media_predicha": 0.01053556,
+          "frecuencia_observada": 0.01048245
+        },
+        {
+          "bin": 4,
+          "rango_min": 0.0110789,
+          "rango_max": 0.01342511,
+          "n_pacientes": 13009,
+          "prob_media_predicha": 0.01180442,
+          "frecuencia_observada": 0.01229918
+        },
+        {
+          "bin": 5,
+          "rango_min": 0.01342511,
+          "rango_max": 0.01536629,
+          "n_pacientes": 10767,
+          "prob_media_predicha": 0.01412755,
+          "frecuencia_observada": 0.01578898
+        },
+        {
+          "bin": 6,
+          "rango_min": 0.01536629,
+          "rango_max": 0.01926893,
+          "n_pacientes": 11525,
+          "prob_media_predicha": 0.01690401,
+          "frecuencia_observada": 0.01683297
+        },
+        {
+          "bin": 7,
+          "rango_min": 0.01926893,
+          "rango_max": 0.02280435,
+          "n_pacientes": 11518,
+          "prob_media_predicha": 0.0207079,
+          "frecuencia_observada": 0.02005557
+        },
+        {
+          "bin": 8,
+          "rango_min": 0.02280435,
+          "rango_max": 0.03308412,
+          "n_pacientes": 10907,
+          "prob_media_predicha": 0.02743412,
+          "frecuencia_observada": 0.02548822
+        },
+        {
+          "bin": 9,
+          "rango_min": 0.03308412,
+          "rango_max": 0.04266028,
+          "n_pacientes": 10980,
+          "prob_media_predicha": 0.03767294,
+          "frecuencia_observada": 0.03916211
+        },
+        {
+          "bin": 10,
+          "rango_min": 0.04266028,
+          "rango_max": 0.15263888,
+          "n_pacientes": 10941,
+          "prob_media_predicha": 0.0637063,
+          "frecuencia_observada": 0.06004936
+        }
+      ],
+      "curva_roc": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0,
+          "umbral": null
+        },
+        {
+          "fpr": 0.005867,
+          "tpr": 0.033977,
+          "umbral": 0.09324784
+        },
+        {
+          "fpr": 0.022494,
+          "tpr": 0.090185,
+          "umbral": 0.07536376
+        },
+        {
+          "fpr": 0.042312,
+          "tpr": 0.159396,
+          "umbral": 0.06169059
+        },
+        {
+          "fpr": 0.052483,
+          "tpr": 0.186242,
+          "umbral": 0.05527241
+        },
+        {
+          "fpr": 0.070841,
+          "tpr": 0.223154,
+          "umbral": 0.04964517
+        },
+        {
+          "fpr": 0.08642,
+          "tpr": 0.258809,
+          "umbral": 0.04602939
+        },
+        {
+          "fpr": 0.094692,
+          "tpr": 0.274329,
+          "umbral": 0.04280867
+        },
+        {
+          "fpr": 0.118524,
+          "tpr": 0.328859,
+          "umbral": 0.04014686
+        },
+        {
+          "fpr": 0.136105,
+          "tpr": 0.355705,
+          "umbral": 0.03818294
+        },
+        {
+          "fpr": 0.159217,
+          "tpr": 0.396812,
+          "umbral": 0.03670574
+        },
+        {
+          "fpr": 0.180551,
+          "tpr": 0.432047,
+          "umbral": 0.03479724
+        },
+        {
+          "fpr": 0.18871,
+          "tpr": 0.447567,
+          "umbral": 0.03337766
+        },
+        {
+          "fpr": 0.209669,
+          "tpr": 0.479866,
+          "umbral": 0.03183598
+        },
+        {
+          "fpr": 0.218718,
+          "tpr": 0.492869,
+          "umbral": 0.03096541
+        },
+        {
+          "fpr": 0.231003,
+          "tpr": 0.503775,
+          "umbral": 0.02959963
+        },
+        {
+          "fpr": 0.237403,
+          "tpr": 0.510487,
+          "umbral": 0.02794781
+        },
+        {
+          "fpr": 0.248968,
+          "tpr": 0.525168,
+          "umbral": 0.02685437
+        },
+        {
+          "fpr": 0.254302,
+          "tpr": 0.531879,
+          "umbral": 0.02543971
+        },
+        {
+          "fpr": 0.270106,
+          "tpr": 0.546141,
+          "umbral": 0.02454235
+        },
+        {
+          "fpr": 0.27775,
+          "tpr": 0.555789,
+          "umbral": 0.02326564
+        },
+        {
+          "fpr": 0.299833,
+          "tpr": 0.580956,
+          "umbral": 0.0225249
+        },
+        {
+          "fpr": 0.313578,
+          "tpr": 0.592701,
+          "umbral": 0.02133905
+        },
+        {
+          "fpr": 0.360774,
+          "tpr": 0.631711,
+          "umbral": 0.02046854
+        },
+        {
+          "fpr": 0.380648,
+          "tpr": 0.650587,
+          "umbral": 0.01978037
+        },
+        {
+          "fpr": 0.401926,
+          "tpr": 0.671141,
+          "umbral": 0.01891751
+        },
+        {
+          "fpr": 0.411395,
+          "tpr": 0.680369,
+          "umbral": 0.01826099
+        },
+        {
+          "fpr": 0.438698,
+          "tpr": 0.701342,
+          "umbral": 0.0176147
+        },
+        {
+          "fpr": 0.451246,
+          "tpr": 0.713926,
+          "umbral": 0.01695224
+        },
+        {
+          "fpr": 0.460752,
+          "tpr": 0.721896,
+          "umbral": 0.0165212
+        },
+        {
+          "fpr": 0.485427,
+          "tpr": 0.738255,
+          "umbral": 0.01584146
+        },
+        {
+          "fpr": 0.507584,
+          "tpr": 0.751678,
+          "umbral": 0.01523736
+        },
+        {
+          "fpr": 0.52888,
+          "tpr": 0.769295,
+          "umbral": 0.01467478
+        },
+        {
+          "fpr": 0.559337,
+          "tpr": 0.793624,
+          "umbral": 0.01408199
+        },
+        {
+          "fpr": 0.587688,
+          "tpr": 0.809564,
+          "umbral": 0.0134893
+        },
+        {
+          "fpr": 0.6121,
+          "tpr": 0.825503,
+          "umbral": 0.0129298
+        },
+        {
+          "fpr": 0.627418,
+          "tpr": 0.832634,
+          "umbral": 0.01237225
+        },
+        {
+          "fpr": 0.656087,
+          "tpr": 0.853188,
+          "umbral": 0.01195883
+        },
+        {
+          "fpr": 0.68326,
+          "tpr": 0.869547,
+          "umbral": 0.01142505
+        },
+        {
+          "fpr": 0.730718,
+          "tpr": 0.892617,
+          "umbral": 0.01086258
+        },
+        {
+          "fpr": 0.772983,
+          "tpr": 0.912332,
+          "umbral": 0.01044428
+        },
+        {
+          "fpr": 0.815884,
+          "tpr": 0.935822,
+          "umbral": 0.01001304
+        },
+        {
+          "fpr": 0.832175,
+          "tpr": 0.941275,
+          "umbral": 0.00961208
+        },
+        {
+          "fpr": 0.881579,
+          "tpr": 0.963087,
+          "umbral": 0.00909139
+        },
+        {
+          "fpr": 0.907301,
+          "tpr": 0.974832,
+          "umbral": 0.00844918
+        },
+        {
+          "fpr": 0.911007,
+          "tpr": 0.975671,
+          "umbral": 0.00796013
+        },
+        {
+          "fpr": 0.921589,
+          "tpr": 0.981124,
+          "umbral": 0.00737471
+        },
+        {
+          "fpr": 0.926679,
+          "tpr": 0.982802,
+          "umbral": 0.00691394
+        },
+        {
+          "fpr": 0.931461,
+          "tpr": 0.983641,
+          "umbral": 0.006388
+        },
+        {
+          "fpr": 0.935615,
+          "tpr": 0.985319,
+          "umbral": 0.00579328
+        },
+        {
+          "fpr": 0.938778,
+          "tpr": 0.985738,
+          "umbral": 0.0052549
+        },
+        {
+          "fpr": 0.949108,
+          "tpr": 0.989513,
+          "umbral": 0.00488502
+        },
+        {
+          "fpr": 0.965295,
+          "tpr": 0.99203,
+          "umbral": 0.00432831
+        },
+        {
+          "fpr": 0.974446,
+          "tpr": 0.995386,
+          "umbral": 0.00373921
+        },
+        {
+          "fpr": 0.986227,
+          "tpr": 0.997483,
+          "umbral": 0.0033083
+        },
+        {
+          "fpr": 0.990278,
+          "tpr": 0.997483,
+          "umbral": 0.00292775
+        },
+        {
+          "fpr": 0.992748,
+          "tpr": 0.997903,
+          "umbral": 0.0023062
+        },
+        {
+          "fpr": 0.996295,
+          "tpr": 0.997903,
+          "umbral": 0.00162879
+        },
+        {
+          "fpr": 0.998175,
+          "tpr": 0.997903,
+          "umbral": 0.00108522
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0,
+          "umbral": 0.00017919
+        }
+      ],
+      "curva_pr": [
+        {
+          "recall": 0.006711,
+          "precision": 0.213333,
+          "umbral": 0.15263888
+        },
+        {
+          "recall": 0.036913,
+          "precision": 0.106667,
+          "umbral": 0.09124084
+        },
+        {
+          "recall": 0.095218,
+          "precision": 0.080639,
+          "umbral": 0.07213104
+        },
+        {
+          "recall": 0.161493,
+          "precision": 0.076892,
+          "umbral": 0.06089109
+        },
+        {
+          "recall": 0.19505,
+          "precision": 0.072385,
+          "umbral": 0.05439716
+        },
+        {
+          "recall": 0.227349,
+          "precision": 0.06484,
+          "umbral": 0.04835123
+        },
+        {
+          "recall": 0.263842,
+          "precision": 0.062426,
+          "umbral": 0.04525644
+        },
+        {
+          "recall": 0.280621,
+          "precision": 0.060108,
+          "umbral": 0.04211629
+        },
+        {
+          "recall": 0.335151,
+          "precision": 0.056982,
+          "umbral": 0.03968249
+        },
+        {
+          "recall": 0.385067,
+          "precision": 0.053509,
+          "umbral": 0.03761219
+        },
+        {
+          "recall": 0.405201,
+          "precision": 0.052318,
+          "umbral": 0.03580256
+        },
+        {
+          "recall": 0.4375,
+          "precision": 0.050482,
+          "umbral": 0.03420688
+        },
+        {
+          "recall": 0.458893,
+          "precision": 0.049319,
+          "umbral": 0.03271322
+        },
+        {
+          "recall": 0.485319,
+          "precision": 0.04805,
+          "umbral": 0.03137736
+        },
+        {
+          "recall": 0.498742,
+          "precision": 0.046824,
+          "umbral": 0.0301557
+        },
+        {
+          "recall": 0.508809,
+          "precision": 0.046024,
+          "umbral": 0.02831628
+        },
+        {
+          "recall": 0.518037,
+          "precision": 0.045585,
+          "umbral": 0.02723981
+        },
+        {
+          "recall": 0.529782,
+          "precision": 0.044762,
+          "umbral": 0.02577537
+        },
+        {
+          "recall": 0.543205,
+          "precision": 0.043352,
+          "umbral": 0.02496771
+        },
+        {
+          "recall": 0.55453,
+          "precision": 0.042871,
+          "umbral": 0.02354618
+        },
+        {
+          "recall": 0.579698,
+          "precision": 0.041618,
+          "umbral": 0.02270527
+        },
+        {
+          "recall": 0.591862,
+          "precision": 0.040643,
+          "umbral": 0.02154592
+        },
+        {
+          "recall": 0.623742,
+          "precision": 0.038148,
+          "umbral": 0.02057859
+        },
+        {
+          "recall": 0.64849,
+          "precision": 0.036722,
+          "umbral": 0.01988965
+        },
+        {
+          "recall": 0.669463,
+          "precision": 0.035944,
+          "umbral": 0.01907107
+        },
+        {
+          "recall": 0.67995,
+          "precision": 0.035598,
+          "umbral": 0.01828112
+        },
+        {
+          "recall": 0.694211,
+          "precision": 0.034801,
+          "umbral": 0.01764697
+        },
+        {
+          "recall": 0.713087,
+          "precision": 0.034094,
+          "umbral": 0.01697419
+        },
+        {
+          "recall": 0.721896,
+          "precision": 0.033778,
+          "umbral": 0.01653196
+        },
+        {
+          "recall": 0.738255,
+          "precision": 0.032777,
+          "umbral": 0.01582787
+        },
+        {
+          "recall": 0.751678,
+          "precision": 0.031979,
+          "umbral": 0.01528378
+        },
+        {
+          "recall": 0.769295,
+          "precision": 0.031427,
+          "umbral": 0.01467478
+        },
+        {
+          "recall": 0.794044,
+          "precision": 0.030666,
+          "umbral": 0.01407292
+        },
+        {
+          "recall": 0.822148,
+          "precision": 0.029413,
+          "umbral": 0.01342511
+        },
+        {
+          "recall": 0.82844,
+          "precision": 0.028858,
+          "umbral": 0.01288038
+        },
+        {
+          "recall": 0.832634,
+          "precision": 0.028748,
+          "umbral": 0.01235702
+        },
+        {
+          "recall": 0.852768,
+          "precision": 0.028189,
+          "umbral": 0.01196112
+        },
+        {
+          "recall": 0.869547,
+          "precision": 0.027603,
+          "umbral": 0.01141953
+        },
+        {
+          "recall": 0.892617,
+          "precision": 0.026527,
+          "umbral": 0.01086541
+        },
+        {
+          "recall": 0.912332,
+          "precision": 0.025655,
+          "umbral": 0.0104821
+        },
+        {
+          "recall": 0.935822,
+          "precision": 0.024951,
+          "umbral": 0.01005997
+        },
+        {
+          "recall": 0.941275,
+          "precision": 0.024623,
+          "umbral": 0.00963626
+        },
+        {
+          "recall": 0.96099,
+          "precision": 0.023932,
+          "umbral": 0.00913058
+        },
+        {
+          "recall": 0.973993,
+          "precision": 0.023408,
+          "umbral": 0.00847818
+        },
+        {
+          "recall": 0.975671,
+          "precision": 0.023374,
+          "umbral": 0.00804196
+        },
+        {
+          "recall": 0.981124,
+          "precision": 0.0232,
+          "umbral": 0.00748155
+        },
+        {
+          "recall": 0.981544,
+          "precision": 0.023152,
+          "umbral": 0.00702078
+        },
+        {
+          "recall": 0.983641,
+          "precision": 0.02303,
+          "umbral": 0.00654058
+        },
+        {
+          "recall": 0.985319,
+          "precision": 0.022973,
+          "umbral": 0.00596991
+        },
+        {
+          "recall": 0.985738,
+          "precision": 0.022912,
+          "umbral": 0.00549217
+        },
+        {
+          "recall": 0.988255,
+          "precision": 0.022753,
+          "umbral": 0.00508677
+        },
+        {
+          "recall": 0.991611,
+          "precision": 0.022538,
+          "umbral": 0.00462312
+        },
+        {
+          "recall": 0.992869,
+          "precision": 0.022404,
+          "umbral": 0.00404871
+        },
+        {
+          "recall": 0.996225,
+          "precision": 0.022173,
+          "umbral": 0.00355865
+        },
+        {
+          "recall": 0.997483,
+          "precision": 0.022034,
+          "umbral": 0.00324503
+        },
+        {
+          "recall": 0.997483,
+          "precision": 0.021969,
+          "umbral": 0.0028313
+        },
+        {
+          "recall": 0.997903,
+          "precision": 0.021925,
+          "umbral": 0.00227194
+        },
+        {
+          "recall": 0.997903,
+          "precision": 0.021838,
+          "umbral": 0.00152464
+        },
+        {
+          "recall": 0.997903,
+          "precision": 0.021813,
+          "umbral": 0.00099782
+        },
+        {
+          "recall": 1.0,
+          "precision": 0.02182,
+          "umbral": 0.00017919
+        }
+      ],
+      "por_umbral": {
+        "0.50": {
+          "umbral": 0.5,
+          "matriz_confusion": {
+            "verdaderos_negativos": 106873,
+            "falsos_positivos": 0,
+            "falsos_negativos": 2384,
+            "verdaderos_positivos": 0
+          },
+          "sensibilidad": 0.0,
+          "especificidad": 1.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "vpn": 0.97818,
+          "balanced_accuracy": 0.5,
+          "mcc": 0.0,
+          "accuracy": 0.97818,
+          "youden": 0.0,
+          "positivos_predichos": 0
+        },
+        "mejor_f1": {
+          "umbral": 0.054397,
+          "matriz_confusion": {
+            "verdaderos_negativos": 100914,
+            "falsos_positivos": 5959,
+            "falsos_negativos": 1919,
+            "verdaderos_positivos": 465
+          },
+          "sensibilidad": 0.19505,
+          "especificidad": 0.944242,
+          "precision": 0.072385,
+          "f1": 0.105586,
+          "vpn": 0.981339,
+          "balanced_accuracy": 0.569646,
+          "mcc": 0.086506,
+          "accuracy": 0.927895,
+          "youden": 0.139293,
+          "positivos_predichos": 6424
+        },
+        "youden": {
+          "umbral": 0.022124,
+          "matriz_confusion": {
+            "verdaderos_negativos": 74428,
+            "falsos_positivos": 32445,
+            "falsos_negativos": 988,
+            "verdaderos_positivos": 1396
+          },
+          "sensibilidad": 0.58557,
+          "especificidad": 0.696415,
+          "precision": 0.041252,
+          "f1": 0.077074,
+          "vpn": 0.986899,
+          "balanced_accuracy": 0.640993,
+          "mcc": 0.089097,
+          "accuracy": 0.693997,
+          "youden": 0.281986,
+          "positivos_predichos": 33841
+        },
+        "orientado_sensibilidad": {
+          "umbral": 0.017609,
+          "matriz_confusion": {
+            "verdaderos_negativos": 59516,
+            "falsos_positivos": 47357,
+            "falsos_negativos": 698,
+            "verdaderos_positivos": 1686
+          },
+          "sensibilidad": 0.707215,
+          "especificidad": 0.556885,
+          "precision": 0.034378,
+          "f1": 0.065569,
+          "vpn": 0.988408,
+          "balanced_accuracy": 0.63205,
+          "mcc": 0.077574,
+          "accuracy": 0.560165,
+          "youden": 0.2641,
+          "positivos_predichos": 49043
+        },
+        "orientado_especificidad": {
+          "umbral": 0.041973,
+          "matriz_confusion": {
+            "verdaderos_negativos": 96300,
+            "falsos_positivos": 10573,
+            "falsos_negativos": 1709,
+            "verdaderos_positivos": 675
+          },
+          "sensibilidad": 0.283138,
+          "especificidad": 0.901069,
+          "precision": 0.060011,
+          "f1": 0.099032,
+          "vpn": 0.982563,
+          "balanced_accuracy": 0.592104,
+          "mcc": 0.088557,
+          "accuracy": 0.887586,
+          "youden": 0.184207,
+          "positivos_predichos": 11248
+        },
+        "seleccionado": {
+          "umbral": 0.054397,
+          "matriz_confusion": {
+            "verdaderos_negativos": 100914,
+            "falsos_positivos": 5959,
+            "falsos_negativos": 1919,
+            "verdaderos_positivos": 465
+          },
+          "sensibilidad": 0.19505,
+          "especificidad": 0.944242,
+          "precision": 0.072385,
+          "f1": 0.105586,
+          "vpn": 0.981339,
+          "balanced_accuracy": 0.569646,
+          "mcc": 0.086506,
+          "accuracy": 0.927895,
+          "youden": 0.139293,
+          "positivos_predichos": 6424
+        }
+      }
+    },
+    "test": {
+      "n_pacientes": 109258,
+      "positivos_reales": 2362,
+      "negativos_reales": 106896,
+      "prevalencia_base": 0.02161855,
+      "prob_media_predicha": 0.02182344,
+      "roc_auc": 0.674418,
+      "pr_auc": 0.045209,
+      "ratio_pr_auc_sobre_prevalencia": 2.0912,
+      "diferencia_pr_auc_sobre_prevalencia": 0.02359,
+      "brier_score": 0.0209488,
+      "brier_baseline_constante": 0.02115119,
+      "brier_skill_score": 0.009569,
+      "log_loss": 0.10013771,
+      "log_loss_baseline_constante": 0.1042731,
+      "calibration_intercept": -0.517105,
+      "calibration_slope": 0.858387,
+      "calibration_in_the_large": -0.009642,
+      "ece": 0.00020488,
+      "ece_cuantil": 0.00198502,
+      "curva_calibracion": [
+        {
+          "bin": 1,
+          "rango_min": 0.00017919,
+          "rango_max": 0.00864634,
+          "n_pacientes": 10687,
+          "prob_media_predicha": 0.00516122,
+          "frecuencia_observada": 0.00729859
+        },
+        {
+          "bin": 2,
+          "rango_min": 0.00864634,
+          "rango_max": 0.0101355,
+          "n_pacientes": 10923,
+          "prob_media_predicha": 0.00943048,
+          "frecuencia_observada": 0.00915499
+        },
+        {
+          "bin": 3,
+          "rango_min": 0.0101355,
+          "rango_max": 0.0110789,
+          "n_pacientes": 7955,
+          "prob_media_predicha": 0.01052732,
+          "frecuencia_observada": 0.01169076
+        },
+        {
+          "bin": 4,
+          "rango_min": 0.0110789,
+          "rango_max": 0.01342511,
+          "n_pacientes": 13150,
+          "prob_media_predicha": 0.01180128,
+          "frecuencia_observada": 0.01346008
+        },
+        {
+          "bin": 5,
+          "rango_min": 0.01342511,
+          "rango_max": 0.01536629,
+          "n_pacientes": 10956,
+          "prob_media_predicha": 0.01413779,
+          "frecuencia_observada": 0.01423877
+        },
+        {
+          "bin": 6,
+          "rango_min": 0.01536629,
+          "rango_max": 0.01926893,
+          "n_pacientes": 11423,
+          "prob_media_predicha": 0.01687559,
+          "frecuencia_observada": 0.02057253
+        },
+        {
+          "bin": 7,
+          "rango_min": 0.01926893,
+          "rango_max": 0.02274455,
+          "n_pacientes": 11292,
+          "prob_media_predicha": 0.02063519,
+          "frecuencia_observada": 0.02027984
+        },
+        {
+          "bin": 8,
+          "rango_min": 0.02274455,
+          "rango_max": 0.03298167,
+          "n_pacientes": 10996,
+          "prob_media_predicha": 0.02728544,
+          "frecuencia_observada": 0.026737
+        },
+        {
+          "bin": 9,
+          "rango_min": 0.03298167,
+          "rango_max": 0.0424914,
+          "n_pacientes": 10928,
+          "prob_media_predicha": 0.03764269,
+          "frecuencia_observada": 0.03513909
+        },
+        {
+          "bin": 10,
+          "rango_min": 0.0424914,
+          "rango_max": 0.15263888,
+          "n_pacientes": 10948,
+          "prob_media_predicha": 0.06350204,
+          "frecuencia_observada": 0.05626598
+        }
+      ],
+      "curva_roc": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0,
+          "umbral": null
+        },
+        {
+          "fpr": 0.005706,
+          "tpr": 0.024132,
+          "umbral": 0.09324784
+        },
+        {
+          "fpr": 0.021554,
+          "tpr": 0.069856,
+          "umbral": 0.07621401
+        },
+        {
+          "fpr": 0.041788,
+          "tpr": 0.137595,
+          "umbral": 0.06225849
+        },
+        {
+          "fpr": 0.052051,
+          "tpr": 0.171465,
+          "umbral": 0.05633825
+        },
+        {
+          "fpr": 0.07091,
+          "tpr": 0.219729,
+          "umbral": 0.04964517
+        },
+        {
+          "fpr": 0.086692,
+          "tpr": 0.245978,
+          "umbral": 0.04602605
+        },
+        {
+          "fpr": 0.095055,
+          "tpr": 0.259102,
+          "umbral": 0.04280867
+        },
+        {
+          "fpr": 0.118517,
+          "tpr": 0.30271,
+          "umbral": 0.04016951
+        },
+        {
+          "fpr": 0.135665,
+          "tpr": 0.333192,
+          "umbral": 0.03824293
+        },
+        {
+          "fpr": 0.153598,
+          "tpr": 0.366638,
+          "umbral": 0.03706955
+        },
+        {
+          "fpr": 0.175049,
+          "tpr": 0.395428,
+          "umbral": 0.03510329
+        },
+        {
+          "fpr": 0.188407,
+          "tpr": 0.412786,
+          "umbral": 0.03362249
+        },
+        {
+          "fpr": 0.204891,
+          "tpr": 0.439458,
+          "umbral": 0.03211839
+        },
+        {
+          "fpr": 0.217408,
+          "tpr": 0.455123,
+          "umbral": 0.03111963
+        },
+        {
+          "fpr": 0.230935,
+          "tpr": 0.471211,
+          "umbral": 0.02950821
+        },
+        {
+          "fpr": 0.237605,
+          "tpr": 0.480525,
+          "umbral": 0.02782917
+        },
+        {
+          "fpr": 0.249308,
+          "tpr": 0.491956,
+          "umbral": 0.02664243
+        },
+        {
+          "fpr": 0.258008,
+          "tpr": 0.506351,
+          "umbral": 0.02531465
+        },
+        {
+          "fpr": 0.269683,
+          "tpr": 0.522862,
+          "umbral": 0.02434426
+        },
+        {
+          "fpr": 0.276465,
+          "tpr": 0.529213,
+          "umbral": 0.02324482
+        },
+        {
+          "fpr": 0.297775,
+          "tpr": 0.550381,
+          "umbral": 0.0225249
+        },
+        {
+          "fpr": 0.331444,
+          "tpr": 0.583404,
+          "umbral": 0.02112107
+        },
+        {
+          "fpr": 0.358956,
+          "tpr": 0.611346,
+          "umbral": 0.02037982
+        },
+        {
+          "fpr": 0.38094,
+          "tpr": 0.633362,
+          "umbral": 0.01973579
+        },
+        {
+          "fpr": 0.401315,
+          "tpr": 0.648603,
+          "umbral": 0.0188164
+        },
+        {
+          "fpr": 0.411063,
+          "tpr": 0.657917,
+          "umbral": 0.01819841
+        },
+        {
+          "fpr": 0.436574,
+          "tpr": 0.679932,
+          "umbral": 0.01760955
+        },
+        {
+          "fpr": 0.449933,
+          "tpr": 0.688823,
+          "umbral": 0.01692792
+        },
+        {
+          "fpr": 0.461636,
+          "tpr": 0.700677,
+          "umbral": 0.01649999
+        },
+        {
+          "fpr": 0.482927,
+          "tpr": 0.721846,
+          "umbral": 0.01578982
+        },
+        {
+          "fpr": 0.505108,
+          "tpr": 0.747248,
+          "umbral": 0.01523577
+        },
+        {
+          "fpr": 0.527924,
+          "tpr": 0.76376,
+          "umbral": 0.01464265
+        },
+        {
+          "fpr": 0.559572,
+          "tpr": 0.782388,
+          "umbral": 0.01406671
+        },
+        {
+          "fpr": 0.588357,
+          "tpr": 0.800169,
+          "umbral": 0.01345472
+        },
+        {
+          "fpr": 0.611913,
+          "tpr": 0.815834,
+          "umbral": 0.0129298
+        },
+        {
+          "fpr": 0.625879,
+          "tpr": 0.827688,
+          "umbral": 0.01242614
+        },
+        {
+          "fpr": 0.654749,
+          "tpr": 0.846317,
+          "umbral": 0.01198917
+        },
+        {
+          "fpr": 0.682645,
+          "tpr": 0.862828,
+          "umbral": 0.01143382
+        },
+        {
+          "fpr": 0.727137,
+          "tpr": 0.886537,
+          "umbral": 0.01091844
+        },
+        {
+          "fpr": 0.752956,
+          "tpr": 0.897544,
+          "umbral": 0.01051704
+        },
+        {
+          "fpr": 0.81685,
+          "tpr": 0.930567,
+          "umbral": 0.01005997
+        },
+        {
+          "fpr": 0.832435,
+          "tpr": 0.938611,
+          "umbral": 0.00965825
+        },
+        {
+          "fpr": 0.874074,
+          "tpr": 0.958086,
+          "umbral": 0.00913058
+        },
+        {
+          "fpr": 0.901998,
+          "tpr": 0.967824,
+          "umbral": 0.0085717
+        },
+        {
+          "fpr": 0.909332,
+          "tpr": 0.969517,
+          "umbral": 0.00804412
+        },
+        {
+          "fpr": 0.92169,
+          "tpr": 0.975445,
+          "umbral": 0.00750192
+        },
+        {
+          "fpr": 0.924029,
+          "tpr": 0.975868,
+          "umbral": 0.00696965
+        },
+        {
+          "fpr": 0.930615,
+          "tpr": 0.978408,
+          "umbral": 0.00653406
+        },
+        {
+          "fpr": 0.934572,
+          "tpr": 0.981372,
+          "umbral": 0.00595644
+        },
+        {
+          "fpr": 0.938239,
+          "tpr": 0.983065,
+          "umbral": 0.00539585
+        },
+        {
+          "fpr": 0.948614,
+          "tpr": 0.986452,
+          "umbral": 0.00496386
+        },
+        {
+          "fpr": 0.964236,
+          "tpr": 0.991533,
+          "umbral": 0.00433225
+        },
+        {
+          "fpr": 0.973507,
+          "tpr": 0.99492,
+          "umbral": 0.00375477
+        },
+        {
+          "fpr": 0.985369,
+          "tpr": 0.997036,
+          "umbral": 0.00339539
+        },
+        {
+          "fpr": 0.988147,
+          "tpr": 0.99873,
+          "umbral": 0.00305082
+        },
+        {
+          "fpr": 0.992656,
+          "tpr": 0.999153,
+          "umbral": 0.00244561
+        },
+        {
+          "fpr": 0.99507,
+          "tpr": 0.999577,
+          "umbral": 0.00168367
+        },
+        {
+          "fpr": 0.998157,
+          "tpr": 1.0,
+          "umbral": 0.00115253
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0,
+          "umbral": 0.00017919
+        }
+      ],
+      "curva_pr": [
+        {
+          "recall": 0.00254,
+          "precision": 0.096774,
+          "umbral": 0.15263888
+        },
+        {
+          "recall": 0.028366,
+          "precision": 0.08724,
+          "umbral": 0.09206286
+        },
+        {
+          "recall": 0.079594,
+          "precision": 0.067748,
+          "umbral": 0.07411301
+        },
+        {
+          "recall": 0.141406,
+          "precision": 0.067339,
+          "umbral": 0.06121471
+        },
+        {
+          "recall": 0.173158,
+          "precision": 0.067325,
+          "umbral": 0.05515482
+        },
+        {
+          "recall": 0.224386,
+          "precision": 0.063963,
+          "umbral": 0.04890384
+        },
+        {
+          "recall": 0.249365,
+          "precision": 0.058906,
+          "umbral": 0.04556816
+        },
+        {
+          "recall": 0.262489,
+          "precision": 0.056007,
+          "umbral": 0.04235335
+        },
+        {
+          "recall": 0.304403,
+          "precision": 0.053378,
+          "umbral": 0.03998345
+        },
+        {
+          "recall": 0.338273,
+          "precision": 0.051432,
+          "umbral": 0.03792651
+        },
+        {
+          "recall": 0.376376,
+          "precision": 0.04923,
+          "umbral": 0.03652999
+        },
+        {
+          "recall": 0.406012,
+          "precision": 0.047183,
+          "umbral": 0.03472038
+        },
+        {
+          "recall": 0.41956,
+          "precision": 0.046025,
+          "umbral": 0.03310126
+        },
+        {
+          "recall": 0.447079,
+          "precision": 0.044938,
+          "umbral": 0.03169665
+        },
+        {
+          "recall": 0.464437,
+          "precision": 0.043663,
+          "umbral": 0.03029994
+        },
+        {
+          "recall": 0.474174,
+          "precision": 0.043057,
+          "umbral": 0.02843578
+        },
+        {
+          "recall": 0.484759,
+          "precision": 0.042786,
+          "umbral": 0.02745675
+        },
+        {
+          "recall": 0.495343,
+          "precision": 0.041792,
+          "umbral": 0.0261368
+        },
+        {
+          "recall": 0.510584,
+          "precision": 0.041324,
+          "umbral": 0.02503116
+        },
+        {
+          "recall": 0.526672,
+          "precision": 0.040711,
+          "umbral": 0.02365057
+        },
+        {
+          "recall": 0.546147,
+          "precision": 0.039459,
+          "umbral": 0.02277566
+        },
+        {
+          "recall": 0.561812,
+          "precision": 0.038861,
+          "umbral": 0.02186921
+        },
+        {
+          "recall": 0.589754,
+          "precision": 0.037008,
+          "umbral": 0.02067087
+        },
+        {
+          "recall": 0.613887,
+          "precision": 0.03608,
+          "umbral": 0.02003461
+        },
+        {
+          "recall": 0.641406,
+          "precision": 0.035,
+          "umbral": 0.01949566
+        },
+        {
+          "recall": 0.652413,
+          "precision": 0.034302,
+          "umbral": 0.01853469
+        },
+        {
+          "recall": 0.666808,
+          "precision": 0.033959,
+          "umbral": 0.01781841
+        },
+        {
+          "recall": 0.685436,
+          "precision": 0.032963,
+          "umbral": 0.01719005
+        },
+        {
+          "recall": 0.69348,
+          "precision": 0.032608,
+          "umbral": 0.01668048
+        },
+        {
+          "recall": 0.706605,
+          "precision": 0.032373,
+          "umbral": 0.01615679
+        },
+        {
+          "recall": 0.724809,
+          "precision": 0.031929,
+          "umbral": 0.0154859
+        },
+        {
+          "recall": 0.751905,
+          "precision": 0.031284,
+          "umbral": 0.01504051
+        },
+        {
+          "recall": 0.7663,
+          "precision": 0.030766,
+          "umbral": 0.0143155
+        },
+        {
+          "recall": 0.794242,
+          "precision": 0.029457,
+          "umbral": 0.01365268
+        },
+        {
+          "recall": 0.813717,
+          "precision": 0.02867,
+          "umbral": 0.01309704
+        },
+        {
+          "recall": 0.822608,
+          "precision": 0.028364,
+          "umbral": 0.0126094
+        },
+        {
+          "recall": 0.831075,
+          "precision": 0.028323,
+          "umbral": 0.01213934
+        },
+        {
+          "recall": 0.855207,
+          "precision": 0.027411,
+          "umbral": 0.01160025
+        },
+        {
+          "recall": 0.867485,
+          "precision": 0.026865,
+          "umbral": 0.0110885
+        },
+        {
+          "recall": 0.895851,
+          "precision": 0.025681,
+          "umbral": 0.01073098
+        },
+        {
+          "recall": 0.91956,
+          "precision": 0.025065,
+          "umbral": 0.01023816
+        },
+        {
+          "recall": 0.935224,
+          "precision": 0.024403,
+          "umbral": 0.00978985
+        },
+        {
+          "recall": 0.947925,
+          "precision": 0.023869,
+          "umbral": 0.00932162
+        },
+        {
+          "recall": 0.964014,
+          "precision": 0.02328,
+          "umbral": 0.00883485
+        },
+        {
+          "recall": 0.969517,
+          "precision": 0.023038,
+          "umbral": 0.00829551
+        },
+        {
+          "recall": 0.971211,
+          "precision": 0.022994,
+          "umbral": 0.00780431
+        },
+        {
+          "recall": 0.975445,
+          "precision": 0.022827,
+          "umbral": 0.00727548
+        },
+        {
+          "recall": 0.977138,
+          "precision": 0.022743,
+          "umbral": 0.00681482
+        },
+        {
+          "recall": 0.979678,
+          "precision": 0.022689,
+          "umbral": 0.006304
+        },
+        {
+          "recall": 0.982642,
+          "precision": 0.02266,
+          "umbral": 0.005706
+        },
+        {
+          "recall": 0.984759,
+          "precision": 0.022605,
+          "umbral": 0.00520195
+        },
+        {
+          "recall": 0.986876,
+          "precision": 0.022327,
+          "umbral": 0.00474679
+        },
+        {
+          "recall": 0.991533,
+          "precision": 0.02221,
+          "umbral": 0.00414169
+        },
+        {
+          "recall": 0.99492,
+          "precision": 0.022057,
+          "umbral": 0.00364795
+        },
+        {
+          "recall": 0.997036,
+          "precision": 0.021866,
+          "umbral": 0.00332733
+        },
+        {
+          "recall": 0.99873,
+          "precision": 0.02183,
+          "umbral": 0.00298234
+        },
+        {
+          "recall": 0.999153,
+          "precision": 0.021757,
+          "umbral": 0.00233669
+        },
+        {
+          "recall": 0.999577,
+          "precision": 0.021697,
+          "umbral": 0.0016741
+        },
+        {
+          "recall": 1.0,
+          "precision": 0.021656,
+          "umbral": 0.00108522
+        },
+        {
+          "recall": 1.0,
+          "precision": 0.021619,
+          "umbral": 0.00017919
+        }
+      ],
+      "por_umbral": {
+        "0.50": {
+          "umbral": 0.5,
+          "matriz_confusion": {
+            "verdaderos_negativos": 106896,
+            "falsos_positivos": 0,
+            "falsos_negativos": 2362,
+            "verdaderos_positivos": 0
+          },
+          "sensibilidad": 0.0,
+          "especificidad": 1.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "vpn": 0.978381,
+          "balanced_accuracy": 0.5,
+          "mcc": 0.0,
+          "accuracy": 0.978381,
+          "youden": 0.0,
+          "positivos_predichos": 0
+        },
+        "mejor_f1": {
+          "umbral": 0.054397,
+          "matriz_confusion": {
+            "verdaderos_negativos": 100914,
+            "falsos_positivos": 5982,
+            "falsos_negativos": 1936,
+            "verdaderos_positivos": 426
+          },
+          "sensibilidad": 0.180356,
+          "especificidad": 0.944039,
+          "precision": 0.066479,
+          "f1": 0.097149,
+          "vpn": 0.981176,
+          "balanced_accuracy": 0.562197,
+          "mcc": 0.076994,
+          "accuracy": 0.927529,
+          "youden": 0.124395,
+          "positivos_predichos": 6408
+        },
+        "youden": {
+          "umbral": 0.022124,
+          "matriz_confusion": {
+            "verdaderos_negativos": 74637,
+            "falsos_positivos": 32259,
+            "falsos_negativos": 1052,
+            "verdaderos_positivos": 1310
+          },
+          "sensibilidad": 0.554615,
+          "especificidad": 0.698221,
+          "precision": 0.039024,
+          "f1": 0.072918,
+          "vpn": 0.986101,
+          "balanced_accuracy": 0.626418,
+          "mcc": 0.079703,
+          "accuracy": 0.695116,
+          "youden": 0.252835,
+          "positivos_predichos": 33569
+        },
+        "orientado_sensibilidad": {
+          "umbral": 0.017609,
+          "matriz_confusion": {
+            "verdaderos_negativos": 59841,
+            "falsos_positivos": 47055,
+            "falsos_negativos": 751,
+            "verdaderos_positivos": 1611
+          },
+          "sensibilidad": 0.682049,
+          "especificidad": 0.559806,
+          "precision": 0.033103,
+          "f1": 0.063142,
+          "vpn": 0.987606,
+          "balanced_accuracy": 0.620927,
+          "mcc": 0.070771,
+          "accuracy": 0.562449,
+          "youden": 0.241855,
+          "positivos_predichos": 48666
+        },
+        "orientado_especificidad": {
+          "umbral": 0.041973,
+          "matriz_confusion": {
+            "verdaderos_negativos": 96294,
+            "falsos_positivos": 10602,
+            "falsos_negativos": 1736,
+            "verdaderos_positivos": 626
+          },
+          "sensibilidad": 0.26503,
+          "especificidad": 0.900819,
+          "precision": 0.055753,
+          "f1": 0.092127,
+          "vpn": 0.982291,
+          "balanced_accuracy": 0.582925,
+          "mcc": 0.079433,
+          "accuracy": 0.887075,
+          "youden": 0.165849,
+          "positivos_predichos": 11228
+        },
+        "seleccionado": {
+          "umbral": 0.054397,
+          "matriz_confusion": {
+            "verdaderos_negativos": 100914,
+            "falsos_positivos": 5982,
+            "falsos_negativos": 1936,
+            "verdaderos_positivos": 426
+          },
+          "sensibilidad": 0.180356,
+          "especificidad": 0.944039,
+          "precision": 0.066479,
+          "f1": 0.097149,
+          "vpn": 0.981176,
+          "balanced_accuracy": 0.562197,
+          "mcc": 0.076994,
+          "accuracy": 0.927529,
+          "youden": 0.124395,
+          "positivos_predichos": 6408
+        }
+      }
+    },
+    "bootstrap_test_ic95": {
+      "metodo": "bootstrap_agrupado_por_paciente",
+      "n_bootstrap": 500,
+      "semilla": 42,
+      "intervalos": {
+        "roc_auc": {
+          "ic95_inf": 0.662503,
+          "mediana": 0.67443,
+          "ic95_sup": 0.685005
+        },
+        "pr_auc": {
+          "ic95_inf": 0.042147,
+          "mediana": 0.045281,
+          "ic95_sup": 0.048962
+        },
+        "brier_score": {
+          "ic95_inf": 0.02018238,
+          "mediana": 0.02091165,
+          "ic95_sup": 0.02173616
+        },
+        "log_loss": {
+          "ic95_inf": 0.09700341,
+          "mediana": 0.10009657,
+          "ic95_sup": 0.10330896
+        },
+        "ece": {
+          "ic95_inf": 0.0001416,
+          "mediana": 0.0004564,
+          "ic95_sup": 0.00109837
+        },
+        "sensibilidad": {
+          "ic95_inf": 0.164693,
+          "mediana": 0.180593,
+          "ic95_sup": 0.197407
+        },
+        "especificidad": {
+          "ic95_inf": 0.942692,
+          "mediana": 0.944043,
+          "ic95_sup": 0.945481
+        },
+        "precision": {
+          "ic95_inf": 0.060247,
+          "mediana": 0.066526,
+          "ic95_sup": 0.072996
+        },
+        "f1": {
+          "ic95_inf": 0.088395,
+          "mediana": 0.09712,
+          "ic95_sup": 0.106231
+        },
+        "vpn": {
+          "ic95_inf": 0.980397,
+          "mediana": 0.9812,
+          "ic95_sup": 0.981958
+        },
+        "balanced_accuracy": {
+          "ic95_inf": 0.554105,
+          "mediana": 0.562305,
+          "ic95_sup": 0.570467
+        },
+        "mcc": {
+          "ic95_inf": 0.067119,
+          "mediana": 0.077022,
+          "ic95_sup": 0.087491
+        }
+      }
+    },
+    "validacion_geografica": {
+      "modelo_id": "bronquitis_aguda",
+      "concentracion_lambayeque_test_pct": 54.28,
+      "comparacion_test": {
+        "base_roc_auc": 0.65511,
+        "base_pr_auc": 0.041859,
+        "base_brier": 0.02097232,
+        "geo_roc_auc": 0.674418,
+        "geo_pr_auc": 0.045209,
+        "geo_brier": 0.0209488
+      },
+      "desempeno_por_departamento": {
+        "LAMBAYEQUE": {
+          "n_pacientes": 71044,
+          "positivos": 1282,
+          "prevalencia": 0.018045,
+          "roc_auc": 0.664219,
+          "pr_auc": 0.037077,
+          "ratio_pr_prevalencia": 2.0547,
+          "brier_score": 0.01757445
+        },
+        "AREQUIPA": {
+          "n_pacientes": 7259,
+          "positivos": 242,
+          "prevalencia": 0.033338,
+          "roc_auc": 0.62078,
+          "pr_auc": 0.052005,
+          "ratio_pr_prevalencia": 1.5599,
+          "brier_score": 0.03203545
+        },
+        "TUMBES": {
+          "n_pacientes": 5004,
+          "positivos": 132,
+          "prevalencia": 0.026379,
+          "roc_auc": 0.658481,
+          "pr_auc": 0.054231,
+          "ratio_pr_prevalencia": 2.0558,
+          "brier_score": 0.0253584
+        },
+        "JUNIN": {
+          "n_pacientes": 4014,
+          "positivos": 96,
+          "prevalencia": 0.023916,
+          "roc_auc": 0.733774,
+          "pr_auc": 0.057847,
+          "ratio_pr_prevalencia": 2.4187,
+          "brier_score": 0.02295508
+        },
+        "PASCO": {
+          "n_pacientes": 4084,
+          "positivos": 135,
+          "prevalencia": 0.033056,
+          "roc_auc": 0.665203,
+          "pr_auc": 0.063286,
+          "ratio_pr_prevalencia": 1.9145,
+          "brier_score": 0.03170368
+        },
+        "OTROS_SIN_LAMBAYEQUE": {
+          "n_pacientes": 38214,
+          "positivos": 1080,
+          "prevalencia": 0.028262,
+          "roc_auc": 0.656886,
+          "pr_auc": 0.052735,
+          "ratio_pr_prevalencia": 1.866,
+          "brier_score": 0.02722209
+        }
+      },
+      "sensibilidad_entrenar_sin_lambayeque": {
+        "positivos_train_sin_lambayeque": 5128,
+        "positivos_test_en_lambayeque": 1282,
+        "ejecutado": true,
+        "roc_auc_en_lambayeque": 0.659444,
+        "pr_auc_en_lambayeque": 0.036731,
+        "prevalencia_en_lambayeque": 0.018045,
+        "ratio_pr_prevalencia_sin_lamb_vs_en_lamb": 2.0355,
+        "brier_en_lambayeque": 0.01763694,
+        "caida_roc_vs_global": 0.014974,
+        "ratio_con_lambayeque_en_train": 2.0547
+      },
+      "modelo_geografico_seleccionable_como_principal": false,
+      "motivos_no_seleccion_geografico": [
+        "Concentración excesiva de positivos en Lambayeque (54.28% en test).",
+        "La mejora respecto al modelo base ocurre por sesgo administrativo/regional en la cohorte SUSALUD."
+      ],
+      "decision": "MANTENER_MODELO_BASE_SIN_GEOGRAFIA"
+    }
+  },
+  "validacion_temporal": {
+    "modelo_id": "bronquitis_aguda",
+    "por_lote_publicacion": {
+      "aclaracion_metodologica": "Split por lote de publicación TEDEF (sep+oct train -> nov val -> lote diciembre test). El lote publicado en diciembre contiene prestaciones con fechas de servicio reales anteriores (hasta 2025-11), NO atenciones ocurridas en diciembre.",
+      "train": {
+        "filas_brutas": 1182281,
+        "pacientes_totales_ventana": 496130,
+        "pacientes_nuevos_sin_fuga": 496130,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 9861,
+        "prevalencia": 0.019876
+      },
+      "validacion": {
+        "filas_brutas": 497072,
+        "pacientes_totales_ventana": 287179,
+        "pacientes_nuevos_sin_fuga": 112141,
+        "solapamiento_con_previos_pct": 60.95,
+        "positivos": 2043,
+        "prevalencia": 0.018218
+      },
+      "test": {
+        "filas_brutas": 182422,
+        "pacientes_totales_ventana": 120115,
+        "pacientes_nuevos_sin_fuga": 120115,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 1727,
+        "prevalencia": 0.014378
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.588644,
+        "pr_auc": 0.028197,
+        "brier_score": 0.01794712,
+        "prevalencia": 0.018218
+      },
+      "metricas_test": {
+        "roc_auc": 0.584799,
+        "pr_auc": 0.018985,
+        "ratio_pr_sobre_prevalencia": 1.3204,
+        "brier_score": 0.01424435,
+        "brier_baseline_constante": 0.01417116,
+        "brier_skill_score": -0.005164,
+        "log_loss": 0.07685597,
+        "prevalencia_test": 0.014378,
+        "deriva_prevalencia_relativa_vs_train": 0.7234
+      }
+    },
+    "por_fecha_real_prestacion": {
+      "aclaracion_metodologica": "Split estricto por fecha real de prestación (<=2025-09-30 train -> 2025-10 val -> >=2025-11-01 test), excluyendo pacientes vistos en ventanas previas.",
+      "train": {
+        "filas_brutas": 1652726,
+        "pacientes_totales_ventana": 632293,
+        "pacientes_nuevos_sin_fuga": 632293,
+        "solapamiento_con_previos_pct": 0.0,
+        "positivos": 13926,
+        "prevalencia": 0.022025
+      },
+      "validacion": {
+        "filas_brutas": 169994,
+        "pacientes_totales_ventana": 123376,
+        "pacientes_nuevos_sin_fuga": 73120,
+        "solapamiento_con_previos_pct": 40.73,
+        "positivos": 965,
+        "prevalencia": 0.013197
+      },
+      "test": {
+        "filas_brutas": 39055,
+        "pacientes_totales_ventana": 31452,
+        "pacientes_nuevos_sin_fuga": 22973,
+        "solapamiento_con_previos_pct": 26.96,
+        "positivos": 344,
+        "prevalencia": 0.014974
+      },
+      "estado": "EVALUADO",
+      "metricas_validacion": {
+        "roc_auc": 0.625724,
+        "pr_auc": 0.02158,
+        "brier_score": 0.0131756,
+        "prevalencia": 0.013197
+      },
+      "metricas_test": {
+        "roc_auc": 0.636686,
+        "pr_auc": 0.02492,
+        "ratio_pr_sobre_prevalencia": 1.6642,
+        "brier_score": 0.01493396,
+        "brier_baseline_constante": 0.01474988,
+        "brier_skill_score": -0.01248,
+        "log_loss": 0.08239806,
+        "prevalencia_test": 0.014974,
+        "deriva_prevalencia_relativa_vs_train": 0.6799
+      }
+    }
+  },
+  "evaluacion_criterios_aprobacion": {
+    "aprobado_operativo": true,
+    "estado_anterior": "CANDIDATO_EPIDEMIOLOGICO",
+    "estado_final": "OPERATIVO_EPIDEMIOLOGICO",
+    "criterios": {
+      "1_check_model_true": true,
+      "2_positivos_y_negativos_en_test": true,
+      "3_cero_fuga_por_paciente": true,
+      "4_pr_auc_supera_prevalencia_materialmente": true,
+      "5_brier_supera_predictor_constante": true,
+      "6_calibracion_interpretable": true,
+      "7_metricas_no_dependen_solo_departamento": true,
+      "8_estabilidad_razonable_entre_lotes": true,
+      "9_sin_categorias_sin_soporte_ni_0_1": true,
+      "10_limitaciones_documentadas": true
+    },
+    "criterios_fallidos": [],
+    "detalle_evaluacion": {
+      "ratio_pr_auc_sobre_prevalencia_test": 1.9363,
+      "pr_auc_ic95_inf": 0.03881,
+      "prevalencia_test": 0.02161855,
+      "brier_skill_score_test": 0.008457,
+      "calibration_slope_test": 0.886142,
+      "ece_test": 6.88e-05,
+      "ratio_prob_media_prevalencia_test": 1.0032,
+      "estabilidad_lote_diciembre": true,
+      "estabilidad_fecha_real_nov": true
+    }
+  },
+  "nota_metricas": "Métricas finales calculadas exclusivamente sobre validación y prueba reales con distribución no balanceada."
+}

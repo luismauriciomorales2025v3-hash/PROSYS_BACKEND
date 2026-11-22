@@ -33,3 +33,15 @@ __pycache__/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Datos clínicos autorizados MIMIC-IV / MIMIC-IV-ED (nunca versionar)
+data/mimic/*
+data/mimic/**
+!data/mimic/README.md
+app/datasets/procesados/prosys_cohorte_respiratoria_v2.csv
+app/datasets/procesados/prosys_cohorte_respiratoria_v2_manifest.json
+
+# Datos epidemiológicos SUSALUD Perú (nunca versionar fuentes ni cohorte procesada)
+app/datasets/peru/susalud/*.csv
+app/datasets/procesados/susalud/
+app/datasets/procesados/susalud/**

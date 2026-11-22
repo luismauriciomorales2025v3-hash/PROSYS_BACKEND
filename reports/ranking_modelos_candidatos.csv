@@ -1,0 +1,17 @@
+﻿ranking,id_modelo,nombre,cie10,registros_positivos,pacientes_positivos_unicos,pacientes_negativos_unicos,variables_utiles,datos_faltantes_pct,viabilidad,clasificacion,estado,viable_nuevo_modelo
+1,neumonia,Neumonía,NoEnCSV(J12|J13|J14|J15|J16|J18),33,24,40,7,4.7,69.5,EXPLORATORIO,CANDIDATO,False
+2,insuficiencia_respiratoria,Insuficiencia respiratoria,NoEnCSV(J96),26,21,43,7,4.57,66.9,EXPLORATORIO,CANDIDATO,False
+3,epoc,EPOC,NoEnCSV(J44),14,7,57,6,16.67,50.16,NO ENTRENABLE,CANDIDATO,False
+4,asma,Asma,NoEnCSV(J45),13,7,57,5,20.0,48.84,NO ENTRENABLE,CANDIDATO,False
+5,embolia_pulmonar,Embolia pulmonar,NoEnCSV(I26),0,0,64,9,13.46,23.99,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+6,paro_respiratorio,Paro respiratorio,NoEnCSV(R09.2),0,0,64,8,15.15,23.86,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+7,covid_19,COVID-19,NoEnCSV(U07.1|U07.2),0,0,64,10,19.59,23.53,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+8,laringitis_aguda,Laringitis aguda,NoEnCSV(J04),0,0,64,8,23.14,23.26,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+9,influenza,Influenza,NoEnCSV(J09|J10|J11),0,0,64,10,27.07,22.97,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+10,sdra,Síndrome de dificultad respiratoria aguda,NoEnCSV(J80),0,0,64,10,28.87,22.83,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+11,derrame_pleural,Derrame pleural,NoEnCSV(J90|J91),0,0,64,9,29.78,22.77,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+12,bronquitis_aguda,Bronquitis aguda,NoEnCSV(J20),0,0,64,11,31.37,22.65,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+13,cancer_pulmon,Cáncer de pulmón,NoEnCSV(C34),0,0,64,8,32.32,22.58,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+14,bronquiectasias,Bronquiectasias,NoEnCSV(J47),0,0,64,10,33.33,22.5,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+15,tuberculosis_pulmonar,Tuberculosis pulmonar,NoEnCSV(A15|A16),0,0,64,10,33.47,22.49,NO ENTRENABLE,DATOS_INSUFICIENTES,False
+16,fibrosis_pulmonar,Fibrosis pulmonar,NoEnCSV(J84),0,0,64,9,38.04,22.15,NO ENTRENABLE,DATOS_INSUFICIENTES,False

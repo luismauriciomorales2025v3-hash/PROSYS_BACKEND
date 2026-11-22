@@ -1,0 +1,20 @@
+{
+  "estado_general": "BLOQUEADO_POR_FUENTE",
+  "fecha_generacion_utc": "2026-11-22T06:59:43.071288+00:00",
+  "cohorte_construida": false,
+  "conteos_disponibles": false,
+  "motivo_bloqueo": "Las tablas reales autorizadas de MIMIC-IV y MIMIC-IV-ED no están disponibles.",
+  "atenciones_iniciales_edstays": null,
+  "pacientes_iniciales_edstays": null,
+  "duplicados_stay_id_eliminados": null,
+  "excluidos_pediatricos": null,
+  "excluidos_edad_nula": null,
+  "excluidos_no_respiratorios": null,
+  "atenciones_con_hadm_id": null,
+  "atenciones_sin_hadm_id": null,
+  "admisiones_relacionadas": null,
+  "atenciones_cohorte_final": null,
+  "pacientes_unicos": null,
+  "atenciones_unicas": null,
+  "admisiones_unicas": null
+}
