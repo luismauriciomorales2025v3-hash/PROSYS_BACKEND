@@ -8,8 +8,32 @@ from app.models.usuario import Usuario
 
 ID_ROL_ADMIN = 1
 ID_ROL_ESPECIALISTA = 2
+ID_ROL_ESTUDIANTE = 4
 
 esquema_bearer = HTTPBearer(auto_error=False)
+
+
+def resolver_rol_usuario(usuario: Usuario) -> str | None:
+    """Devuelve el rol principal normalizado del usuario autenticado."""
+    roles = getattr(usuario, "roles", None) or []
+    nombres_norm: list[str] = []
+    ids_roles: set[int] = set()
+
+    for ur in roles:
+        if ur.id_rol is not None:
+            ids_roles.add(int(ur.id_rol))
+        rol_obj = getattr(ur, "rol", None)
+        nombre = getattr(rol_obj, "nombre", None)
+        if isinstance(nombre, str) and nombre.strip():
+            nombres_norm.append(nombre.strip().lower())
+
+    if ID_ROL_ADMIN in ids_roles or any(n in {"admin", "administrador"} for n in nombres_norm):
+        return "admin"
+    if ID_ROL_ESPECIALISTA in ids_roles or "especialista" in nombres_norm:
+        return "especialista"
+    if ID_ROL_ESTUDIANTE in ids_roles or "estudiante" in nombres_norm:
+        return "estudiante"
+    return nombres_norm[0] if nombres_norm else None
 
 
 def obtener_usuario_actual(
