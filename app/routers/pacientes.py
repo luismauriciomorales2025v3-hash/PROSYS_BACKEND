@@ -37,10 +37,12 @@ router = APIRouter(
 def _exigir_rol_pacientes(usuario_actual: Usuario) -> str:
     """
     Aplica la política de acceso por rol para el recurso pacientes:
-    - admin: acceso global a todos los registros de public.paciente.
-    - especialista: acceso exclusivo a sus propios pacientes (id_usuario).
+    - admin y especialista aprobados: acceso institucional de lectura a todos
+      los registros de public.paciente.
     - estudiante / rol desconocido: HTTP 403 Forbidden.
     """
+    # id_usuario identifica al usuario registrador; el acceso de lectura es
+    # institucional para administradores y especialistas aprobados.
     rol_actual = resolver_rol_usuario(usuario_actual)
 
     if rol_actual == "estudiante":
@@ -66,7 +68,8 @@ def obtener_paciente_del_usuario(
     es_admin: bool = False,
 ) -> Paciente:
     """
-    Busca un paciente respetando la política de pertenencia por rol.
+    Busca un paciente respetando la política de pertenencia por rol
+    (utilizada en operaciones de edición PUT y eliminación DELETE).
     """
     consulta = db.query(Paciente).filter(Paciente.id_paciente == id_paciente)
     if not es_admin:
@@ -81,6 +84,31 @@ def obtener_paciente_del_usuario(
                 "El paciente no existe o no "
                 "pertenece al usuario actual"
             ),
+        )
+
+    return paciente
+
+
+def obtener_paciente_institucional(
+    id_paciente: int,
+    db: Session,
+) -> Paciente:
+    """
+    Busca cualquier paciente registrado en la institución para lectura
+    por parte de administradores o especialistas aprobados.
+    """
+    # id_usuario identifica al usuario registrador; el acceso de lectura es
+    # institucional para administradores y especialistas aprobados.
+    paciente = (
+        db.query(Paciente)
+        .filter(Paciente.id_paciente == id_paciente)
+        .first()
+    )
+
+    if paciente is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="El paciente no existe",
         )
 
     return paciente
@@ -102,7 +130,7 @@ def crear_paciente(
     Registra un paciente y lo vincula
     automáticamente al usuario autenticado.
     """
-    _exigir_rol_pacientes(usuario_actual)
+    rol_actual = _exigir_rol_pacientes(usuario_actual)
 
     paciente_existente = (
         db.query(Paciente)
@@ -121,6 +149,8 @@ def crear_paciente(
             ),
         )
 
+    # id_usuario identifica al usuario registrador; el acceso de lectura es
+    # institucional para administradores y especialistas aprobados.
     nuevo_paciente = Paciente(
         **datos.model_dump(),
         id_usuario=usuario_actual.id_usuario,
@@ -155,6 +185,14 @@ def crear_paciente(
                 "el paciente"
             ),
         ) from error
+
+    logger.info(
+        "POST /pacientes/ | operacion=crear_paciente | rol=%s | id_usuario=%s | "
+        "id_paciente=%s | devueltos=1",
+        rol_actual,
+        usuario_actual.id_usuario,
+        nuevo_paciente.id_paciente,
+    )
 
     return _serializar_paciente(nuevo_paciente, None)
 
@@ -225,11 +263,12 @@ def listar_pacientes(
     db: Session = Depends(get_db),
 ) -> list[PacienteResponse]:
     """
-    Lista pacientes aplicando la política explícita por rol:
-    - admin: todos los registros de public.paciente.
-    - especialista: únicamente Paciente.id_usuario == usuario_actual.id_usuario.
+    Lista pacientes aplicando la política institucional por rol:
+    - admin y especialista aprobados: todos los registros de public.paciente.
     - estudiante o rol desconocido: HTTP 403.
     """
+    # id_usuario identifica al usuario registrador; el acceso de lectura es
+    # institucional para administradores y especialistas aprobados.
     rol_actual = _exigir_rol_pacientes(usuario_actual)
 
     esquema_tabla = Paciente.__table__.schema or "public"
@@ -239,11 +278,6 @@ def listar_pacientes(
     )
 
     consulta = db.query(Paciente)
-
-    if rol_actual == "especialista":
-        consulta = consulta.filter(
-            Paciente.id_usuario == usuario_actual.id_usuario
-        )
 
     total_despues_filtro_usuario = int(consulta.count())
 
@@ -271,8 +305,9 @@ def listar_pacientes(
     )
 
     logger.info(
-        "GET /pacientes/ | rol=%s | id_usuario=%s | esquema=%s | tabla=%s | "
-        "total_antes_filtro=%s | total_despues_filtro_usuario=%s | devueltos=%s",
+        "GET /pacientes/ | operacion=listar_pacientes | rol=%s | id_usuario=%s | "
+        "esquema=%s | tabla=%s | total_antes_filtro=%s | "
+        "total_despues_filtro_usuario=%s | devueltos=%s",
         rol_actual,
         usuario_actual.id_usuario,
         esquema_tabla,
@@ -304,15 +339,23 @@ def obtener_paciente(
     db: Session = Depends(get_db),
 ) -> PacienteResponse:
     """
-    Obtiene un paciente respetando el rol del usuario autenticado.
+    Obtiene cualquier paciente registrado en la institución para
+    administradores y especialistas aprobados.
     """
+    # id_usuario identifica al usuario registrador; el acceso de lectura es
+    # institucional para administradores y especialistas aprobados.
     rol_actual = _exigir_rol_pacientes(usuario_actual)
 
-    paciente = obtener_paciente_del_usuario(
+    paciente = obtener_paciente_institucional(
         id_paciente=id_paciente,
-        id_usuario=usuario_actual.id_usuario,
         db=db,
-        es_admin=(rol_actual == "admin"),
+    )
+    logger.info(
+        "GET /pacientes/{id_paciente} | operacion=obtener_paciente | rol=%s | "
+        "id_usuario=%s | id_paciente=%s | devueltos=1",
+        rol_actual,
+        usuario_actual.id_usuario,
+        paciente.id_paciente,
     )
     fechas = _obtener_ultimas_consultas(db=db, ids_pacientes=[paciente.id_paciente])
     return _serializar_paciente(paciente, fechas.get(paciente.id_paciente))
@@ -407,6 +450,13 @@ def actualizar_paciente(
         ) from error
 
     fechas = _obtener_ultimas_consultas(db=db, ids_pacientes=[paciente.id_paciente])
+    logger.info(
+        "PUT /pacientes/{id_paciente} | operacion=actualizar_paciente | rol=%s | "
+        "id_usuario=%s | id_paciente=%s | devueltos=1",
+        rol_actual,
+        usuario_actual.id_usuario,
+        paciente.id_paciente,
+    )
     return _serializar_paciente(paciente, fechas.get(paciente.id_paciente))
 
 
@@ -422,7 +472,8 @@ def eliminar_paciente(
     db: Session = Depends(get_db),
 ) -> None:
     """
-    Elimina un paciente respetando el rol del usuario autenticado.
+    Elimina un paciente respetando el rol del usuario autenticado
+    (restringido al creador del registro o a un administrador).
     """
     rol_actual = _exigir_rol_pacientes(usuario_actual)
 
@@ -461,3 +512,11 @@ def eliminar_paciente(
                 "el paciente"
             ),
         ) from error
+
+    logger.info(
+        "DELETE /pacientes/{id_paciente} | operacion=eliminar_paciente | rol=%s | "
+        "id_usuario=%s | id_paciente=%s | devueltos=0",
+        rol_actual,
+        usuario_actual.id_usuario,
+        id_paciente,
+    )
