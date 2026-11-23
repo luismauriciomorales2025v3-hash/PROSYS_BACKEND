@@ -1,0 +1,36 @@
+{
+  "modelo_id": "bronquitis_aguda",
+  "nombre": "Bronquitis aguda (Sintético)",
+  "nombre_modelo": "modelo_bronquitis_aguda_sintetico_v1",
+  "version": "1.0.0",
+  "regla_cie10": "J20",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "etiquetas_administrativas": [
+    "EXPERIMENTAL EN MEJORA",
+    "Entrenamiento sintético",
+    "Sin validación clínica",
+    "Solo administrador",
+    "Simulación habilitada",
+    "No incluido en diagnóstico clínico"
+  ],
+  "fuente_datos": "Cohorte sintética independiente con dependencias probabilísticas y ruido estocástico (sin datos SUSALUD ni MIMIC).",
+  "reglas_generacion_principales": [
+    "Tabaquismo eleva riesgo de tos persistente, esputo y sibilancias tanto en positivos como en imitadores.",
+    "Fiebre controla desplazamiento térmico hacia 37.6-38.4 °C o >=38.5 °C con ruido estocástico.",
+    "SpO2 reducida aumenta la probabilidad de taquipnea (rr_cat) y molestia torácica.",
+    "Presencia de imitadores virales/asma (~28 %) evita separación determinista."
+  ],
+  "advertencia_obligatoria": "Modelo EXPERIMENTAL EN MEJORA entrenado con datos 100 % SINTÉTICOS. Sin validación clínica. Excluido de consultas, diagnóstico clínico, ranking y conclusión.",
+  "limitaciones": [
+    "Entrenado y evaluado exclusivamente sobre cohortes sintéticas generadas algorítmicamente (semilla 42).",
+    "Sus métricas miden consistencia probabilística frente a reglas generativas con ruido y no rendimiento hospitalario real.",
+    "No posee validación clínica prospectiva ni reemplaza al criterio médico.",
+    "Habilitado exclusivamente para exploración y simulación administrativa de solo lectura."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "modelo_id": "paro_respiratorio",
+  "nombre_modelo": "modelo_paro_respiratorio_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:52.788568+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_paro_respiratorio_v1.csv.gz",
+  "dataset_sha256": "dffd2710e96377c874c03167652aa10b926a8f14671da9da573a95a593869760",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 2447,
+    "n_val": 3000,
+    "pos_val": 524,
+    "n_test": 3000,
+    "pos_test": 524,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "causa_precipitante_cat"
+    ],
+    [
+      "grupo_edad",
+      "rr_cat"
+    ],
+    [
+      "rr_cat",
+      "spo2_cat"
+    ],
+    [
+      "rr_cat",
+      "apnea_cat"
+    ],
+    [
+      "spo2_cat",
+      "cianosis_cat"
+    ],
+    [
+      "apnea_cat",
+      "nivel_conciencia_cat"
+    ],
+    [
+      "apnea_cat",
+      "ventilacion_asistida_cat"
+    ],
+    [
+      "apnea_cat",
+      "fc_cat"
+    ],
+    [
+      "nivel_conciencia_cat",
+      "pulso_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "grupo_edad"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "apnea_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "rr_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "spo2_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "fc_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "nivel_conciencia_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "cianosis_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "pulso_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "ventilacion_asistida_cat"
+    ],
+    [
+      "dx_paro_respiratorio",
+      "causa_precipitante_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0257739705,
+    "max_prob_cpd": 0.9348261697,
+    "numero_nodos": 11,
+    "numero_aristas": 19,
+    "numero_cpds": 11,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_paro_respiratorio_sintetico_v1.pkl",
+  "sha256_pkl": "72ddfea6c71b9d3dce439e14420b72e0ca6a0b5d3246c2542f84e46a87220163"
+}

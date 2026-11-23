@@ -1,0 +1,49 @@
+{
+  "modelo_id": "bronquiectasias",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 11,
+      "numero_aristas": 10,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0384383176,
+      "max_prob_cpd": 0.8725141892,
+      "roc_auc_validacion": 0.932251,
+      "pr_auc_validacion": 0.794313,
+      "brier_score_validacion": 0.073181,
+      "log_loss_validacion": 0.244025,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 11,
+      "numero_aristas": 19,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0272236859,
+      "max_prob_cpd": 0.910428737,
+      "roc_auc_validacion": 0.936254,
+      "pr_auc_validacion": 0.805347,
+      "brier_score_validacion": 0.069072,
+      "log_loss_validacion": 0.229674,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 11,
+      "numero_aristas": 13,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0272236859,
+      "max_prob_cpd": 0.9181726401,
+      "roc_auc_validacion": 0.936182,
+      "pr_auc_validacion": 0.804474,
+      "brier_score_validacion": 0.069583,
+      "log_loss_validacion": 0.231296,
+      "notas": []
+    }
+  ]
+}

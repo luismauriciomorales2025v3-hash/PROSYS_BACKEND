@@ -1,0 +1,351 @@
+{
+  "modelo_id": "influenza",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_influenza",
+    "nombre_legible": "Influenza (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para influenza estacional.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "contacto_influenza_cat",
+      "vacunacion_influenza_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.78,
+      "1": 0.22
+    },
+    "fuente_conceptual": "CIE-10 J09-J11 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "inicio_subito_cat",
+      "nombre_legible": "Inicio súbito (<24 horas)",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Instalación brusca del síndrome febril respiratorio.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_influenza"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.52,
+        "SI": 0.48
+      },
+      "fuente_conceptual": "Diferenciación viral aguda",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fiebre_cat",
+      "nombre_legible": "Fiebre",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Fiebre referida u objetivada.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.5,
+        "SI": 0.5
+      },
+      "fuente_conceptual": "Signo/síntoma febril respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tos_cat",
+      "nombre_legible": "Tos",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Presencia de tos al momento de la evaluación.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.42,
+        "SI": 0.58
+      },
+      "fuente_conceptual": "Semiología respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "odinofagia_cat",
+      "nombre_legible": "Odinofagia (dolor de garganta)",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor faríngeo al deglutir.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.56,
+        "SI": 0.44
+      },
+      "fuente_conceptual": "Semiología vía aérea superior",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "mialgias_cat",
+      "nombre_legible": "Mialgias",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor muscular generalizado.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.54,
+        "SI": 0.46
+      },
+      "fuente_conceptual": "Cuadro viral sistémico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "cefalea_cat",
+      "nombre_legible": "Cefalea",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor de cabeza asociado al episodio.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_influenza",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.58,
+        "SI": 0.42
+      },
+      "fuente_conceptual": "Semiología general",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fatiga_cat",
+      "nombre_legible": "Fatiga / malestar general",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Astenia o decaimiento físico.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.44,
+        "SI": 0.56
+      },
+      "fuente_conceptual": "Síntoma sistémico viral",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "temperatura_cat",
+      "nombre_legible": "Temperatura corporal",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Temperatura medida discretizada por rangos.",
+      "estados": [
+        "<=37.5",
+        "37.6-38.4",
+        ">=38.5"
+      ],
+      "unidad": "°C (categoría)",
+      "valores_permitidos": [
+        "<=37.5",
+        "37.6-38.4",
+        ">=38.5"
+      ],
+      "dependencias": [
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "<=37.5": 0.48,
+        "37.6-38.4": 0.3,
+        ">=38.5": 0.22
+      },
+      "fuente_conceptual": "Signos vitales en triaje",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "contacto_influenza_cat",
+      "nombre_legible": "Contacto cercano con síndrome gripal",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición reciente en domicilio, escuela o centro laboral.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Vigilancia estacional",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "prueba_influenza_cat",
+      "nombre_legible": "Prueba rápida / molecular influenza",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Detección viral de influenza A/B.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_influenza",
+        "contacto_influenza_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.52,
+        "NEGATIVA": 0.34,
+        "POSITIVA": 0.14
+      },
+      "fuente_conceptual": "Diagnóstico virológico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "vacunacion_influenza_cat",
+      "nombre_legible": "Vacunación estacional contra influenza",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Inmunización antigripal en la temporada actual.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.64,
+        "SI": 0.36
+      },
+      "fuente_conceptual": "Registro de vacunación",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 12
+}

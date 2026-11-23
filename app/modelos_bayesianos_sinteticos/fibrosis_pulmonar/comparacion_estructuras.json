@@ -1,0 +1,49 @@
+{
+  "modelo_id": "fibrosis_pulmonar",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 12,
+      "numero_aristas": 11,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0117929242,
+      "max_prob_cpd": 0.9062567796,
+      "roc_auc_validacion": 0.960643,
+      "pr_auc_validacion": 0.849362,
+      "brier_score_validacion": 0.059417,
+      "log_loss_validacion": 0.198722,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 12,
+      "numero_aristas": 21,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0001296438,
+      "max_prob_cpd": 0.9996110685,
+      "roc_auc_validacion": 0.963577,
+      "pr_auc_validacion": 0.857812,
+      "brier_score_validacion": 0.056091,
+      "log_loss_validacion": 0.184545,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 12,
+      "numero_aristas": 14,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0001296438,
+      "max_prob_cpd": 0.9996110685,
+      "roc_auc_validacion": 0.963794,
+      "pr_auc_validacion": 0.857229,
+      "brier_score_validacion": 0.056047,
+      "log_loss_validacion": 0.185054,
+      "notas": []
+    }
+  ]
+}

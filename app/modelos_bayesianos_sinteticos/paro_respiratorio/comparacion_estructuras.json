@@ -1,0 +1,49 @@
+{
+  "modelo_id": "paro_respiratorio",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 11,
+      "numero_aristas": 10,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0424883106,
+      "max_prob_cpd": 0.8688124162,
+      "roc_auc_validacion": 0.959986,
+      "pr_auc_validacion": 0.855545,
+      "brier_score_validacion": 0.064502,
+      "log_loss_validacion": 0.228342,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 11,
+      "numero_aristas": 19,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0257739705,
+      "max_prob_cpd": 0.9348261697,
+      "roc_auc_validacion": 0.971003,
+      "pr_auc_validacion": 0.895038,
+      "brier_score_validacion": 0.048303,
+      "log_loss_validacion": 0.160431,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 11,
+      "numero_aristas": 16,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0232991612,
+      "max_prob_cpd": 0.9235253772,
+      "roc_auc_validacion": 0.969539,
+      "pr_auc_validacion": 0.892154,
+      "brier_score_validacion": 0.04941,
+      "log_loss_validacion": 0.164318,
+      "notas": []
+    }
+  ]
+}

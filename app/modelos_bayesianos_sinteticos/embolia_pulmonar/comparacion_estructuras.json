@@ -1,0 +1,49 @@
+{
+  "modelo_id": "embolia_pulmonar",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 15,
+      "numero_aristas": 14,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0229860054,
+      "max_prob_cpd": 0.9230585164,
+      "roc_auc_validacion": 0.937221,
+      "pr_auc_validacion": 0.827747,
+      "brier_score_validacion": 0.069624,
+      "log_loss_validacion": 0.243168,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 15,
+      "numero_aristas": 27,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0159146641,
+      "max_prob_cpd": 0.9715509998,
+      "roc_auc_validacion": 0.939702,
+      "pr_auc_validacion": 0.833502,
+      "brier_score_validacion": 0.06457,
+      "log_loss_validacion": 0.219399,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 15,
+      "numero_aristas": 19,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0136501874,
+      "max_prob_cpd": 0.9230585164,
+      "roc_auc_validacion": 0.939922,
+      "pr_auc_validacion": 0.832636,
+      "brier_score_validacion": 0.06636,
+      "log_loss_validacion": 0.227405,
+      "notas": []
+    }
+  ]
+}
