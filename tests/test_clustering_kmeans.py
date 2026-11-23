@@ -1,13 +1,10 @@
 """Pruebas sintéticas del preprocesamiento y la vigencia del clustering."""
 
 import os
-import tempfile
 import unittest
-from pathlib import Path
+from datetime import datetime
 from types import SimpleNamespace
-from unittest.mock import patch
 
-import joblib
 import numpy as np
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
@@ -67,12 +64,19 @@ class PruebasClustering(unittest.TestCase):
                 SimpleNamespace(id_paciente=3, fecha_nacim=None, sexo="F"),
             ],
             SignosVitales: [SimpleNamespace(
-                id_paciente=3, saturacion_o2=97,
+                id_paciente=3, id_consulta=None, fecha_toma=None, saturacion_o2=97,
+                frec_respiratoria=18, temperatura=37,
+            ), SimpleNamespace(
+                id_paciente=1, id_consulta=10, fecha_toma=None, saturacion_o2=90,
+                frec_respiratoria=30, temperatura=39,
+            ), SimpleNamespace(
+                id_paciente=1, id_consulta=11, fecha_toma=None, saturacion_o2=98,
                 frec_respiratoria=18, temperatura=37,
             )],
             Consulta: [
-                SimpleNamespace(id_paciente=1, id_consulta=11),
-                SimpleNamespace(id_paciente=2, id_consulta=12),
+                SimpleNamespace(id_paciente=1, id_consulta=10, fecha_hora=datetime(2026, 1, 1)),
+                SimpleNamespace(id_paciente=1, id_consulta=11, fecha_hora=datetime(2026, 2, 1)),
+                SimpleNamespace(id_paciente=2, id_consulta=12, fecha_hora=datetime(2026, 2, 1)),
             ],
             DiccionarioClinico: [
                 SimpleNamespace(id_concepto=101, categoria="Síntoma", nombre="Tos"),
@@ -86,8 +90,9 @@ class PruebasClustering(unittest.TestCase):
                 SimpleNamespace(id_consulta=12, id_concepto=101, presente=False),
             ],
             PacienteAntecedente: [
-                SimpleNamespace(id_paciente=1, id_concepto=201, estado="NO"),
-                SimpleNamespace(id_paciente=2, id_concepto=201, estado="SI"),
+                SimpleNamespace(id_pac_ant=1, id_paciente=1, id_concepto=201, id_consulta=10, estado="SI"),
+                SimpleNamespace(id_pac_ant=2, id_paciente=1, id_concepto=201, id_consulta=11, estado="NO"),
+                SimpleNamespace(id_pac_ant=3, id_paciente=2, id_concepto=201, id_consulta=12, estado="SI"),
             ],
         }
         datos = clustering.cargar_datos(BaseFalsa(filas))
@@ -97,6 +102,7 @@ class PruebasClustering(unittest.TestCase):
         self.assertTrue(np.isnan(datos.sintomas[2, 0]))
         self.assertEqual(datos.antecedentes[0, 0], 0.0)
         self.assertEqual(datos.antecedentes[1, 0], 1.0)
+        self.assertEqual(datos.signos[0, 0], 98.0)
         self.assertTrue(np.isnan(datos.antecedentes[2, 0]))
 
         filas[DiccionarioClinico] = filas[DiccionarioClinico][1:]
@@ -143,10 +149,18 @@ class PruebasClustering(unittest.TestCase):
             clustering.elegir_k(np.zeros((9, 9)))
 
     def test_persistencia_y_asignacion_vigente(self):
-        from app.models import ClusterPerfil
+        from app.models import ClusterModelo, ClusterPerfil
 
         engine = create_engine("sqlite:///:memory:")
         with engine.begin() as conexion:
+            conexion.execute(text("""
+                CREATE TABLE cluster_modelo (
+                    id_modelo INTEGER PRIMARY KEY AUTOINCREMENT,
+                    fecha_entrenamiento DATETIME NOT NULL UNIQUE,
+                    pacientes_entrenamiento INTEGER NOT NULL,
+                    payload JSON NOT NULL
+                )
+            """))
             conexion.execute(text("""
                 CREATE TABLE cluster_perfil (
                     id_cluster INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -203,14 +217,12 @@ class PruebasClustering(unittest.TestCase):
 
         datos = datos_sinteticos()
         rangos = clustering.ajustar_rangos(datos)
-        with tempfile.TemporaryDirectory() as carpeta:
-            ruta = Path(carpeta) / "modelo.joblib"
-            with patch.object(clustering, "RUTA_MODELO", ruta), Session(engine) as db:
+        with Session(engine) as db:
                 etiquetas = np.array([0] * 5 + [1] * 5)
                 clustering.guardar_resultados(db, datos, [0, 5], etiquetas, rangos)
                 primero = clustering.obtener_asignacion_vigente(db, 1)
                 self.assertIsNotNone(primero)
-                self.assertEqual(joblib.load(ruta)["rangos"], rangos)
+                self.assertEqual(db.query(ClusterModelo).first().payload["rangos"], rangos)
 
                 clustering.guardar_resultados(db, datos, [1, 6], 1 - etiquetas, rangos)
                 vigente = clustering.obtener_asignacion_vigente(db, 1)
@@ -233,7 +245,7 @@ class PruebasClustering(unittest.TestCase):
                     "sintomas": {101: True},
                     "antecedentes": {},
                 })
-                self.assertIn(resultado["id_cluster"], joblib.load(ruta)["ids_cluster"])
+                self.assertIn(resultado["id_cluster"], clustering._modelo_vigente(db)["ids_cluster"])
                 self.assertEqual(resultado["tamano_cluster"], 5)
                 self.assertGreater(resultado["pacientes_con_diagnostico"], 0)
 
