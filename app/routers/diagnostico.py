@@ -2,7 +2,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.core.dependencies import obtener_usuario_actual
+from app.core.dependencies import exigir_admin_o_especialista, obtener_usuario_actual
 from app.models.usuario import Usuario
 from app.schemas.diagnostico import (
     CoberturaEvaluacionAmpliada,
@@ -107,7 +107,7 @@ def inferir_diagnostico(
 )
 def evaluar_consulta_ampliada(
     solicitud: SolicitudEvaluacionAmpliada,
-    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
 ) -> RespuestaEvaluacionAmpliada:
     if (
         not solicitud.evidencias
