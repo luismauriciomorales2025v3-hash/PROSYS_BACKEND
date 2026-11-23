@@ -30,7 +30,7 @@ from app.models.usuario_rol import UsuarioRol
 
 
 class TestPacientesListadoPorRol(unittest.TestCase):
-    """Pruebas del listado, permisos por rol, búsqueda, SQL sin columnas inexistentes y logs seguros."""
+    """Pruebas del listado institucional de pacientes, permisos por rol, búsqueda, auditoría y logs seguros."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -75,6 +75,18 @@ class TestPacientesListadoPorRol(unittest.TestCase):
                 password_hash=cifrar_password("AdmPac123!"),
                 estado="aprobado",
             )
+            self.u_esp_rechazado = Usuario(
+                id_usuario=6,
+                email="esp_rechazado@prosys.pe",
+                password_hash=cifrar_password("EspRech123!"),
+                estado="rechazado",
+            )
+            self.u_esp_pendiente = Usuario(
+                id_usuario=7,
+                email="esp_pendiente@prosys.pe",
+                password_hash=cifrar_password("EspPend123!"),
+                estado="pendiente",
+            )
             self.u_esp_con_datos = Usuario(
                 id_usuario=8,
                 email="esp_datos@prosys.pe",
@@ -108,6 +120,8 @@ class TestPacientesListadoPorRol(unittest.TestCase):
             db.add_all(
                 [
                     self.u_admin,
+                    self.u_esp_rechazado,
+                    self.u_esp_pendiente,
                     self.u_esp_con_datos,
                     self.u_esp_otro,
                     self.u_esp_sin_datos,
@@ -120,6 +134,8 @@ class TestPacientesListadoPorRol(unittest.TestCase):
             db.add_all(
                 [
                     UsuarioRol(id_usuario=1, id_rol=1),
+                    UsuarioRol(id_usuario=6, id_rol=2),
+                    UsuarioRol(id_usuario=7, id_rol=2),
                     UsuarioRol(id_usuario=8, id_rol=2),
                     UsuarioRol(id_usuario=9, id_rol=2),
                     UsuarioRol(id_usuario=10, id_rol=2),
@@ -131,15 +147,17 @@ class TestPacientesListadoPorRol(unittest.TestCase):
             db.add_all(
                 [
                     Paciente(
+                        id_paciente=1,
                         nombres="Carlos",
                         apellidos="Zevallos",
                         num_dni="44445555",
                         sexo="M",
                         celular="944455555",
                         fecha_nacim=date(1988, 5, 10),
-                        id_usuario=8,
+                        id_usuario=6,
                     ),
                     Paciente(
+                        id_paciente=2,
                         nombres="Ana",
                         apellidos="Alvarez",
                         num_dni="11112222",
@@ -149,6 +167,7 @@ class TestPacientesListadoPorRol(unittest.TestCase):
                         id_usuario=8,
                     ),
                     Paciente(
+                        id_paciente=3,
                         nombres="Beatriz",
                         apellidos="Mendoza",
                         num_dni="77778888",
@@ -163,6 +182,8 @@ class TestPacientesListadoPorRol(unittest.TestCase):
 
         self.token_admin = crear_token(1)
         self.h_admin = {"Authorization": f"Bearer {self.token_admin}"}
+        self.h_esp_rechazado = {"Authorization": f"Bearer {crear_token(6)}"}
+        self.h_esp_pendiente = {"Authorization": f"Bearer {crear_token(7)}"}
         self.h_esp_datos = {"Authorization": f"Bearer {crear_token(8)}"}
         self.h_esp_otro = {"Authorization": f"Bearer {crear_token(9)}"}
         self.h_esp_vacio = {"Authorization": f"Bearer {crear_token(10)}"}
@@ -173,17 +194,17 @@ class TestPacientesListadoPorRol(unittest.TestCase):
         app.dependency_overrides.clear()
 
     def test_01_administrador_recibe_los_3_pacientes_en_orden_estable_y_contrato_completo(self) -> None:
+        # 1. Administrador recibe los 3 pacientes
         resp = self.client.get("/pacientes/", headers=self.h_admin)
         self.assertEqual(resp.status_code, 200)
         datos = resp.json()
         self.assertEqual(len(datos), 3)
-        # ORDER BY apellidos, nombres, id_paciente
         self.assertEqual(
             [(p["apellidos"], p["nombres"]) for p in datos],
             [("Alvarez", "Ana"), ("Mendoza", "Beatriz"), ("Zevallos", "Carlos")],
         )
 
-        # 10. Contrato esperado de columnas reales
+        # 12. id_usuario permanece en la respuesta como información de auditoría
         campos_esperados = {
             "id_paciente",
             "nombres",
@@ -196,38 +217,160 @@ class TestPacientesListadoPorRol(unittest.TestCase):
         }
         for fila in datos:
             self.assertTrue(campos_esperados.issubset(set(fila.keys())))
+        self.assertEqual({p["id_usuario"] for p in datos}, {6, 8, 9})
 
-    def test_02_a_04_especialista_ve_solo_sus_pacientes_vacio_y_no_ve_otros(self) -> None:
-        # 2. Especialista recibe únicamente sus 2 pacientes (id_usuario = 8)
-        r_propios = self.client.get("/pacientes/", headers=self.h_esp_datos)
-        self.assertEqual(r_propios.status_code, 200)
-        propios = r_propios.json()
-        self.assertEqual(len(propios), 2)
-        self.assertTrue(all(p["id_usuario"] == 8 for p in propios))
+    def test_02_y_03_especialistas_aprobados_reciben_los_mismos_3_pacientes_institucionales(self) -> None:
+        # 2. Especialista aprobado recibe los 3 pacientes (incluidos los registrados por id_usuario 6 y 9)
+        r_esp1 = self.client.get("/pacientes/", headers=self.h_esp_datos)
+        self.assertEqual(r_esp1.status_code, 200)
+        lista_esp1 = r_esp1.json()
+        self.assertEqual(len(lista_esp1), 3)
+        self.assertEqual([p["id_paciente"] for p in lista_esp1], [2, 3, 1])
 
-        # 4. Especialista no recibe pacientes de otro usuario (id_usuario = 9)
-        self.assertNotIn("77778888", {p["num_dni"] for p in propios})
+        # 3. Otro especialista aprobado recibe los mismos 3 pacientes
+        r_esp2 = self.client.get("/pacientes/", headers=self.h_esp_otro)
+        self.assertEqual(r_esp2.status_code, 200)
+        lista_esp2 = r_esp2.json()
+        self.assertEqual(len(lista_esp2), 3)
+        self.assertEqual(lista_esp1, lista_esp2)
 
-        r_otro = self.client.get("/pacientes/", headers=self.h_esp_otro)
-        self.assertEqual(r_otro.status_code, 200)
-        self.assertEqual(len(r_otro.json()), 1)
-        self.assertEqual(r_otro.json()[0]["id_usuario"], 9)
+        # Especialista aprobado que aún no ha registrado pacientes propios también ve los 3 institucionales
+        r_esp3 = self.client.get("/pacientes/", headers=self.h_esp_vacio)
+        self.assertEqual(r_esp3.status_code, 200)
+        self.assertEqual(r_esp3.json(), lista_esp1)
 
-        # 3. Especialista sin pacientes recibe [] correctamente
-        r_vacio = self.client.get("/pacientes/", headers=self.h_esp_vacio)
-        self.assertEqual(r_vacio.status_code, 200)
-        self.assertEqual(r_vacio.json(), [])
-
-    def test_05_y_06_estudiante_y_rol_desconocido_reciben_403(self) -> None:
-        # 5. Estudiante recibe 403
+    def test_04_a_06_estudiante_rechazado_pendiente_y_rol_desconocido_no_acceden(self) -> None:
+        # 4. Estudiante recibe 403
         r_est = self.client.get("/pacientes/", headers=self.h_estudiante)
         self.assertEqual(r_est.status_code, 403)
+        self.assertEqual(self.client.get("/pacientes/1", headers=self.h_estudiante).status_code, 403)
 
-        # 6. Rol desconocido recibe 403
+        # Rol desconocido recibe 403
         r_desc = self.client.get("/pacientes/", headers=self.h_desconocido)
         self.assertEqual(r_desc.status_code, 403)
 
-    def test_07_a_09_no_se_consultan_columnas_inexistentes_en_sql(self) -> None:
+        # 5. Usuario rechazado no accede (401 en obtener_usuario_actual y 403 en login)
+        r_rech = self.client.get("/pacientes/", headers=self.h_esp_rechazado)
+        self.assertEqual(r_rech.status_code, 401)
+        r_rech_det = self.client.get("/pacientes/1", headers=self.h_esp_rechazado)
+        self.assertEqual(r_rech_det.status_code, 401)
+
+        # 6. Usuario pendiente no accede (401 en obtener_usuario_actual y 403 en login)
+        r_pend = self.client.get("/pacientes/", headers=self.h_esp_pendiente)
+        self.assertEqual(r_pend.status_code, 401)
+        r_pend_det = self.client.get("/pacientes/1", headers=self.h_esp_pendiente)
+        self.assertEqual(r_pend_det.status_code, 401)
+
+    def test_07_a_09_busqueda_por_nombre_dni_y_paginacion_para_especialista(self) -> None:
+        # 7. Búsqueda por nombre funciona para especialista sobre cualquier paciente institucional
+        r_nom = self.client.get("/pacientes/?buscar=Carlos", headers=self.h_esp_datos)
+        self.assertEqual(r_nom.status_code, 200)
+        self.assertEqual(len(r_nom.json()), 1)
+        self.assertEqual(r_nom.json()[0]["num_dni"], "44445555")
+        self.assertEqual(r_nom.json()[0]["id_usuario"], 6)
+
+        r_full = self.client.get("/pacientes/?buscar=Beatriz+Mendoza", headers=self.h_esp_datos)
+        self.assertEqual(r_full.status_code, 200)
+        self.assertEqual(len(r_full.json()), 1)
+        self.assertEqual(r_full.json()[0]["id_paciente"], 3)
+
+        # 8. Búsqueda por DNI funciona para especialista sobre cualquier paciente institucional
+        r_dni = self.client.get("/pacientes/?buscar=77778888", headers=self.h_esp_datos)
+        self.assertEqual(r_dni.status_code, 200)
+        self.assertEqual(len(r_dni.json()), 1)
+        self.assertEqual(r_dni.json()[0]["apellidos"], "Mendoza")
+
+        # 9. Paginación mantiene todos los pacientes disponibles
+        r_default = self.client.get("/pacientes/", headers=self.h_esp_otro)
+        self.assertEqual(r_default.status_code, 200)
+        self.assertEqual(len(r_default.json()), 3)
+
+        r_pag1 = self.client.get("/pacientes/?salto=0&limite=2", headers=self.h_esp_otro)
+        r_pag2 = self.client.get("/pacientes/?salto=2&limite=2", headers=self.h_esp_otro)
+        self.assertEqual(r_pag1.status_code, 200)
+        self.assertEqual(r_pag2.status_code, 200)
+        self.assertEqual(len(r_pag1.json()), 2)
+        self.assertEqual(len(r_pag2.json()), 1)
+        self.assertEqual(
+            [p["id_paciente"] for p in r_pag1.json() + r_pag2.json()],
+            [p["id_paciente"] for p in r_default.json()],
+        )
+
+    def test_10_a_12_post_guarda_id_usuario_creador_y_es_visible_para_otro_especialista(self) -> None:
+        nuevo = {
+            "nombres": "Diego",
+            "apellidos": "Salazar",
+            "num_dni": "88889999",
+            "sexo": "M",
+            "celular": "988899999",
+            "fecha_nacim": "1990-08-14",
+        }
+        # 10. POST guarda el id_usuario del especialista creador (id_usuario = 10)
+        r_post = self.client.post("/pacientes/", headers=self.h_esp_vacio, json=nuevo)
+        self.assertEqual(r_post.status_code, 201)
+        creado = r_post.json()
+        self.assertEqual(creado["id_usuario"], 10)
+
+        # 11. El paciente creado es visible para otro especialista aprobado (id_usuario = 8 y 9)
+        r_list_otro = self.client.get("/pacientes/", headers=self.h_esp_datos)
+        self.assertEqual(r_list_otro.status_code, 200)
+        self.assertEqual(len(r_list_otro.json()), 4)
+        pacs_por_dni = {p["num_dni"]: p for p in r_list_otro.json()}
+        self.assertIn("88889999", pacs_por_dni)
+        # 12. id_usuario permanece en la respuesta como información de auditoría
+        self.assertEqual(pacs_por_dni["88889999"]["id_usuario"], 10)
+
+    def test_13_get_detalle_permite_lectura_institucional(self) -> None:
+        # 13. GET /pacientes/{id_paciente} permite lectura institucional para admin y cualquier especialista aprobado
+        for headers in (self.h_admin, self.h_esp_datos, self.h_esp_otro, self.h_esp_vacio):
+            for id_pac, id_creador in ((1, 6), (2, 8), (3, 9)):
+                r_det = self.client.get(f"/pacientes/{id_pac}", headers=headers)
+                self.assertEqual(r_det.status_code, 200)
+                self.assertEqual(r_det.json()["id_paciente"], id_pac)
+                self.assertEqual(r_det.json()["id_usuario"], id_creador)
+
+        # Paciente inexistente devuelve 404
+        r_404 = self.client.get("/pacientes/999", headers=self.h_esp_datos)
+        self.assertEqual(r_404.status_code, 404)
+
+    def test_14_put_y_delete_conservan_politica_restringida_al_creador_y_admin(self) -> None:
+        # 14. PUT y DELETE conservan su política previa (restringidos al creador y admin)
+        # Especialista id_usuario=8 NO puede editar ni eliminar el paciente 3 (registrado por id_usuario=9)
+        r_put_ajeno = self.client.put(
+            "/pacientes/3",
+            headers=self.h_esp_datos,
+            json={"celular": "955566677"},
+        )
+        self.assertEqual(r_put_ajeno.status_code, 404)
+
+        r_del_ajeno = self.client.delete("/pacientes/3", headers=self.h_esp_datos)
+        self.assertEqual(r_del_ajeno.status_code, 404)
+
+        # Especialista creador (id_usuario=9) SÍ puede editar su propio paciente 3
+        r_put_propio = self.client.put(
+            "/pacientes/3",
+            headers=self.h_esp_otro,
+            json={"celular": "955566677"},
+        )
+        self.assertEqual(r_put_propio.status_code, 200)
+        self.assertEqual(r_put_propio.json()["celular"], "955566677")
+
+        # Administrador (id_usuario=1) SÍ puede editar y eliminar cualquier paciente (p. ej. paciente 1 de id_usuario=6)
+        r_put_admin = self.client.put(
+            "/pacientes/1",
+            headers=self.h_admin,
+            json={"celular": "966677788"},
+        )
+        self.assertEqual(r_put_admin.status_code, 200)
+        self.assertEqual(r_put_admin.json()["celular"], "966677788")
+
+        r_del_propio = self.client.delete("/pacientes/3", headers=self.h_esp_otro)
+        self.assertEqual(r_del_propio.status_code, 204)
+
+        r_del_admin = self.client.delete("/pacientes/1", headers=self.h_admin)
+        self.assertEqual(r_del_admin.status_code, 204)
+
+    def test_15_logs_diagnosticos_y_sql_no_contienen_datos_personales_ni_columnas_inexistentes(self) -> None:
         columnas_modelo = set(Paciente.__table__.columns.keys())
         for inexistente in ("estado", "activo", "id_especialista", "eliminado"):
             self.assertNotIn(inexistente, columnas_modelo)
@@ -239,12 +382,10 @@ class TestPacientesListadoPorRol(unittest.TestCase):
 
         event.listen(self.engine, "before_cursor_execute", capturar_sql)
         try:
-            self.assertEqual(self.client.get("/pacientes/", headers=self.h_admin).status_code, 200)
-            self.assertEqual(self.client.get("/pacientes/", headers=self.h_esp_datos).status_code, 200)
-            self.assertEqual(
-                self.client.get("/pacientes/?buscar=Alvarez", headers=self.h_admin).status_code,
-                200,
-            )
+            with self.assertLogs("app.routers.pacientes", level=logging.INFO) as captura:
+                self.assertEqual(self.client.get("/pacientes/", headers=self.h_admin).status_code, 200)
+                self.assertEqual(self.client.get("/pacientes/", headers=self.h_esp_datos).status_code, 200)
+                self.assertEqual(self.client.get("/pacientes/1", headers=self.h_esp_datos).status_code, 200)
         finally:
             event.remove(self.engine, "before_cursor_execute", capturar_sql)
 
@@ -256,59 +397,15 @@ class TestPacientesListadoPorRol(unittest.TestCase):
             self.assertNotIn("paciente.id_especialista", sql)
             self.assertNotIn("paciente.eliminado", sql)
 
-    def test_11_y_12_busqueda_por_nombre_y_por_dni(self) -> None:
-        # 11. Búsqueda por nombre y apellido
-        r_nom = self.client.get("/pacientes/?buscar=Carlos", headers=self.h_admin)
-        self.assertEqual(r_nom.status_code, 200)
-        self.assertEqual(len(r_nom.json()), 1)
-        self.assertEqual(r_nom.json()[0]["num_dni"], "44445555")
-
-        r_full = self.client.get("/pacientes/?buscar=Ana+Alvarez", headers=self.h_esp_datos)
-        self.assertEqual(r_full.status_code, 200)
-        self.assertEqual(len(r_full.json()), 1)
-        self.assertEqual(r_full.json()[0]["nombres"], "Ana")
-
-        # 12. Búsqueda por DNI
-        r_dni = self.client.get("/pacientes/?buscar=77778888", headers=self.h_admin)
-        self.assertEqual(r_dni.status_code, 200)
-        self.assertEqual(len(r_dni.json()), 1)
-        self.assertEqual(r_dni.json()[0]["apellidos"], "Mendoza")
-
-        # Búsqueda por DNI de otro especialista no devuelve datos a especialista ajeno
-        r_dni_ajeno = self.client.get("/pacientes/?buscar=77778888", headers=self.h_esp_datos)
-        self.assertEqual(r_dni_ajeno.status_code, 200)
-        self.assertEqual(r_dni_ajeno.json(), [])
-
-    def test_13_crear_paciente_con_usuario_actual_permite_verlo_despues(self) -> None:
-        nuevo = {
-            "nombres": "Diego",
-            "apellidos": "Salazar",
-            "num_dni": "88889999",
-            "sexo": "M",
-            "celular": "988899999",
-            "fecha_nacim": "1990-08-14",
-        }
-        r_post = self.client.post("/pacientes/", headers=self.h_esp_vacio, json=nuevo)
-        self.assertEqual(r_post.status_code, 201)
-        creado = r_post.json()
-        self.assertEqual(creado["id_usuario"], 10)
-
-        r_list = self.client.get("/pacientes/", headers=self.h_esp_vacio)
-        self.assertEqual(r_list.status_code, 200)
-        self.assertEqual(len(r_list.json()), 1)
-        self.assertEqual(r_list.json()[0]["id_paciente"], creado["id_paciente"])
-        self.assertEqual(r_list.json()[0]["num_dni"], "88889999")
-
-    def test_14_logs_diagnosticos_no_contienen_datos_personales(self) -> None:
-        with self.assertLogs("app.routers.pacientes", level=logging.INFO) as captura:
-            r_adm = self.client.get("/pacientes/", headers=self.h_admin)
-            self.assertEqual(r_adm.status_code, 200)
-
         texto_logs = "\n".join(captura.output)
+        self.assertIn("operacion=listar_pacientes", texto_logs)
+        self.assertIn("operacion=obtener_paciente", texto_logs)
         self.assertIn("rol=admin", texto_logs)
+        self.assertIn("rol=especialista", texto_logs)
         self.assertIn("id_usuario=1", texto_logs)
-        self.assertIn("tabla=paciente", texto_logs)
-        self.assertIn("total_antes_filtro=3", texto_logs)
+        self.assertIn("id_usuario=8", texto_logs)
+        self.assertIn("id_paciente=1", texto_logs)
+        self.assertIn("devueltos=3", texto_logs)
 
         for dato_sensible in (
             "Carlos",
@@ -325,16 +422,3 @@ class TestPacientesListadoPorRol(unittest.TestCase):
             "postgresql://",
         ):
             self.assertNotIn(dato_sensible, texto_logs)
-
-    def test_15_base_vacia_devuelve_lista_vacia(self) -> None:
-        with self.TestingSessionLocal() as db:
-            db.query(Paciente).delete()
-            db.commit()
-
-        r_adm = self.client.get("/pacientes/", headers=self.h_admin)
-        self.assertEqual(r_adm.status_code, 200)
-        self.assertEqual(r_adm.json(), [])
-
-        r_esp = self.client.get("/pacientes/", headers=self.h_esp_datos)
-        self.assertEqual(r_esp.status_code, 200)
-        self.assertEqual(r_esp.json(), [])
