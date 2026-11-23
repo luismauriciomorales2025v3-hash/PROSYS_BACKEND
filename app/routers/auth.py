@@ -87,13 +87,17 @@ def mi_cuenta(
         .filter(Especialista.id_usuario == usuario.id_usuario)
         .first()
     )
-    nombre_rol = usuario.roles[0].rol.nombre if usuario.roles else None
+    nombres_roles = [ur.rol.nombre for ur in usuario.roles if ur.rol and ur.rol.nombre]
+    nombre_rol = "admin" if any(ur.id_rol == 1 for ur in usuario.roles) else (
+        nombres_roles[0] if nombres_roles else None
+    )
 
     return CuentaResponse(
         id_usuario=usuario.id_usuario,
         email=usuario.email,
         estado=usuario.estado,
         rol=nombre_rol,
+        roles=nombres_roles,
         nombres=especialista.nombres if especialista else None,
         apellidos=especialista.apellidos if especialista else None,
     )
