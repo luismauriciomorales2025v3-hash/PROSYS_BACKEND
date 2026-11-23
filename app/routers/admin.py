@@ -1,6 +1,7 @@
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import exigir_admin
@@ -8,10 +9,13 @@ from app.core.security import cifrar_password
 from app.database import get_db
 from app.models.auditoria import Auditoria
 from app.models.especialista import Especialista
+from app.models.rol import Rol
 from app.models.usuario import Usuario
+from app.models.usuario_rol import UsuarioRol
 from app.schemas.admin import (
     AuditoriaResponse,
     CambiarEstadoRequest,
+    CrearEstudianteRequest,
     RestablecerPasswordRequest,
     UsuarioAdminResponse,
 )
@@ -55,6 +59,49 @@ def listar_usuarios(
     }
 
     return [_armar_respuesta(u, especialistas.get(u.id_usuario)) for u in usuarios]
+
+
+@router.post("/usuarios/estudiantes", response_model=UsuarioAdminResponse, status_code=201)
+def crear_estudiante(
+    datos: CrearEstudianteRequest,
+    admin: Usuario = Depends(exigir_admin),
+    db: Session = Depends(get_db),
+) -> UsuarioAdminResponse:
+    """El administrador crea una cuenta sin perfil de especialista ni datos clínicos."""
+    email = str(datos.email).lower()
+    if len(email) > 50:
+        raise HTTPException(status_code=422, detail="El correo supera los 50 caracteres")
+    if db.query(Usuario).filter(Usuario.email == email).first():
+        raise HTTPException(status_code=409, detail="Ese correo ya está registrado")
+
+    try:
+        rol = db.query(Rol).filter(Rol.nombre == "estudiante").first()
+        if rol is None:
+            siguiente_id = max(db.query(func.max(Rol.id_rol)).scalar() or 0, 2) + 1
+            rol = Rol(id_rol=siguiente_id, nombre="estudiante", descripcion="Acceso educativo sin registro clínico")
+            db.add(rol)
+            db.flush()
+
+        usuario = Usuario(
+            email=email,
+            password_hash=cifrar_password(datos.password_temporal),
+            estado="aprobado",
+        )
+        db.add(usuario)
+        db.flush()
+        db.add(UsuarioRol(id_usuario=usuario.id_usuario, id_rol=rol.id_rol))
+        db.add(Auditoria(
+            id_admin=admin.id_usuario,
+            id_usuario_afectado=usuario.id_usuario,
+            accion="crear_estudiante",
+        ))
+        db.commit()
+        db.refresh(usuario)
+    except Exception as error:
+        db.rollback()
+        raise HTTPException(status_code=500, detail="No se pudo crear la cuenta de estudiante") from error
+
+    return _armar_respuesta(usuario, None)
 
 
 @router.patch("/usuarios/{id_usuario}/estado", response_model=UsuarioAdminResponse)
