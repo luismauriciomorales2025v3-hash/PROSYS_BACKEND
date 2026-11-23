@@ -1,0 +1,35 @@
+{
+  "modelo_id": "tuberculosis_pulmonar",
+  "nombre": "Tuberculosis pulmonar (Sintético)",
+  "nombre_modelo": "modelo_tuberculosis_pulmonar_sintetico_v1",
+  "version": "1.0.0",
+  "regla_cie10": "A15-A16",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "etiquetas_administrativas": [
+    "EXPERIMENTAL EN MEJORA",
+    "Entrenamiento sintético",
+    "Sin validación clínica",
+    "Solo administrador",
+    "Simulación habilitada",
+    "No incluido en diagnóstico clínico"
+  ],
+  "fuente_datos": "Cohorte sintética independiente con dependencias probabilísticas y ruido estocástico (sin datos SUSALUD ni MIMIC).",
+  "reglas_generacion_principales": [
+    "Contacto estrecho e inmunosupresión modulan la susceptibilidad y presentación cavitaria/atípica.",
+    "Tos >2 semanas, pérdida de peso y sudoración nocturna aumentan probabilidad conjunta e impulsan estudio microbiológico.",
+    "Baciloscopia y GeneXpert incluyen NO_REALIZADA y sensibilidad menor en inmunosuprimidos/paucibacilares."
+  ],
+  "advertencia_obligatoria": "Modelo EXPERIMENTAL EN MEJORA entrenado con datos 100 % SINTÉTICOS. Sin validación clínica. Excluido de consultas, diagnóstico clínico, ranking y conclusión.",
+  "limitaciones": [
+    "Entrenado y evaluado exclusivamente sobre cohortes sintéticas generadas algorítmicamente (semilla 42).",
+    "Sus métricas miden consistencia probabilística frente a reglas generativas con ruido y no rendimiento hospitalario real.",
+    "No posee validación clínica prospectiva ni reemplaza al criterio médico.",
+    "Habilitado exclusivamente para exploración y simulación administrativa de solo lectura."
+  ]
+}

@@ -9,6 +9,7 @@ from app.schemas.epidemiologia import (
     SolicitudInferenciaEpidemiologica,
 )
 from app.services.inferencia_epidemiologica import (
+    ModuloEpidemiologicoRetiradoError,
     inferir_modelos_epidemiologicos,
     listar_modelos_epidemiologicos,
     obtener_detalle_modelo_epidemiologico,
@@ -16,36 +17,31 @@ from app.services.inferencia_epidemiologica import (
 
 router = APIRouter(
     prefix="/epidemiologia",
-    tags=["Epidemiología - Modelos SUSALUD"],
+    tags=["Epidemiología - Histórico No Operativo"],
 )
 
 
 @router.get(
     "/modelos",
     response_model=list[ModeloEpidemiologicoResumen],
-    summary="Listar los cuatro modelos epidemiológicos operativos aprobados",
+    summary="[HISTORICO_NO_OPERATIVO] Modelos SUSALUD retirados",
 )
 def listar_modelos_epidemiologia(
     usuario: Usuario = Depends(exigir_admin_o_especialista),
 ) -> list[ModeloEpidemiologicoResumen]:
     try:
         return [ModeloEpidemiologicoResumen(**item) for item in listar_modelos_epidemiologicos()]
-    except FileNotFoundError as error:
+    except ModuloEpidemiologicoRetiradoError as error:
         raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="No se encuentran disponibles los artefactos epidemiológicos requeridos.",
-        ) from error
-    except ValueError as error:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Error de validación estructural en un modelo epidemiológico.",
+            status_code=status.HTTP_410_GONE,
+            detail=str(error),
         ) from error
 
 
 @router.get(
     "/modelos/{modelo}",
     response_model=ModeloEpidemiologicoDetalle,
-    summary="Obtener detalle técnico de un modelo epidemiológico aprobado",
+    summary="[HISTORICO_NO_OPERATIVO] Detalle de modelos SUSALUD retirados",
 )
 def obtener_modelo_epidemiologia(
     modelo: str,
@@ -54,22 +50,17 @@ def obtener_modelo_epidemiologia(
     try:
         detalle = obtener_detalle_modelo_epidemiologico(modelo)
         return ModeloEpidemiologicoDetalle(**detalle)
-    except KeyError as error:
+    except ModuloEpidemiologicoRetiradoError as error:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"El modelo epidemiológico '{modelo}' no existe o no está habilitado.",
-        ) from error
-    except FileNotFoundError as error:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=f"Artefactos no disponibles para el modelo epidemiológico '{modelo}'.",
+            status_code=status.HTTP_410_GONE,
+            detail=str(error),
         ) from error
 
 
 @router.post(
     "/inferir",
     response_model=RespuestaInferenciaEpidemiologica,
-    summary="Calcular asociaciones epidemiológicas estimadas según edad, sexo y mes",
+    summary="[HISTORICO_NO_OPERATIVO] Inferencia SUSALUD retirada",
 )
 def inferir_epidemiologia(
     solicitud: SolicitudInferenciaEpidemiologica,
@@ -79,13 +70,8 @@ def inferir_epidemiologia(
     try:
         resultado = inferir_modelos_epidemiologicos(evidencias)
         return RespuestaInferenciaEpidemiologica(**resultado)
-    except FileNotFoundError as error:
+    except ModuloEpidemiologicoRetiradoError as error:
         raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Faltan artefactos requeridos para ejecutar la inferencia epidemiológica.",
-        ) from error
-    except ValueError as error:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_410_GONE,
             detail=str(error),
         ) from error

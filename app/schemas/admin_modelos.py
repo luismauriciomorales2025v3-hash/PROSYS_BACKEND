@@ -325,10 +325,7 @@ class DetalleCandidatoFase2Admin(CandidatoRankingFase2Admin):
 
 TipoModeloCatalogoAdmin = Literal[
     "clinico",
-    "epidemiologico",
-    "experimental",
-    "bloqueado",
-    "conceptual",
+    "sintetico_experimental",
 ]
 
 
@@ -340,6 +337,16 @@ class ResumenCatalogoModeloAdmin(BaseModel):
     nombre_modelo: str
     version: str
     estado: str
+    origen_datos: str | None = None
+    uso_clinico: bool = False
+    uso_clinico_validado: bool | None = None
+    ranking_clinico: bool = False
+    validacion_clinica: bool = False
+    metricas_sinteticas: bool = False
+    version_generador: str | None = None
+    cantidad_registros_sinteticos: int | None = None
+    banner_sintetico: str | None = None
+    etiquetas_administrativas: list[str] = Field(default_factory=list)
     objetivo: str
     nodos: int
     aristas: int
@@ -355,21 +362,6 @@ class ResumenCatalogoModeloAdmin(BaseModel):
     advertencias: list[str] = Field(default_factory=list)
 
 
-class DisenoConceptualAdmin(BaseModel):
-    motivo_bloqueo: str
-    pacientes_reales: int
-    regla_cie10: str
-    sin_pkl: bool = True
-    sin_cpd: bool = True
-    sin_simulador: bool = True
-    datos_sinteticos_generados: bool = False
-    variables_propuestas: list[dict[str, Any]] = Field(default_factory=list)
-    variables_clinicas_requeridas: list[str] = Field(default_factory=list)
-    estructura_conceptual: dict[str, Any] = Field(default_factory=dict)
-    contrato_simulacion_propuesto: dict[str, Any] = Field(default_factory=dict)
-    manifest: dict[str, Any] = Field(default_factory=dict)
-
-
 class DetalleCatalogoModeloAdmin(BaseModel):
     tipo_categoria: TipoModeloCatalogoAdmin
     clave: str
@@ -377,6 +369,16 @@ class DetalleCatalogoModeloAdmin(BaseModel):
     nombre_modelo: str
     version: str
     estado: str
+    origen_datos: str | None = None
+    uso_clinico: bool = False
+    uso_clinico_validado: bool | None = None
+    ranking_clinico: bool = False
+    validacion_clinica: bool = False
+    metricas_sinteticas: bool = False
+    version_generador: str | None = None
+    cantidad_registros_sinteticos: int | None = None
+    banner_sintetico: str | None = None
+    etiquetas_administrativas: list[str] = Field(default_factory=list)
     tipo_modelo: str
     estructura: str
     estimador: str | None = None
@@ -399,8 +401,7 @@ class DetalleCatalogoModeloAdmin(BaseModel):
     advertencias: list[str] = Field(default_factory=list)
     limitaciones: list[str] = Field(default_factory=list)
     detalle_clinico: DetalleEstructuraModeloAdmin | None = None
-    metricas_epidemiologicas: dict[str, Any] | None = None
-    diseno_conceptual: DisenoConceptualAdmin | None = None
+    metricas_sinteticas_detalle: dict[str, Any] | None = None
     nota_probabilistica: str
 
 

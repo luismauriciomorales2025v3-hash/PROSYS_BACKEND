@@ -1,0 +1,49 @@
+{
+  "modelo_id": "sdra",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 13,
+      "numero_aristas": 12,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0165577155,
+      "max_prob_cpd": 0.7927629234,
+      "roc_auc_validacion": 0.923188,
+      "pr_auc_validacion": 0.774246,
+      "brier_score_validacion": 0.115051,
+      "log_loss_validacion": 0.408372,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 13,
+      "numero_aristas": 23,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0004837929,
+      "max_prob_cpd": 0.9976390905,
+      "roc_auc_validacion": 0.948705,
+      "pr_auc_validacion": 0.843515,
+      "brier_score_validacion": 0.068821,
+      "log_loss_validacion": 0.22697,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 13,
+      "numero_aristas": 18,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0001218157,
+      "max_prob_cpd": 0.9470200436,
+      "roc_auc_validacion": 0.945612,
+      "pr_auc_validacion": 0.833519,
+      "brier_score_validacion": 0.073324,
+      "log_loss_validacion": 0.23921,
+      "notas": []
+    }
+  ]
+}
