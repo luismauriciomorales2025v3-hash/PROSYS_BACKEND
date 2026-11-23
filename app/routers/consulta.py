@@ -6,7 +6,7 @@ from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import obtener_usuario_actual
+from app.core.dependencies import exigir_admin_o_especialista
 from app.database import get_db
 from app.models.consulta import Consulta
 from app.models.detalle_consulta import DetalleConsulta
@@ -24,6 +24,26 @@ from app.schemas.consulta import (
     ConsultaHistorialListaResponse,
     EspecialistaResumenHistorial,
     PacienteResumenHistorial,
+)
+from app.services.preparacion_entrenamiento import CONFIGURACIONES_MODELOS
+
+
+_CLAVES_MODELOS_CLINICOS = set(CONFIGURACIONES_MODELOS.keys())
+_CAMPOS_EXPERIMENTALES_CONSULTA = (
+    "modelo_id",
+    "nombre",
+    "probabilidad",
+    "probabilidad_porcentaje",
+    "estado",
+    "evidencias_utilizadas",
+    "evidencias_faltantes",
+    "evidencias_descartadas",
+    "completitud_evidencias",
+    "completitud_porcentaje",
+    "nivel_completitud",
+    "resultado_interpretable",
+    "advertencias",
+    "explicacion_breve",
 )
 
 
@@ -61,9 +81,49 @@ def _buscar_o_crear_concepto(
     return concepto
 
 
+def _limpiar_resultado_clinico(raw: dict[str, Any] | None) -> dict[str, Any]:
+    fuente = dict(raw or {})
+    if isinstance(fuente.get("resultados_clinicos"), dict) and fuente["resultados_clinicos"]:
+        fuente = dict(fuente["resultados_clinicos"])
+    else:
+        fuente.pop("resultados_clinicos", None)
+        fuente.pop("resultados_experimentales", None)
+
+    ranking_bruto = fuente.get("ranking_probabilistico") or []
+    if isinstance(ranking_bruto, list):
+        fuente["ranking_probabilistico"] = [
+            item
+            for item in ranking_bruto
+            if isinstance(item, dict) and item.get("enfermedad") in _CLAVES_MODELOS_CLINICOS
+        ]
+
+    resultados_brutos = fuente.get("resultados")
+    if isinstance(resultados_brutos, dict):
+        fuente["resultados"] = {
+            k: v for k, v in resultados_brutos.items() if k in _CLAVES_MODELOS_CLINICOS
+        }
+        fuente["cantidad_modelos_evaluados"] = len(fuente["resultados"])
+    return fuente
+
+
+def _sanitizar_resultados_experimentales(items: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+    sanitizados: list[dict[str, Any]] = []
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        limpio = {k: item[k] for k in _CAMPOS_EXPERIMENTALES_CONSULTA if k in item}
+        if not limpio.get("modelo_id"):
+            continue
+        limpio.setdefault("estado", "EXPERIMENTAL_EN_MEJORA")
+        limpio["es_diagnostico_confirmado"] = False
+        sanitizados.append(limpio)
+    return sanitizados
+
+
 def _extraer_resumen_ranking(resultado_probabilistico: dict[str, Any]) -> tuple[str | None, float | None, str | None]:
-    ranking = resultado_probabilistico.get("ranking_probabilistico") or []
-    version_modelos = resultado_probabilistico.get("version")
+    limpio = _limpiar_resultado_clinico(resultado_probabilistico)
+    ranking = limpio.get("ranking_probabilistico") or []
+    version_modelos = limpio.get("version")
     if isinstance(ranking, list) and len(ranking) > 0 and isinstance(ranking[0], dict):
         condicion = ranking[0].get("enfermedad")
         prob_bruta = ranking[0].get("probabilidad_porcentaje")
@@ -80,7 +140,7 @@ def _extraer_resumen_ranking(resultado_probabilistico: dict[str, Any]) -> tuple[
 )
 def crear_consulta_completa(
     payload: ConsultaCompletaRequest,
-    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
     db: Session = Depends(get_db),
 ) -> ConsultaCompletaResponse:
     paciente = (
@@ -112,12 +172,32 @@ def crear_consulta_completa(
     if fecha_consulta.tzinfo is None:
         fecha_consulta = fecha_consulta.replace(tzinfo=timezone.utc)
 
-    condicion_ranking, prob_principal, version_modelos = _extraer_resumen_ranking(
-        payload.resultado_probabilistico
+    resultados_clinicos_limpios = _limpiar_resultado_clinico(
+        payload.resultados_clinicos or payload.resultado_probabilistico
     )
+    resultados_exp_sanitizados = _sanitizar_resultados_experimentales(
+        payload.resultados_experimentales
+    )
+
+    condicion_ranking, prob_principal, version_modelos = _extraer_resumen_ranking(
+        resultados_clinicos_limpios
+    )
+
+    resultado_persistido = {
+        **resultados_clinicos_limpios,
+        "resultados_clinicos": resultados_clinicos_limpios,
+        "resultados_experimentales": resultados_exp_sanitizados,
+    }
 
     datos_clinicos_serializados = payload.datos_consulta.model_dump(mode="json")
     conclusion = payload.conclusion_profesional
+    datos_clinicos_serializados["registro_uso_experimental"] = {
+        "consulto_resultados_experimentales": bool(conclusion.consulto_resultados_experimentales),
+        "utilizo_resultados_experimentales": bool(conclusion.utilizo_resultados_experimentales),
+        "modelos_experimentales_consultados": [
+            str(m).strip() for m in conclusion.modelos_experimentales_consultados if str(m).strip()
+        ],
+    }
 
     try:
         nueva_consulta = Consulta(
@@ -135,7 +215,7 @@ def crear_consulta_completa(
             probabilidad_principal=prob_principal,
             version_modelos=version_modelos,
             evidencias_modelo=dict(payload.evidencias_modelo),
-            resultado_probabilistico=dict(payload.resultado_probabilistico),
+            resultado_probabilistico=resultado_persistido,
             datos_clinicos=datos_clinicos_serializados,
         )
         db.add(nueva_consulta)
@@ -319,7 +399,7 @@ def listar_consultas_historial(
     busqueda: str | None = Query(default=None),
     salto: int = Query(default=0, ge=0),
     limite: int = Query(default=20, ge=1, le=100),
-    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
     db: Session = Depends(get_db),
 ) -> ConsultaHistorialListaResponse:
     consulta_base = (
@@ -374,7 +454,7 @@ def listar_consultas_historial(
 )
 def obtener_detalle_consulta(
     id_consulta: int,
-    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
     db: Session = Depends(get_db),
 ) -> ConsultaHistorialDetalleResponse:
     fila = (
@@ -445,6 +525,7 @@ def obtener_detalle_consulta(
             "medicacion": [],
         }
 
+    registro_exp = datos_clinicos.get("registro_uso_experimental") or {}
     conclusion_profesional = {
         "diagnostico_principal": consulta.diagnostico_principal,
         "diagnosticos_secundarios": list(consulta.diagnosticos_secundarios or []),
@@ -452,7 +533,25 @@ def obtener_detalle_consulta(
         "prioridad": consulta.prioridad,
         "observaciones": consulta.observaciones,
         "recomendaciones": consulta.recomendaciones,
+        "consulto_resultados_experimentales": bool(
+            registro_exp.get("consulto_resultados_experimentales", False)
+        ),
+        "utilizo_resultados_experimentales": bool(
+            registro_exp.get("utilizo_resultados_experimentales", False)
+        ),
+        "modelos_experimentales_consultados": list(
+            registro_exp.get("modelos_experimentales_consultados") or []
+        ),
     }
+
+    resultado_guardado = dict(consulta.resultado_probabilistico or {})
+    resultados_clinicos = _limpiar_resultado_clinico(resultado_guardado)
+    resultados_experimentales = _sanitizar_resultados_experimentales(
+        resultado_guardado.get("resultados_experimentales")
+        if isinstance(resultado_guardado.get("resultados_experimentales"), list)
+        else []
+    )
+    variables_ampliadas = dict(datos_clinicos.get("variables_ampliadas") or {})
 
     return ConsultaHistorialDetalleResponse(
         id_consulta=consulta.id_consulta,
@@ -476,7 +575,10 @@ def obtener_detalle_consulta(
         sintomas=sintomas,
         enfermedades=enfermedades,
         evidencias_modelo=dict(consulta.evidencias_modelo or {}),
-        resultado_probabilistico=dict(consulta.resultado_probabilistico or {}),
+        resultado_probabilistico=resultados_clinicos,
+        resultados_clinicos=resultados_clinicos,
+        resultados_experimentales=resultados_experimentales,
+        variables_ampliadas=variables_ampliadas,
         conclusion_profesional=conclusion_profesional,
         version_modelos=consulta.version_modelos,
     )

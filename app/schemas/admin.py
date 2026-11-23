@@ -1,7 +1,19 @@
 from datetime import datetime
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator
+
+
+class CrearEstudianteRequest(BaseModel):
+    email: EmailStr
+    password_temporal: str = Field(min_length=8)
+
+    @field_validator("password_temporal")
+    @classmethod
+    def validar_password(cls, valor: str) -> str:
+        if len(valor.encode("utf-8")) > 72:
+            raise ValueError("La contraseña es demasiado larga (máximo 72 bytes)")
+        return valor
 
 
 class UsuarioAdminResponse(BaseModel):

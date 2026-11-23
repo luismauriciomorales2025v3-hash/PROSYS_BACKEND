@@ -1,0 +1,371 @@
+{
+  "modelo_id": "covid_19",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_covid_19",
+    "nombre_legible": "COVID-19 (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para COVID-19.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "contacto_covid_cat",
+      "vacunacion_covid_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.78,
+      "1": 0.22
+    },
+    "fuente_conceptual": "CIE-10 U07.1 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fiebre_cat",
+      "nombre_legible": "Fiebre",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Fiebre referida u objetivada.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.5,
+        "SI": 0.5
+      },
+      "fuente_conceptual": "Signo/síntoma febril respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tos_cat",
+      "nombre_legible": "Tos",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Presencia de tos al momento de la evaluación.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.42,
+        "SI": 0.58
+      },
+      "fuente_conceptual": "Semiología respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "disnea_cat",
+      "nombre_legible": "Disnea",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dificultad respiratoria referida.",
+      "estados": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.48,
+        "LEVE": 0.28,
+        "MODERADA_SEVERA": 0.24
+      },
+      "fuente_conceptual": "Escala clínica funcional respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fatiga_cat",
+      "nombre_legible": "Fatiga / malestar general",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Astenia o decaimiento físico.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.44,
+        "SI": 0.56
+      },
+      "fuente_conceptual": "Síntoma sistémico viral",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "mialgias_cat",
+      "nombre_legible": "Mialgias",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor muscular generalizado.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.54,
+        "SI": 0.46
+      },
+      "fuente_conceptual": "Cuadro viral sistémico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "perdida_olfato_gusto_cat",
+      "nombre_legible": "Anosmia o disgeusia",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Pérdida o alteración reciente del olfato o gusto.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_covid_19"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Cribado clínico COVID-19",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "rr_cat",
+      "nombre_legible": "Frecuencia respiratoria",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Respiraciones por minuto agrupadas.",
+      "estados": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "unidad": "rpm (categoría)",
+      "valores_permitidos": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<12": 0.06,
+        "12-20": 0.48,
+        "21-24": 0.24,
+        "25-29": 0.14,
+        ">=30": 0.08
+      },
+      "fuente_conceptual": "Signos vitales en triaje",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "contacto_covid_cat",
+      "nombre_legible": "Contacto estrecho COVID-19",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición reciente a caso confirmado o sospechoso de SARS-CoV-2.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Vigilancia epidemiológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "prueba_covid_cat",
+      "nombre_legible": "Prueba diagnóstica COVID-19",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Antígeno o RT-PCR para SARS-CoV-2.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_covid_19",
+        "contacto_covid_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.5,
+        "NEGATIVA": 0.34,
+        "POSITIVA": 0.16
+      },
+      "fuente_conceptual": "Laboratorio microbiológico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "vacunacion_covid_cat",
+      "nombre_legible": "Estado de vacunación COVID-19",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Esquema de inmunización reportado.",
+      "estados": [
+        "NO_VACUNADO",
+        "INCOMPLETO",
+        "COMPLETO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_VACUNADO",
+        "INCOMPLETO",
+        "COMPLETO"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO_VACUNADO": 0.24,
+        "INCOMPLETO": 0.26,
+        "COMPLETO": 0.5
+      },
+      "fuente_conceptual": "Registro de inmunización",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 12
+}

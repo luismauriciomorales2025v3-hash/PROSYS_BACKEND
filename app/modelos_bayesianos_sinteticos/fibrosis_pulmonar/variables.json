@@ -1,0 +1,348 @@
+{
+  "modelo_id": "fibrosis_pulmonar",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_fibrosis_pulmonar",
+    "nombre_legible": "Fibrosis pulmonar (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para fibrosis pulmonar.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "exposicion_ocupacional_cat",
+      "antecedente_autoinmune_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.84,
+      "1": 0.16
+    },
+    "fuente_conceptual": "CIE-10 J84.1 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "disnea_cronica_cat",
+      "nombre_legible": "Disnea progresiva crónica",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Disnea de esfuerzo de evolución crónica.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.56,
+        "SI": 0.44
+      },
+      "fuente_conceptual": "Neumología intersticial",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tos_seca_cat",
+      "nombre_legible": "Tos seca no productiva",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Tos irritativa sin expectoración significativa.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.48,
+        "SI": 0.52
+      },
+      "fuente_conceptual": "Semiología respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "crepitantes_cat",
+      "nombre_legible": "Crepitantes pulmonares",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Hallazgo auscultatorio pulmonar.",
+      "estados": [
+        "NO",
+        "BASALES",
+        "DIFUSOS"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "BASALES",
+        "DIFUSOS"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.6,
+        "BASALES": 0.24,
+        "DIFUSOS": 0.16
+      },
+      "fuente_conceptual": "Auscultación pulmonar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "hipocratismo_digital_cat",
+      "nombre_legible": "Acropaquias / hipocratismo digital",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Engrosamiento de falanges distales por hipoxemia crónica.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.85,
+        "SI": 0.15
+      },
+      "fuente_conceptual": "Examen físico neumológico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "exposicion_ocupacional_cat",
+      "nombre_legible": "Exposición ocupacional inhalatoria",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición crónica a sílice, asbesto, humos o polvos minerales/orgánicos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Anamnesis ocupacional neumológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "patron_espirometrico_cat",
+      "nombre_legible": "Patrón espirométrico",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen funcional",
+      "descripcion": "Clasificación ventilatoria funcional en espirometría.",
+      "estados": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "OBSTRUCTIVO",
+        "RESTRICTIVO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "OBSTRUCTIVO",
+        "RESTRICTIVO"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "capacidad_vital_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.44,
+        "NORMAL": 0.24,
+        "OBSTRUCTIVO": 0.12,
+        "RESTRICTIVO": 0.2
+      },
+      "fuente_conceptual": "Pruebas de función pulmonar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "capacidad_vital_cat",
+      "nombre_legible": "Capacidad vital forzada (CVF)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen funcional",
+      "descripcion": "Porcentaje del predicho de CVF.",
+      "estados": [
+        "NO_REALIZADA",
+        ">=80",
+        "50-79",
+        "<50"
+      ],
+      "unidad": "% predicho (categoría)",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        ">=80",
+        "50-79",
+        "<50"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.45,
+        ">=80": 0.25,
+        "50-79": 0.2,
+        "<50": 0.1
+      },
+      "fuente_conceptual": "Espirometría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tcar_cat",
+      "nombre_legible": "TCAR de tórax (alta resolución)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Hallazgo tomográfico intersticial (panalización/reticulación).",
+      "estados": [
+        "NO_REALIZADA",
+        "SIN_FIBROSIS",
+        "INDETERMINADO",
+        "FIBROSIS_TIPICA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "SIN_FIBROSIS",
+        "INDETERMINADO",
+        "FIBROSIS_TIPICA"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "disnea_cronica_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.5,
+        "SIN_FIBROSIS": 0.26,
+        "INDETERMINADO": 0.11,
+        "FIBROSIS_TIPICA": 0.13
+      },
+      "fuente_conceptual": "Consenso ATS/ERS EPI",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "antecedente_autoinmune_cat",
+      "nombre_legible": "Enfermedad autoinmune / tejido conectivo",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Artritis reumatoide, esclerodermia u otras conectivopatías.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Antecedentes reumatológicos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 11
+}

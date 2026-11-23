@@ -1,0 +1,148 @@
+{
+  "modelo_id": "cancer_pulmon",
+  "nombre_modelo": "modelo_cancer_pulmon_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:38.186603+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_cancer_pulmon_v1.csv.gz",
+  "dataset_sha256": "9973d663e372f3d847b76e1e0e3d7e136ec22313f0ee81acbc33b70e0557b550",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 2388,
+    "n_val": 3000,
+    "pos_val": 512,
+    "n_test": 3000,
+    "pos_test": 511,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "paquetes_anio_cat"
+    ],
+    [
+      "grupo_edad",
+      "antecedente_cancer_cat"
+    ],
+    [
+      "grupo_edad",
+      "disnea_cat"
+    ],
+    [
+      "paquetes_anio_cat",
+      "tabaquismo_cat"
+    ],
+    [
+      "paquetes_anio_cat",
+      "imagen_pulmon_cat"
+    ],
+    [
+      "disnea_cat",
+      "perdida_peso_cat"
+    ],
+    [
+      "tabaquismo_cat",
+      "sexo_cat"
+    ],
+    [
+      "tabaquismo_cat",
+      "tos_persistente_cat"
+    ],
+    [
+      "imagen_pulmon_cat",
+      "hemoptisis_cat"
+    ],
+    [
+      "sexo_cat",
+      "exposicion_ocupacional_cat"
+    ],
+    [
+      "tos_persistente_cat",
+      "dolor_toracico_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "grupo_edad"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "sexo_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "tabaquismo_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "paquetes_anio_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "tos_persistente_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "hemoptisis_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "perdida_peso_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "dolor_toracico_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "disnea_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "imagen_pulmon_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "antecedente_cancer_cat"
+    ],
+    [
+      "dx_cancer_pulmon",
+      "exposicion_ocupacional_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0077067278,
+    "max_prob_cpd": 0.9673075968,
+    "numero_nodos": 13,
+    "numero_aristas": 23,
+    "numero_cpds": 13,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_cancer_pulmon_sintetico_v1.pkl",
+  "sha256_pkl": "c64a98a9116cf56689ed2ffe393a108dbbb09233c2250c72865f97a5fcb2c558"
+}

@@ -1,0 +1,35 @@
+{
+  "modelo_id": "laringitis_aguda",
+  "nombre": "Laringitis aguda (Sintético)",
+  "nombre_modelo": "modelo_laringitis_aguda_sintetico_v1",
+  "version": "1.0.0",
+  "regla_cie10": "J04.0",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "etiquetas_administrativas": [
+    "EXPERIMENTAL EN MEJORA",
+    "Entrenamiento sintético",
+    "Sin validación clínica",
+    "Solo administrador",
+    "Simulación habilitada",
+    "No incluido en diagnóstico clínico"
+  ],
+  "fuente_datos": "Cohorte sintética independiente con dependencias probabilísticas y ruido estocástico (sin datos SUSALUD ni MIMIC).",
+  "reglas_generacion_principales": [
+    "Edad pediátrica y adulto joven modulan estridor (mayor en 0-17) y disfonía.",
+    "Infección respiratoria previa reciente aumenta disfonía, odinofagia y tos seca en positivos y faringitis imitadoras.",
+    "Fiebre gobierna temperatura_cat sin determinismo perfecto."
+  ],
+  "advertencia_obligatoria": "Modelo EXPERIMENTAL EN MEJORA entrenado con datos 100 % SINTÉTICOS. Sin validación clínica. Excluido de consultas, diagnóstico clínico, ranking y conclusión.",
+  "limitaciones": [
+    "Entrenado y evaluado exclusivamente sobre cohortes sintéticas generadas algorítmicamente (semilla 42).",
+    "Sus métricas miden consistencia probabilística frente a reglas generativas con ruido y no rendimiento hospitalario real.",
+    "No posee validación clínica prospectiva ni reemplaza al criterio médico.",
+    "Habilitado exclusivamente para exploración y simulación administrativa de solo lectura."
+  ]
+}

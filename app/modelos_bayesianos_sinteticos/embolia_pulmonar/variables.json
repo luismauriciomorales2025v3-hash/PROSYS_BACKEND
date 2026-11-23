@@ -1,0 +1,429 @@
+{
+  "modelo_id": "embolia_pulmonar",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_embolia_pulmonar",
+    "nombre_legible": "Embolia pulmonar (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para embolia pulmonar.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "inmovilizacion_cat",
+      "cirugia_reciente_cat",
+      "cancer_activo_cat",
+      "antecedente_tromboembolico_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.84,
+      "1": 0.16
+    },
+    "fuente_conceptual": "CIE-10 I26 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "disnea_subita_cat",
+      "nombre_legible": "Disnea de inicio súbito",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dificultad respiratoria de instauración aguda/brusca.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.64,
+        "SI": 0.36
+      },
+      "fuente_conceptual": "Evaluación de TEP agudo",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "dolor_pleuritico_cat",
+      "nombre_legible": "Dolor pleurítico",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor torácico punzante que empeora con la inspiración o tos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.68,
+        "SI": 0.32
+      },
+      "fuente_conceptual": "Semiología pleural",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fc_cat",
+      "nombre_legible": "Frecuencia cardíaca",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Latidos por minuto categorizados.",
+      "estados": [
+        "<50",
+        "50-100",
+        "101-120",
+        ">120"
+      ],
+      "unidad": "lpm (categoría)",
+      "valores_permitidos": [
+        "<50",
+        "50-100",
+        "101-120",
+        ">120"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<50": 0.07,
+        "50-100": 0.58,
+        "101-120": 0.23,
+        ">120": 0.12
+      },
+      "fuente_conceptual": "Signos vitales cardiovasculares",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "hemoptisis_cat",
+      "nombre_legible": "Hemoptisis",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Expectoración con sangre o estrías hemáticas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Signo de alarma respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "signos_tvp_cat",
+      "nombre_legible": "Signos de trombosis venosa profunda",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Edema asimétrico o dolor en pantorrilla/muslo.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "inmovilizacion_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.8,
+        "SI": 0.2
+      },
+      "fuente_conceptual": "Exploración vascular periférica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "inmovilizacion_cat",
+      "nombre_legible": "Inmovilización >=3 días",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Reposo en cama prolongado o viaje de larga duración reciente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "cirugia_reciente_cat",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.76,
+        "SI": 0.24
+      },
+      "fuente_conceptual": "Factores de riesgo tromboembólico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "cirugia_reciente_cat",
+      "nombre_legible": "Cirugía mayor en las últimas 4 semanas",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Intervención quirúrgica reciente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Criterios de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "cancer_activo_cat",
+      "nombre_legible": "Neoplasia maligna activa",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Cáncer activo o en tratamiento en los últimos 6 meses.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.86,
+        "SI": 0.14
+      },
+      "fuente_conceptual": "Criterios de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "antecedente_tromboembolico_cat",
+      "nombre_legible": "TVP o TEP previo",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Antecedente personal de enfermedad tromboembólica venosa.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.88,
+        "SI": 0.12
+      },
+      "fuente_conceptual": "Criterios de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "wells_cat",
+      "nombre_legible": "Puntuación clínica de Wells (TEP)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Escala clínica",
+      "descripcion": "Probabilidad clínica pretest para tromboembolia pulmonar.",
+      "estados": [
+        "BAJA",
+        "MODERADA",
+        "ALTA"
+      ],
+      "unidad": "nivel de riesgo",
+      "valores_permitidos": [
+        "BAJA",
+        "MODERADA",
+        "ALTA"
+      ],
+      "dependencias": [
+        "signos_tvp_cat",
+        "inmovilizacion_cat",
+        "cirugia_reciente_cat",
+        "cancer_activo_cat",
+        "antecedente_tromboembolico_cat",
+        "fc_cat",
+        "hemoptisis_cat"
+      ],
+      "prevalencia_sintetica": {
+        "BAJA": 0.52,
+        "MODERADA": 0.32,
+        "ALTA": 0.16
+      },
+      "fuente_conceptual": "Escala de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "dimero_d_cat",
+      "nombre_legible": "Dímero D",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Laboratorio",
+      "descripcion": "Nivel cualitativo de dímero D ajustado por sospecha clínica.",
+      "estados": [
+        "NO_REALIZADO",
+        "NORMAL",
+        "ELEVADO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_REALIZADO",
+        "NORMAL",
+        "ELEVADO"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "wells_cat",
+        "cancer_activo_cat",
+        "cirugia_reciente_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADO": 0.35,
+        "NORMAL": 0.34,
+        "ELEVADO": 0.31
+      },
+      "fuente_conceptual": "Laboratorio hemostático",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "angiotomografia_cat",
+      "nombre_legible": "Angiotomografía pulmonar (AngioTC)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Estudio vascular pulmonar para defectos de repleción.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "dimero_d_cat",
+        "wells_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.58,
+        "NEGATIVA": 0.29,
+        "POSITIVA": 0.13
+      },
+      "fuente_conceptual": "Imagenología vascular pulmonar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 14
+}

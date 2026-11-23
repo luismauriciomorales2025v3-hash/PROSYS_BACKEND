@@ -1,0 +1,49 @@
+{
+  "modelo_id": "bronquitis_aguda",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 13,
+      "numero_aristas": 12,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.027223055,
+      "max_prob_cpd": 0.8224318089,
+      "roc_auc_validacion": 0.851124,
+      "pr_auc_validacion": 0.665337,
+      "brier_score_validacion": 0.15703,
+      "log_loss_validacion": 0.507025,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 13,
+      "numero_aristas": 23,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0207936563,
+      "max_prob_cpd": 0.9792063437,
+      "roc_auc_validacion": 0.863804,
+      "pr_auc_validacion": 0.685214,
+      "brier_score_validacion": 0.128396,
+      "log_loss_validacion": 0.39493,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 13,
+      "numero_aristas": 19,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0116492949,
+      "max_prob_cpd": 0.932829555,
+      "roc_auc_validacion": 0.863656,
+      "pr_auc_validacion": 0.684006,
+      "brier_score_validacion": 0.128652,
+      "log_loss_validacion": 0.395991,
+      "notas": []
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import obtener_usuario_actual
+from app.core.dependencies import exigir_admin_o_especialista
 from app.database import get_db
 from app.models.consulta import Consulta
 from app.models.paciente import Paciente
@@ -68,7 +68,7 @@ def obtener_paciente_del_usuario(
 def crear_paciente(
     datos: PacienteCreate,
     usuario_actual: Usuario = Depends(
-        obtener_usuario_actual
+        exigir_admin_o_especialista
     ),
     db: Session = Depends(get_db),
 ) -> PacienteResponse:
@@ -188,7 +188,7 @@ def listar_pacientes(
         le=500,
     ),
     usuario_actual: Usuario = Depends(
-        obtener_usuario_actual
+        exigir_admin_o_especialista
     ),
     db: Session = Depends(get_db),
 ) -> list[PacienteResponse]:
@@ -229,7 +229,7 @@ def listar_pacientes(
 def obtener_paciente(
     id_paciente: int,
     usuario_actual: Usuario = Depends(
-        obtener_usuario_actual
+        exigir_admin_o_especialista
     ),
     db: Session = Depends(get_db),
 ) -> PacienteResponse:
@@ -252,7 +252,7 @@ def actualizar_paciente(
     id_paciente: int,
     datos: PacienteUpdate,
     usuario_actual: Usuario = Depends(
-        obtener_usuario_actual
+        exigir_admin_o_especialista
     ),
     db: Session = Depends(get_db),
 ) -> Paciente:
@@ -340,7 +340,7 @@ def actualizar_paciente(
 def eliminar_paciente(
     id_paciente: int,
     usuario_actual: Usuario = Depends(
-        obtener_usuario_actual
+        exigir_admin_o_especialista
     ),
     db: Session = Depends(get_db),
 ) -> None:

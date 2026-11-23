@@ -1,0 +1,49 @@
+{
+  "modelo_id": "covid_19",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 13,
+      "numero_aristas": 12,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0261023448,
+      "max_prob_cpd": 0.901053176,
+      "roc_auc_validacion": 0.925147,
+      "pr_auc_validacion": 0.833191,
+      "brier_score_validacion": 0.088499,
+      "log_loss_validacion": 0.290218,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 13,
+      "numero_aristas": 23,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0162533384,
+      "max_prob_cpd": 0.9094363916,
+      "roc_auc_validacion": 0.930761,
+      "pr_auc_validacion": 0.84433,
+      "brier_score_validacion": 0.082898,
+      "log_loss_validacion": 0.273296,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 13,
+      "numero_aristas": 15,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0162533384,
+      "max_prob_cpd": 0.901053176,
+      "roc_auc_validacion": 0.9298,
+      "pr_auc_validacion": 0.842291,
+      "brier_score_validacion": 0.084071,
+      "log_loss_validacion": 0.276106,
+      "notas": []
+    }
+  ]
+}

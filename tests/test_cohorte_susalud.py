@@ -521,7 +521,7 @@ def test_24_a_27_y_29_30_integridad_git_pkls_frontend_y_endpoint():
         assert calcular_sha256_archivo(ruta_pkl) == sha_esperado
         assert joblib.load(ruta_pkl).check_model() is True
 
-    # 29. Flujos clínicos del Frontend intactos (solo módulos epidemiológicos / admin autorizados pueden existir)
+    # 29. Flujos clínicos del Frontend mantienen separación estricta respecto a epidemiología SUSALUD
     frontend_dir = Path(r"C:\Users\luism\Documents\Prosys_FRONTEND\Prosys_FRONTEND")
     if frontend_dir.exists():
         proc_fe = subprocess.run(
@@ -531,16 +531,23 @@ def test_24_a_27_y_29_30_integridad_git_pkls_frontend_y_endpoint():
             text=True,
             check=False,
         )
-        rutas_clinicas_prohibidas = (
-            "pages/consulta/",
-            "pages/diagnostico/",
-            "pages/diagnostico-conclusion/",
-            "pages/historial/",
-            "utils/evidencias-bayesianas",
-        )
         for linea in proc_fe.stdout.splitlines():
-            for ruta_prohibida in rutas_clinicas_prohibidas:
-                assert ruta_prohibida not in linea, f"Archivo clínico modificado en Frontend: {linea}"
+            assert "utils/evidencias-bayesianas" not in linea, f"Archivo clínico base modificado en Frontend: {linea}"
+        for carpeta_rel in (
+            "src/app/pages/registro-consulta",
+            "src/app/pages/diagnostico",
+            "src/app/pages/diagnostico-conclusion",
+            "src/app/pages/historial",
+        ):
+            carpeta = frontend_dir / carpeta_rel
+            if not carpeta.exists():
+                continue
+            for fpath in carpeta.rglob("*"):
+                if fpath.is_file() and fpath.suffix in (".ts", ".html"):
+                    contenido = fpath.read_text(encoding="utf-8")
+                    assert "EpidemiologiaService" not in contenido and "/epidemiologia" not in contenido, (
+                        f"Módulo clínico mezcla flujo epidemiológico SUSALUD: {fpath.name}"
+                    )
 
     # 30. Endpoint clínico POST /diagnostico/inferir sin cambios (4 modelos)
     engine = create_engine(

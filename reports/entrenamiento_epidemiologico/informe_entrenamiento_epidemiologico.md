@@ -1,3 +1,5 @@
+> **ESTADO: HISTORICO_NO_OPERATIVO** — Informe histórico de entrenamiento epidemiológico SUSALUD 2025. Las versiones anteriores de modelos epidemiológicos y experimentales fueron retiradas y reemplazadas por los 12 modelos sintéticos EXPERIMENTAL_EN_MEJORA.
+
 # Informe de Entrenamiento y Evaluación Epidemiológica SUSALUD 2025
 
 - **Fecha UTC:** 2026-11-22T19:12:25.407206+00:00

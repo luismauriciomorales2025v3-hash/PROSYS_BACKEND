@@ -17,12 +17,12 @@ from app.services.entrenamiento_epidemiologico import (
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Construye el parser CLI para entrenamiento y evaluación epidemiológica SUSALUD."""
+    """[HISTORICO_NO_OPERATIVO] Parser histórico para entrenamiento SUSALUD (reemplazado por modelos sintéticos)."""
     parser = argparse.ArgumentParser(
         prog="python -m app.models.train_susalud_epidemiological_models",
         description=(
-            "Materializa partición 70/15/15 por paciente y entrena/evalúa los modelos "
-            "bayesianos epidemiológicos SUSALUD 2025 desacoplados de los 4 modelos clínicos v1."
+            "[HISTORICO_NO_OPERATIVO] Entrenamiento y evaluación epidemiológica SUSALUD 2025; "
+            "los artefactos operativos fueron reemplazados por los 12 modelos sintéticos EXPERIMENTAL_EN_MEJORA."
         ),
     )
     parser.add_argument(

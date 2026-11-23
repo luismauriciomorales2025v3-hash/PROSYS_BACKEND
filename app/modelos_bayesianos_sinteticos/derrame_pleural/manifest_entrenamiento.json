@@ -1,0 +1,116 @@
+{
+  "modelo_id": "derrame_pleural",
+  "nombre_modelo": "modelo_derrame_pleural_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:46.977909+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_derrame_pleural_v1.csv.gz",
+  "dataset_sha256": "77cdfea720317ca7ddd21901874823eec5836558c6e17c9fa5d7fa40ca5f316b",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 2792,
+    "n_val": 3000,
+    "pos_val": 598,
+    "n_test": 3000,
+    "pos_test": 598,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "estructura_restringida",
+  "aristas": [
+    [
+      "dx_derrame_pleural",
+      "disnea_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "dolor_pleuritico_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "tos_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "matidez_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "disminucion_murmullo_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "spo2_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "radiografia_derrame_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "ecografia_pleural_cat"
+    ],
+    [
+      "dx_derrame_pleural",
+      "liquido_pleural_cat"
+    ],
+    [
+      "matidez_cat",
+      "disminucion_murmullo_cat"
+    ],
+    [
+      "spo2_cat",
+      "disnea_cat"
+    ],
+    [
+      "radiografia_derrame_cat",
+      "ecografia_pleural_cat"
+    ],
+    [
+      "grupo_edad",
+      "dx_derrame_pleural"
+    ],
+    [
+      "antecedente_cardiaco_cat",
+      "dx_derrame_pleural"
+    ],
+    [
+      "antecedente_cardiaco_cat",
+      "liquido_pleural_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0254138986,
+    "max_prob_cpd": 0.8825285787,
+    "numero_nodos": 12,
+    "numero_aristas": 15,
+    "numero_cpds": 12,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_derrame_pleural_sintetico_v1.pkl",
+  "sha256_pkl": "9cec31a9e1dd68edb5b47094e5991e24aff9b0beb519456ee99ff551450b16a8"
+}
