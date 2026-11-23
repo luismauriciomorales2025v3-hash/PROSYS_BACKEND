@@ -11,6 +11,7 @@ class Auditoria(Base):
     id_auditoria = Column(Integer, primary_key=True)
     fecha = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     accion = Column(String(20), nullable=False)
+    detalle = Column(String(255), nullable=True)
 
     # Llaves foráneas
     id_admin = Column(Integer, ForeignKey("usuario.id_usuario"), nullable=False)

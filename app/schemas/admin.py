@@ -21,6 +21,7 @@ class UsuarioAdminResponse(BaseModel):
     email: Optional[str] = None
     estado: str
     rol: Optional[str] = None
+    roles: list[str] = Field(default_factory=list)
     nombres: Optional[str] = None
     apellidos: Optional[str] = None
     num_dni: Optional[str] = None
@@ -33,10 +34,16 @@ class CambiarEstadoRequest(BaseModel):
     estado: Literal["aprobado", "rechazado"]
 
 
+class CambiarRolRequest(BaseModel):
+    rol: Literal["admin", "especialista"]
+    accion: Literal["agregar", "quitar"]
+
+
 class AuditoriaResponse(BaseModel):
     id_auditoria: int
     fecha: datetime
     accion: str
+    detalle: Optional[str] = None
     admin_email: Optional[str] = None
     afectado_email: Optional[str] = None
     afectado_nombre: Optional[str] = None

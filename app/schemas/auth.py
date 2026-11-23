@@ -49,6 +49,7 @@ class CuentaResponse(BaseModel):
     email: Optional[str] = None
     estado: str
     rol: Optional[str] = None
+    roles: list[str] = Field(default_factory=list)
     nombres: Optional[str] = None
     apellidos: Optional[str] = None
 

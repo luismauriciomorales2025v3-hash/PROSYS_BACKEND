@@ -2,6 +2,30 @@
 
 Backend desarrollado con **FastAPI**, **SQLAlchemy**, **Pydantic**, **pgmpy** y **scikit-learn** para el sistema experto respiratorio **ProSys**.
 
+## Administración de usuarios, roles y auditoría
+
+El registro público crea cuentas de especialista en estado `pendiente`. Un administrador aprobado decide si la solicitud se aprueba o se rechaza. Los cambios de rol son una acción separada y solo se permiten sobre cuentas aprobadas.
+
+### Asignar o retirar un rol
+
+`PATCH /admin/usuarios/{id_usuario}/roles` acepta uno de estos cuerpos:
+
+```json
+{"rol": "admin", "accion": "agregar"}
+```
+
+```json
+{"rol": "admin", "accion": "quitar"}
+```
+
+El rol `especialista` también se puede agregar o quitar con el mismo endpoint. Solo otro administrador puede hacer el cambio; cada cuenta debe conservar al menos un rol y el sistema debe conservar al menos un administrador aprobado. La respuesta incluye `rol` (rol principal, con `admin` prioritario) y `roles` (lista completa).
+
+Antes de desplegar esta versión, ejecutar manualmente `migrations/002_auditoria_roles_administrativos.sql` en Supabase SQL Editor. La migración agrega `auditoria.detalle` sin eliminar datos existentes.
+
+### Consultar auditoría con filtros y paginación
+
+`GET /admin/auditoria` conserva el formato de lista actual y admite `limite` (1–200), `salto`, `accion`, `usuario_id`, `desde` y `hasta` (fechas ISO 8601). `usuario_id` busca coincidencias como administrador actor o como usuario afectado. Las acciones incluyen `aprobado`, `rechazado`, `cambio_rol` y `password_reset`; `detalle` registra el antes y después de estados/roles, nunca contraseñas.
+
 ## Modelos Bayesianos Existentes (No Modificados en Fase 1)
 
 Ubicados en `app/modelos_bayesianos/`:
