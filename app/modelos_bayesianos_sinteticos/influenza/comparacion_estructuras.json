@@ -1,0 +1,49 @@
+{
+  "modelo_id": "influenza",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 13,
+      "numero_aristas": 12,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.036322665,
+      "max_prob_cpd": 0.7622795821,
+      "roc_auc_validacion": 0.902164,
+      "pr_auc_validacion": 0.776683,
+      "brier_score_validacion": 0.105557,
+      "log_loss_validacion": 0.340156,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 13,
+      "numero_aristas": 23,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0331276422,
+      "max_prob_cpd": 0.8427389913,
+      "roc_auc_validacion": 0.910673,
+      "pr_auc_validacion": 0.791165,
+      "brier_score_validacion": 0.09866,
+      "log_loss_validacion": 0.316407,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 13,
+      "numero_aristas": 14,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0331276422,
+      "max_prob_cpd": 0.891198044,
+      "roc_auc_validacion": 0.909772,
+      "pr_auc_validacion": 0.788166,
+      "brier_score_validacion": 0.099815,
+      "log_loss_validacion": 0.320266,
+      "notas": []
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "modelo_id": "bronquiectasias",
+  "nombre_modelo": "modelo_bronquiectasias_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:43.317394+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_bronquiectasias_v1.csv.gz",
+  "dataset_sha256": "3268bdec2e51fa6d658e2180acbd946f5e78cf9fa4d04a81a43ab9b6c218c8ca",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 2472,
+    "n_val": 3000,
+    "pos_val": 530,
+    "n_test": 3000,
+    "pos_test": 529,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "antecedente_tuberculosis_cat"
+    ],
+    [
+      "grupo_edad",
+      "spo2_cat"
+    ],
+    [
+      "antecedente_tuberculosis_cat",
+      "infecciones_recurrentes_cat"
+    ],
+    [
+      "spo2_cat",
+      "disnea_cat"
+    ],
+    [
+      "spo2_cat",
+      "hemoptisis_cat"
+    ],
+    [
+      "disnea_cat",
+      "crepitantes_cat"
+    ],
+    [
+      "crepitantes_cat",
+      "tos_cronica_cat"
+    ],
+    [
+      "tos_cronica_cat",
+      "esputo_purulento_cat"
+    ],
+    [
+      "esputo_purulento_cat",
+      "tac_bronquiectasias_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "grupo_edad"
+    ],
+    [
+      "dx_bronquiectasias",
+      "tos_cronica_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "esputo_purulento_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "hemoptisis_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "infecciones_recurrentes_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "disnea_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "crepitantes_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "spo2_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "tac_bronquiectasias_cat"
+    ],
+    [
+      "dx_bronquiectasias",
+      "antecedente_tuberculosis_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0272236859,
+    "max_prob_cpd": 0.910428737,
+    "numero_nodos": 11,
+    "numero_aristas": 19,
+    "numero_cpds": 11,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_bronquiectasias_sintetico_v1.pkl",
+  "sha256_pkl": "5c087a3f7ab9c9b868320926aa854f13fa9efa9222ffbf5629335e9769529408"
+}

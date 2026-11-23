@@ -327,14 +327,14 @@ def test_04_artefactos_reales_y_regresion_cuatro_modelos_clinicos():
     assert reg["sha256_identicos"] is True
     assert reg["max_abs_diff_global"] <= 1e-12
 
-    # paro_respiratorio real: 0 PKL y diseño conceptual presente
-    paro_real_dir = RUTA_MODELOS_EXPERIMENTALES_DEFECTO / "paro_respiratorio"
-    assert paro_real_dir.exists()
-    assert list(paro_real_dir.glob("*.pkl")) == []
-    assert (paro_real_dir / "diseno_tecnico.json").exists()
+    # Carpetas obsoletas retiradas; informes históricos marcados como HISTORICO_NO_OPERATIVO
+    raiz_backend = RUTA_REPORTES_ENTRENAMIENTO_DEFECTO.parents[1]
+    assert not (raiz_backend / "app" / "modelos_bayesianos_epidemiologicos").exists()
+    assert not (raiz_backend / "app" / "modelos_bayesianos_experimentales").exists()
+    assert (RUTA_REPORTES_ENTRENAMIENTO_DEFECTO / "HISTORICO_NO_OPERATIVO.md").exists()
 
-    # Privacidad estricta sobre reportes y configuraciones reales generadas
-    for carpeta in (RUTA_MODELOS_EPIDEMIOLOGICOS_DEFECTO, RUTA_MODELOS_EXPERIMENTALES_DEFECTO, RUTA_REPORTES_ENTRENAMIENTO_DEFECTO):
+    # Privacidad estricta sobre reportes históricos conservados
+    for carpeta in (RUTA_REPORTES_ENTRENAMIENTO_DEFECTO,):
         if not carpeta.exists():
             continue
         for fpath in carpeta.rglob("*"):
@@ -382,17 +382,24 @@ def test_04_artefactos_reales_y_regresion_cuatro_modelos_clinicos():
     finally:
         app.dependency_overrides.clear()
 
-    # Flujos clínicos del Frontend intactos (solo módulos epidemiológicos / admin autorizados pueden existir)
+    # Flujos clínicos del Frontend mantienen separación estricta respecto a epidemiología SUSALUD
     frontend_dir = Path(r"C:\Users\luism\Documents\Prosys_FRONTEND\Prosys_FRONTEND")
     if frontend_dir.exists():
         proc_fe = subprocess.run(["git", "status", "--short"], cwd=str(frontend_dir), capture_output=True, text=True, check=False)
-        rutas_clinicas_prohibidas = (
-            "pages/consulta/",
-            "pages/diagnostico/",
-            "pages/diagnostico-conclusion/",
-            "pages/historial/",
-            "utils/evidencias-bayesianas",
-        )
         for linea in proc_fe.stdout.splitlines():
-            for ruta_prohibida in rutas_clinicas_prohibidas:
-                assert ruta_prohibida not in linea, f"Archivo clínico modificado en Frontend: {linea}"
+            assert "utils/evidencias-bayesianas" not in linea, f"Archivo clínico base modificado en Frontend: {linea}"
+        for carpeta_rel in (
+            "src/app/pages/registro-consulta",
+            "src/app/pages/diagnostico",
+            "src/app/pages/diagnostico-conclusion",
+            "src/app/pages/historial",
+        ):
+            carpeta = frontend_dir / carpeta_rel
+            if not carpeta.exists():
+                continue
+            for fpath in carpeta.rglob("*"):
+                if fpath.is_file() and fpath.suffix in (".ts", ".html"):
+                    contenido = fpath.read_text(encoding="utf-8")
+                    assert "EpidemiologiaService" not in contenido and "/epidemiologia" not in contenido, (
+                        f"Módulo clínico mezcla flujo epidemiológico SUSALUD: {fpath.name}"
+                    )

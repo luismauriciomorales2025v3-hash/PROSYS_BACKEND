@@ -45,16 +45,17 @@ from app.services.integracion_datos_clinicos import (
 )
 
 VERSION_ENTRENAMIENTO_EPIDEMIOLOGICO = "1.0.0"
+ESTADO_MODULO_EPIDEMIOLOGICO = "HISTORICO_NO_OPERATIVO"
 
 RUTA_COHORTE_SUSALUD_DEFECTO = (
     RUTA_SALIDA_SUSALUD_DEFECTO / "cohorte_susalud_2025_sep_dic.csv.gz"
 )
 RUTA_PARTICIONES_SUSALUD_DEFECTO = RUTA_SALIDA_SUSALUD_DEFECTO / "particiones"
 RUTA_MODELOS_EPIDEMIOLOGICOS_DEFECTO = (
-    RUTA_RAIZ_BACKEND / "app" / "modelos_bayesianos_epidemiologicos"
+    RUTA_RAIZ_BACKEND / "reports" / "historico_susalud" / "modelos_retirados"
 )
 RUTA_MODELOS_EXPERIMENTALES_DEFECTO = (
-    RUTA_RAIZ_BACKEND / "app" / "modelos_bayesianos_experimentales"
+    RUTA_RAIZ_BACKEND / "reports" / "historico_susalud" / "experimentales_retirados"
 )
 RUTA_REPORTES_ENTRENAMIENTO_DEFECTO = (
     RUTA_RAIZ_BACKEND / "reports" / "entrenamiento_epidemiologico"

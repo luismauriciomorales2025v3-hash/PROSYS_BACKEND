@@ -1,4 +1,6 @@
 {
+  "estado_documental": "HISTORICO_NO_OPERATIVO",
+  "nota_historica": "Registro histórico de auditoría SUSALUD 2025. Los modelos epidemiológicos y experimentales derivados fueron retirados de operación y reemplazados por los 12 modelos sintéticos EXPERIMENTAL_EN_MEJORA.",
   "fecha_generacion_utc": "2026-11-22T18:39:38.492054+00:00",
   "arquitectura": {
     "clinicos_actuales_intactos": [

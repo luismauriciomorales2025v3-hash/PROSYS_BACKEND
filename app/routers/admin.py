@@ -1,7 +1,9 @@
+import logging
 from datetime import datetime
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import exigir_admin
@@ -16,17 +18,33 @@ from app.schemas.admin import (
     AuditoriaResponse,
     CambiarEstadoRequest,
     CambiarRolRequest,
+    CrearEstudianteRequest,
     RestablecerPasswordRequest,
     UsuarioAdminResponse,
 )
 
 router = APIRouter(prefix="/admin", tags=["Administración"])
+logger = logging.getLogger(__name__)
+
+
+def _es_estudiante(usuario: Usuario) -> bool:
+    return any(ur.rol is not None and ur.rol.nombre == "estudiante" for ur in usuario.roles)
 
 
 def _armar_respuesta(usuario: Usuario, especialista: Optional[Especialista]) -> UsuarioAdminResponse:
     ids_roles = {ur.id_rol for ur in usuario.roles}
+    es_estudiante = _es_estudiante(usuario)
     roles = [nombre for id_rol, nombre in ((1, "admin"), (2, "especialista")) if id_rol in ids_roles]
-    nombre_rol = "admin" if 1 in ids_roles else ("especialista" if 2 in ids_roles else None)
+    if es_estudiante:
+        roles.append("estudiante")
+    if 1 in ids_roles:
+        nombre_rol = "admin"
+    elif 2 in ids_roles:
+        nombre_rol = "especialista"
+    elif es_estudiante:
+        nombre_rol = "estudiante"
+    else:
+        nombre_rol = None
     return UsuarioAdminResponse(
         id_usuario=usuario.id_usuario,
         email=usuario.email,
@@ -62,6 +80,80 @@ def listar_usuarios(
     }
 
     return [_armar_respuesta(u, especialistas.get(u.id_usuario)) for u in usuarios]
+
+
+@router.post("/usuarios/estudiantes", response_model=UsuarioAdminResponse, status_code=201)
+def crear_estudiante(
+    datos: CrearEstudianteRequest,
+    admin: Usuario = Depends(exigir_admin),
+    db: Session = Depends(get_db),
+) -> UsuarioAdminResponse:
+    """El administrador crea una cuenta sin perfil de especialista ni datos clínicos."""
+    email = str(datos.email).lower()
+    if len(email) > 50:
+        raise HTTPException(status_code=422, detail="El correo supera los 50 caracteres")
+    if db.query(Usuario).filter(Usuario.email == email).first():
+        raise HTTPException(status_code=409, detail="Ese correo ya está registrado")
+
+    fase = "rol"
+    try:
+        rol = db.query(Rol).filter(Rol.nombre == "estudiante").first()
+        if rol is None:
+            siguiente_id = max(db.query(func.max(Rol.id_rol)).scalar() or 0, 2) + 1
+            rol = Rol(id_rol=siguiente_id, nombre="estudiante", descripcion="Acceso educativo sin registro clínico")
+            db.add(rol)
+            db.flush()
+
+        fase = "cuenta"
+        usuario = Usuario(
+            email=email,
+            password_hash=cifrar_password(datos.password_temporal),
+            estado="aprobado",
+        )
+        db.add(usuario)
+        db.flush()
+        db.refresh(usuario)
+
+        fase = "asignación de rol"
+        db.add(UsuarioRol(id_usuario=usuario.id_usuario, id_rol=rol.id_rol))
+        db.flush()
+
+        fase = "auditoría"
+        db.add(Auditoria(
+            id_admin=admin.id_usuario,
+            id_usuario_afectado=usuario.id_usuario,
+            accion="aprobado",
+            detalle="Cuenta de estudiante creada por un administrador",
+        ))
+        db.flush()
+
+        respuesta = UsuarioAdminResponse(
+            id_usuario=usuario.id_usuario,
+            email=usuario.email,
+            estado=usuario.estado,
+            rol="estudiante",
+            roles=["estudiante"],
+            fecha_registro=usuario.fecha_registro,
+        )
+        fase = "confirmación"
+        db.commit()
+    except Exception as error:
+        db.rollback()
+        origen = getattr(error, "orig", None)
+        diagnostico = getattr(origen, "diag", None)
+        logger.error(
+            "No se pudo crear la cuenta de estudiante: fase=%s tipo=%s sqlstate=%s restriccion=%s",
+            fase,
+            type(error).__name__,
+            getattr(origen, "sqlstate", None),
+            getattr(diagnostico, "constraint_name", None),
+        )
+        raise HTTPException(
+            status_code=500,
+            detail=f"No se pudo crear la cuenta de estudiante (etapa: {fase})",
+        ) from error
+
+    return respuesta
 
 
 @router.patch("/usuarios/{id_usuario}/estado", response_model=UsuarioAdminResponse)
@@ -145,6 +237,11 @@ def cambiar_rol(
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="Solo se pueden administrar roles de cuentas aprobadas",
+        )
+    if _es_estudiante(usuario):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Las cuentas de estudiante no admiten roles administrativos ni clínicos",
         )
 
     rol_id = 1 if datos.rol == "admin" else 2

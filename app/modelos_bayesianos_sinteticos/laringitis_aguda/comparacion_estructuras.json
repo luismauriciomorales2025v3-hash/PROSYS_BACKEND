@@ -1,0 +1,49 @@
+{
+  "modelo_id": "laringitis_aguda",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 10,
+      "numero_aristas": 9,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0360442887,
+      "max_prob_cpd": 0.9273182382,
+      "roc_auc_validacion": 0.832819,
+      "pr_auc_validacion": 0.624137,
+      "brier_score_validacion": 0.127412,
+      "log_loss_validacion": 0.404596,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 10,
+      "numero_aristas": 17,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0275147929,
+      "max_prob_cpd": 0.9518803672,
+      "roc_auc_validacion": 0.837317,
+      "pr_auc_validacion": 0.635209,
+      "brier_score_validacion": 0.12234,
+      "log_loss_validacion": 0.390144,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 10,
+      "numero_aristas": 11,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0360442887,
+      "max_prob_cpd": 0.9518803672,
+      "roc_auc_validacion": 0.838349,
+      "pr_auc_validacion": 0.636144,
+      "brier_score_validacion": 0.123036,
+      "log_loss_validacion": 0.391997,
+      "notas": []
+    }
+  ]
+}

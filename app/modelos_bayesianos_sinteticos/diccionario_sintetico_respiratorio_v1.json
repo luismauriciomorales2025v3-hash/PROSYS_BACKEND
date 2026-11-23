@@ -1,0 +1,3049 @@
+{
+  "version": "1.0.0",
+  "fecha_generacion_utc": "2026-11-22T22:57:31.639628+00:00",
+  "origen_datos": "SINTETICO",
+  "advertencia": "Diccionario categórico exclusivo para generación y entrenamiento de modelos sintéticos experimentales (EXPERIMENTAL_EN_MEJORA). Prohibido mezclar con SUSALUD o MIMIC.",
+  "modelos_soportados": [
+    "bronquitis_aguda",
+    "laringitis_aguda",
+    "covid_19",
+    "cancer_pulmon",
+    "fibrosis_pulmonar",
+    "influenza",
+    "bronquiectasias",
+    "tuberculosis_pulmonar",
+    "derrame_pleural",
+    "embolia_pulmonar",
+    "sdra",
+    "paro_respiratorio"
+  ],
+  "especificaciones_modelos": {
+    "bronquitis_aguda": {
+      "nombre": "Bronquitis aguda (Sintético)",
+      "objetivo": "dx_bronquitis_aguda",
+      "regla_cie10": "J20",
+      "prevalencia_objetivo": 0.24,
+      "predictores": [
+        "grupo_edad",
+        "tos_cat",
+        "tipo_tos_cat",
+        "duracion_sintomas_cat",
+        "esputo_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "rr_cat",
+        "spo2_cat",
+        "sibilancias_cat",
+        "dolor_toracico_cat",
+        "tabaquismo_cat"
+      ],
+      "reglas_generacion": [
+        "Tabaquismo eleva riesgo de tos persistente, esputo y sibilancias tanto en positivos como en imitadores.",
+        "Fiebre controla desplazamiento térmico hacia 37.6-38.4 °C o >=38.5 °C con ruido estocástico.",
+        "SpO2 reducida aumenta la probabilidad de taquipnea (rr_cat) y molestia torácica.",
+        "Presencia de imitadores virales/asma (~28 %) evita separación determinista."
+      ]
+    },
+    "laringitis_aguda": {
+      "nombre": "Laringitis aguda (Sintético)",
+      "objetivo": "dx_laringitis_aguda",
+      "regla_cie10": "J04.0",
+      "prevalencia_objetivo": 0.2,
+      "predictores": [
+        "grupo_edad",
+        "disfonia_cat",
+        "odinofagia_cat",
+        "tos_seca_cat",
+        "estridor_cat",
+        "fiebre_cat",
+        "temperatura_cat",
+        "duracion_sintomas_cat",
+        "infeccion_respiratoria_previa_cat"
+      ],
+      "reglas_generacion": [
+        "Edad pediátrica y adulto joven modulan estridor (mayor en 0-17) y disfonía.",
+        "Infección respiratoria previa reciente aumenta disfonía, odinofagia y tos seca en positivos y faringitis imitadoras.",
+        "Fiebre gobierna temperatura_cat sin determinismo perfecto."
+      ]
+    },
+    "covid_19": {
+      "nombre": "COVID-19 (Sintético)",
+      "objetivo": "dx_covid_19",
+      "regla_cie10": "U07.1",
+      "prevalencia_objetivo": 0.22,
+      "predictores": [
+        "grupo_edad",
+        "fiebre_cat",
+        "tos_cat",
+        "disnea_cat",
+        "fatiga_cat",
+        "mialgias_cat",
+        "perdida_olfato_gusto_cat",
+        "spo2_cat",
+        "rr_cat",
+        "contacto_covid_cat",
+        "prueba_covid_cat",
+        "vacunacion_covid_cat"
+      ],
+      "reglas_generacion": [
+        "Comparte síntomas virales sistémicos con influenza (fiebre, tos, mialgias, fatiga) diferenciándose en anosmia/disgeusia y compromiso de SpO2.",
+        "Vacunación completa atenúa gravedad, hipoxemia y disnea; contacto estrecho eleva probabilidad de realizar prueba.",
+        "prueba_covid_cat incluye NO_REALIZADA (~52 %) y sensibilidad/especificidad imperfectas."
+      ]
+    },
+    "cancer_pulmon": {
+      "nombre": "Cáncer de pulmón (Sintético)",
+      "objetivo": "dx_cancer_pulmon",
+      "regla_cie10": "C34",
+      "prevalencia_objetivo": 0.15,
+      "predictores": [
+        "grupo_edad",
+        "sexo_cat",
+        "tabaquismo_cat",
+        "paquetes_anio_cat",
+        "tos_persistente_cat",
+        "hemoptisis_cat",
+        "perdida_peso_cat",
+        "dolor_toracico_cat",
+        "disnea_cat",
+        "imagen_pulmon_cat",
+        "antecedente_cancer_cat",
+        "exposicion_ocupacional_cat"
+      ],
+      "reglas_generacion": [
+        "Edad >=60, tabaquismo activo/exfumador y paquetes-año elevados incrementan progresivamente el riesgo basal.",
+        "Exposición ocupacional y antecedente de cáncer suman riesgo y síntomas crónicos (tos persistente, disnea, dolor torácico).",
+        "Hemoptisis y pérdida de peso aumentan solicitud de imagen pulmonar, incluyendo hallazgos indeterminados y NO_REALIZADA."
+      ]
+    },
+    "fibrosis_pulmonar": {
+      "nombre": "Fibrosis pulmonar (Sintético)",
+      "objetivo": "dx_fibrosis_pulmonar",
+      "regla_cie10": "J84.1",
+      "prevalencia_objetivo": 0.16,
+      "predictores": [
+        "grupo_edad",
+        "disnea_cronica_cat",
+        "tos_seca_cat",
+        "crepitantes_cat",
+        "hipocratismo_digital_cat",
+        "spo2_cat",
+        "exposicion_ocupacional_cat",
+        "patron_espirometrico_cat",
+        "capacidad_vital_cat",
+        "tcar_cat",
+        "antecedente_autoinmune_cat"
+      ],
+      "reglas_generacion": [
+        "Edad avanzada, antecedente autoinmune y exposición ocupacional modulan el riesgo basal.",
+        "Patrón espirométrico restrictivo se correlaciona con reducción de capacidad vital forzada (CVF) y SpO2 baja.",
+        "TCAR incluye NO_REALIZADA (~50 %) y patrón indeterminado/fibrosis compartible con otras EPI."
+      ]
+    },
+    "influenza": {
+      "nombre": "Influenza (Sintético)",
+      "objetivo": "dx_influenza",
+      "regla_cie10": "J09-J11",
+      "prevalencia_objetivo": 0.22,
+      "predictores": [
+        "grupo_edad",
+        "inicio_subito_cat",
+        "fiebre_cat",
+        "tos_cat",
+        "odinofagia_cat",
+        "mialgias_cat",
+        "cefalea_cat",
+        "fatiga_cat",
+        "temperatura_cat",
+        "contacto_influenza_cat",
+        "prueba_influenza_cat",
+        "vacunacion_influenza_cat"
+      ],
+      "reglas_generacion": [
+        "Comparte cuadro febril/respiratorio con COVID-19 e infecciones estacionales, destacando inicio súbito, mialgias y cefalea.",
+        "Vacunación estacional reduce riesgo de infección e intensidad térmica; fiebre modula temperatura_cat.",
+        "prueba_influenza_cat incluye proporción significativa de NO_REALIZADA y falsos negativos."
+      ]
+    },
+    "bronquiectasias": {
+      "nombre": "Bronquiectasias (Sintético)",
+      "objetivo": "dx_bronquiectasias",
+      "regla_cie10": "J47",
+      "prevalencia_objetivo": 0.16,
+      "predictores": [
+        "grupo_edad",
+        "tos_cronica_cat",
+        "esputo_purulento_cat",
+        "hemoptisis_cat",
+        "infecciones_recurrentes_cat",
+        "disnea_cat",
+        "crepitantes_cat",
+        "spo2_cat",
+        "tac_bronquiectasias_cat",
+        "antecedente_tuberculosis_cat"
+      ],
+      "reglas_generacion": [
+        "Antecedente de tuberculosis e infecciones respiratorias recurrentes aumentan tanto la enfermedad como secuelas pulmonares imitadoras.",
+        "Tos crónica, esputo purulento y crepitantes basales se correlacionan con deterioro de SpO2 y disnea.",
+        "TAC de tórax incluye NO_REALIZADA (~55 %) y casos falsos negativos/positivos."
+      ]
+    },
+    "tuberculosis_pulmonar": {
+      "nombre": "Tuberculosis pulmonar (Sintético)",
+      "objetivo": "dx_tuberculosis_pulmonar",
+      "regla_cie10": "A15-A16",
+      "prevalencia_objetivo": 0.16,
+      "predictores": [
+        "grupo_edad",
+        "tos_mayor_2_semanas_cat",
+        "hemoptisis_cat",
+        "fiebre_cat",
+        "sudoracion_nocturna_cat",
+        "perdida_peso_cat",
+        "contacto_tuberculosis_cat",
+        "inmunosupresion_cat",
+        "baciloscopia_cat",
+        "genexpert_cat",
+        "radiografia_tuberculosis_cat"
+      ],
+      "reglas_generacion": [
+        "Contacto estrecho e inmunosupresión modulan la susceptibilidad y presentación cavitaria/atípica.",
+        "Tos >2 semanas, pérdida de peso y sudoración nocturna aumentan probabilidad conjunta e impulsan estudio microbiológico.",
+        "Baciloscopia y GeneXpert incluyen NO_REALIZADA y sensibilidad menor en inmunosuprimidos/paucibacilares."
+      ]
+    },
+    "derrame_pleural": {
+      "nombre": "Derrame pleural (Sintético)",
+      "objetivo": "dx_derrame_pleural",
+      "regla_cie10": "J90",
+      "prevalencia_objetivo": 0.18,
+      "predictores": [
+        "grupo_edad",
+        "disnea_cat",
+        "dolor_pleuritico_cat",
+        "tos_cat",
+        "matidez_cat",
+        "disminucion_murmullo_cat",
+        "spo2_cat",
+        "radiografia_derrame_cat",
+        "ecografia_pleural_cat",
+        "liquido_pleural_cat",
+        "antecedente_cardiaco_cat"
+      ],
+      "reglas_generacion": [
+        "Matidez a la percusión y disminución del murmullo vesicular covarián según cuantía del derrame.",
+        "Antecedente cardíaco incrementa derrames trasudativos; infecciones/pleuritis incrementan exudativos.",
+        "Ecografía pleural y estudio de líquido pleural presentan NO_REALIZADO frecuente y solapamiento con congestión o atelectasia."
+      ]
+    },
+    "embolia_pulmonar": {
+      "nombre": "Embolia pulmonar (Sintético)",
+      "objetivo": "dx_embolia_pulmonar",
+      "regla_cie10": "I26",
+      "prevalencia_objetivo": 0.16,
+      "predictores": [
+        "grupo_edad",
+        "disnea_subita_cat",
+        "dolor_pleuritico_cat",
+        "fc_cat",
+        "spo2_cat",
+        "hemoptisis_cat",
+        "signos_tvp_cat",
+        "inmovilizacion_cat",
+        "cirugia_reciente_cat",
+        "cancer_activo_cat",
+        "antecedente_tromboembolico_cat",
+        "wells_cat",
+        "dimero_d_cat",
+        "angiotomografia_cat"
+      ],
+      "reglas_generacion": [
+        "Cirugía reciente e edad avanzada aumentan inmovilización; signos TVP, inmovilización, cirugía, cáncer y taquicardia determinan probabilísticamente wells_cat.",
+        "Dímero D se eleva tanto por embolia como por cirugía reciente, cáncer activo o sepsis imitadora.",
+        "Angiotomografía pulmonar presenta NO_REALIZADA (~60 %) en bajas sospechas y tasa acotada de falsos resultados."
+      ]
+    },
+    "sdra": {
+      "nombre": "SDRA (Sintético)",
+      "objetivo": "dx_sdra",
+      "regla_cie10": "J80",
+      "prevalencia_objetivo": 0.18,
+      "predictores": [
+        "grupo_edad",
+        "inicio_menor_7_dias_cat",
+        "sepsis_neumonia_aspiracion_cat",
+        "rr_cat",
+        "spo2_cat",
+        "pao2_cat",
+        "fio2_cat",
+        "relacion_pao2_fio2_cat",
+        "peep_cat",
+        "opacidades_bilaterales_cat",
+        "edema_no_cardiogenico_cat",
+        "ventilacion_cat"
+      ],
+      "reglas_generacion": [
+        "Coherencia fisiológica explícita entre pao2_cat, fio2_cat y relacion_pao2_fio2_cat con variabilidad de medición.",
+        "SpO2 baja se asocia a PaO2 reducida, FiO2 elevada, PEEP >=5, taquipnea y ventilación mecánica.",
+        "Imitadores de edema cardiogénico / neumonía bilateral producen consolidaciones sin cumplir todos los criterios de Berlín."
+      ]
+    },
+    "paro_respiratorio": {
+      "nombre": "Paro respiratorio (Sintético)",
+      "objetivo": "dx_paro_respiratorio",
+      "regla_cie10": "R09.2",
+      "prevalencia_objetivo": 0.15,
+      "predictores": [
+        "grupo_edad",
+        "apnea_cat",
+        "rr_cat",
+        "spo2_cat",
+        "fc_cat",
+        "nivel_conciencia_cat",
+        "cianosis_cat",
+        "pulso_cat",
+        "ventilacion_asistida_cat",
+        "causa_precipitante_cat"
+      ],
+      "reglas_generacion": [
+        "Coherencia clínica entre apnea_cat, rr_cat (<12 / bradipnea severa o gasping), SpO2 <88 % y cianosis.",
+        "Compromiso del nivel de conciencia (estupor/coma) aumenta necesidad de ventilación asistida.",
+        "Se incluyen cuadros graves imitadores (depresión respiratoria reversible, hipoxemia severa sin apnea completa) y registro parcial."
+      ]
+    }
+  },
+  "total_variables_diccionario": 100,
+  "variables": {
+    "dx_bronquitis_aguda": {
+      "variable": "dx_bronquitis_aguda",
+      "nombre_legible": "Bronquitis aguda (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para bronquitis aguda.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.76,
+        "1": 0.24
+      },
+      "fuente_conceptual": "CIE-10 J20 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_laringitis_aguda": {
+      "variable": "dx_laringitis_aguda",
+      "nombre_legible": "Laringitis aguda (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para laringitis aguda.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "infeccion_respiratoria_previa_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.8,
+        "1": 0.2
+      },
+      "fuente_conceptual": "CIE-10 J04.0 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_covid_19": {
+      "variable": "dx_covid_19",
+      "nombre_legible": "COVID-19 (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para COVID-19.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "contacto_covid_cat",
+        "vacunacion_covid_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.78,
+        "1": 0.22
+      },
+      "fuente_conceptual": "CIE-10 U07.1 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_cancer_pulmon": {
+      "variable": "dx_cancer_pulmon",
+      "nombre_legible": "Cáncer de pulmón (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para cáncer de pulmón.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "tabaquismo_cat",
+        "paquetes_anio_cat",
+        "antecedente_cancer_cat",
+        "exposicion_ocupacional_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.85,
+        "1": 0.15
+      },
+      "fuente_conceptual": "CIE-10 C34 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_fibrosis_pulmonar": {
+      "variable": "dx_fibrosis_pulmonar",
+      "nombre_legible": "Fibrosis pulmonar (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para fibrosis pulmonar.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "exposicion_ocupacional_cat",
+        "antecedente_autoinmune_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.84,
+        "1": 0.16
+      },
+      "fuente_conceptual": "CIE-10 J84.1 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_influenza": {
+      "variable": "dx_influenza",
+      "nombre_legible": "Influenza (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para influenza estacional.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "contacto_influenza_cat",
+        "vacunacion_influenza_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.78,
+        "1": 0.22
+      },
+      "fuente_conceptual": "CIE-10 J09-J11 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_bronquiectasias": {
+      "variable": "dx_bronquiectasias",
+      "nombre_legible": "Bronquiectasias (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para bronquiectasias.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "antecedente_tuberculosis_cat",
+        "infecciones_recurrentes_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.84,
+        "1": 0.16
+      },
+      "fuente_conceptual": "CIE-10 J47 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_tuberculosis_pulmonar": {
+      "variable": "dx_tuberculosis_pulmonar",
+      "nombre_legible": "Tuberculosis pulmonar (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para tuberculosis pulmonar.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "contacto_tuberculosis_cat",
+        "inmunosupresion_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.84,
+        "1": 0.16
+      },
+      "fuente_conceptual": "CIE-10 A15-A16 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_derrame_pleural": {
+      "variable": "dx_derrame_pleural",
+      "nombre_legible": "Derrame pleural (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para derrame pleural.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "antecedente_cardiaco_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.82,
+        "1": 0.18
+      },
+      "fuente_conceptual": "CIE-10 J90 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_embolia_pulmonar": {
+      "variable": "dx_embolia_pulmonar",
+      "nombre_legible": "Embolia pulmonar (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para embolia pulmonar.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "inmovilizacion_cat",
+        "cirugia_reciente_cat",
+        "cancer_activo_cat",
+        "antecedente_tromboembolico_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.84,
+        "1": 0.16
+      },
+      "fuente_conceptual": "CIE-10 I26 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_sdra": {
+      "variable": "dx_sdra",
+      "nombre_legible": "SDRA (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para síndrome de dificultad respiratoria aguda.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "sepsis_neumonia_aspiracion_cat",
+        "inicio_menor_7_dias_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.82,
+        "1": 0.18
+      },
+      "fuente_conceptual": "CIE-10 J80 / Criterios de Berlín sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dx_paro_respiratorio": {
+      "variable": "dx_paro_respiratorio",
+      "nombre_legible": "Paro respiratorio (objetivo)",
+      "categoria": "objetivo",
+      "etiqueta_categoria": "Objetivo",
+      "descripcion": "Etiqueta sintética binaria para paro respiratorio.",
+      "estados": [
+        "0",
+        "1"
+      ],
+      "unidad": "binario (0/1)",
+      "valores_permitidos": [
+        "0",
+        "1"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "causa_precipitante_cat"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.85,
+        "1": 0.15
+      },
+      "fuente_conceptual": "CIE-10 R09.2 sintético",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "grupo_edad": {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "sexo_cat": {
+      "variable": "sexo_cat",
+      "nombre_legible": "Sexo registrado",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Sexo biológico categórico.",
+      "estados": [
+        "F",
+        "M"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "F",
+        "M"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "F": 0.48,
+        "M": 0.52
+      },
+      "fuente_conceptual": "Codificación demográfica clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tabaquismo_cat": {
+      "variable": "tabaquismo_cat",
+      "nombre_legible": "Tabaquismo",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Condición de consumo de tabaco.",
+      "estados": [
+        "NUNCA",
+        "EXFUMADOR",
+        "ACTIVO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NUNCA",
+        "EXFUMADOR",
+        "ACTIVO"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "sexo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NUNCA": 0.52,
+        "EXFUMADOR": 0.26,
+        "ACTIVO": 0.22
+      },
+      "fuente_conceptual": "Historia clínica neumológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "paquetes_anio_cat": {
+      "variable": "paquetes_anio_cat",
+      "nombre_legible": "Carga tabáquica (paquetes-año)",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición acumulada estimada a tabaco.",
+      "estados": [
+        "0",
+        "1-19",
+        "20-39",
+        ">=40"
+      ],
+      "unidad": "paquetes-año (categoría)",
+      "valores_permitidos": [
+        "0",
+        "1-19",
+        "20-39",
+        ">=40"
+      ],
+      "dependencias": [
+        "tabaquismo_cat",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.52,
+        "1-19": 0.22,
+        "20-39": 0.16,
+        ">=40": 0.1
+      },
+      "fuente_conceptual": "Cribado oncológico torácico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "exposicion_ocupacional_cat": {
+      "variable": "exposicion_ocupacional_cat",
+      "nombre_legible": "Exposición ocupacional inhalatoria",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición crónica a sílice, asbesto, humos o polvos minerales/orgánicos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Anamnesis ocupacional neumológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tos_cat": {
+      "variable": "tos_cat",
+      "nombre_legible": "Tos",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Presencia de tos al momento de la evaluación.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.42,
+        "SI": 0.58
+      },
+      "fuente_conceptual": "Semiología respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tipo_tos_cat": {
+      "variable": "tipo_tos_cat",
+      "nombre_legible": "Tipo de tos",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Características de la tos según secreción asociada.",
+      "estados": [
+        "AUSENTE",
+        "SECA",
+        "PRODUCTIVA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "AUSENTE",
+        "SECA",
+        "PRODUCTIVA"
+      ],
+      "dependencias": [
+        "tos_cat",
+        "esputo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "AUSENTE": 0.38,
+        "SECA": 0.34,
+        "PRODUCTIVA": 0.28
+      },
+      "fuente_conceptual": "Semiología respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tos_seca_cat": {
+      "variable": "tos_seca_cat",
+      "nombre_legible": "Tos seca no productiva",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Tos irritativa sin expectoración significativa.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.48,
+        "SI": 0.52
+      },
+      "fuente_conceptual": "Semiología respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tos_persistente_cat": {
+      "variable": "tos_persistente_cat",
+      "nombre_legible": "Tos persistente",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Tos mantenida >=3 semanas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_cancer_pulmon",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.65,
+        "SI": 0.35
+      },
+      "fuente_conceptual": "Guías clínicas respiratorias",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tos_cronica_cat": {
+      "variable": "tos_cronica_cat",
+      "nombre_legible": "Tos crónica (>=8 semanas)",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Tos habitual de curso crónico.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.62,
+        "SI": 0.38
+      },
+      "fuente_conceptual": "Consenso de tos crónica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tos_mayor_2_semanas_cat": {
+      "variable": "tos_mayor_2_semanas_cat",
+      "nombre_legible": "Tos >=2 semanas",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Síntoma respiratorio sintomático para cribado de tuberculosis.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.62,
+        "SI": 0.38
+      },
+      "fuente_conceptual": "Cribado de sintomático respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "duracion_sintomas_cat": {
+      "variable": "duracion_sintomas_cat",
+      "nombre_legible": "Duración de síntomas",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Tiempo de evolución desde el inicio de síntomas agudos.",
+      "estados": [
+        "<3_DIAS",
+        "3-7_DIAS",
+        "8-21_DIAS",
+        ">21_DIAS"
+      ],
+      "unidad": "días (categoría)",
+      "valores_permitidos": [
+        "<3_DIAS",
+        "3-7_DIAS",
+        "8-21_DIAS",
+        ">21_DIAS"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<3_DIAS": 0.28,
+        "3-7_DIAS": 0.38,
+        "8-21_DIAS": 0.24,
+        ">21_DIAS": 0.1
+      },
+      "fuente_conceptual": "Historia clínica de urgencias",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "esputo_cat": {
+      "variable": "esputo_cat",
+      "nombre_legible": "Expectoración / esputo",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Característica macroscópica de secreción bronquial.",
+      "estados": [
+        "AUSENTE",
+        "MUCOSO",
+        "PURULENTO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "AUSENTE",
+        "MUCOSO",
+        "PURULENTO"
+      ],
+      "dependencias": [
+        "tos_cat",
+        "dx_bronquitis_aguda"
+      ],
+      "prevalencia_sintetica": {
+        "AUSENTE": 0.45,
+        "MUCOSO": 0.35,
+        "PURULENTO": 0.2
+      },
+      "fuente_conceptual": "Semiología bronquial",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "esputo_purulento_cat": {
+      "variable": "esputo_purulento_cat",
+      "nombre_legible": "Esputo mucopurulento diario",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Expectoración purulenta abundante o recurrente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias",
+        "tos_cronica_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.66,
+        "SI": 0.34
+      },
+      "fuente_conceptual": "Valoración clínica bronquiectasias",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "disnea_cat": {
+      "variable": "disnea_cat",
+      "nombre_legible": "Disnea",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dificultad respiratoria referida.",
+      "estados": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.48,
+        "LEVE": 0.28,
+        "MODERADA_SEVERA": 0.24
+      },
+      "fuente_conceptual": "Escala clínica funcional respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "disnea_cronica_cat": {
+      "variable": "disnea_cronica_cat",
+      "nombre_legible": "Disnea progresiva crónica",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Disnea de esfuerzo de evolución crónica.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.56,
+        "SI": 0.44
+      },
+      "fuente_conceptual": "Neumología intersticial",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "disnea_subita_cat": {
+      "variable": "disnea_subita_cat",
+      "nombre_legible": "Disnea de inicio súbito",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dificultad respiratoria de instauración aguda/brusca.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.64,
+        "SI": 0.36
+      },
+      "fuente_conceptual": "Evaluación de TEP agudo",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "fiebre_cat": {
+      "variable": "fiebre_cat",
+      "nombre_legible": "Fiebre",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Fiebre referida u objetivada.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.5,
+        "SI": 0.5
+      },
+      "fuente_conceptual": "Signo/síntoma febril respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "sibilancias_cat": {
+      "variable": "sibilancias_cat",
+      "nombre_legible": "Sibilancias",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Sibilancias audibles a la auscultación o percibidas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_bronquitis_aguda",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.68,
+        "SI": 0.32
+      },
+      "fuente_conceptual": "Exploración física respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dolor_toracico_cat": {
+      "variable": "dolor_toracico_cat",
+      "nombre_legible": "Dolor torácico",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor o malestar torácico asociado.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "tos_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.68,
+        "SI": 0.32
+      },
+      "fuente_conceptual": "Anamnesis torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dolor_pleuritico_cat": {
+      "variable": "dolor_pleuritico_cat",
+      "nombre_legible": "Dolor pleurítico",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor torácico punzante que empeora con la inspiración o tos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.68,
+        "SI": 0.32
+      },
+      "fuente_conceptual": "Semiología pleural",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "disfonia_cat": {
+      "variable": "disfonia_cat",
+      "nombre_legible": "Disfonía / ronquera",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Alteración aguda del tono o calidad vocal.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_laringitis_aguda"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.56,
+        "SI": 0.44
+      },
+      "fuente_conceptual": "Semiología laríngea",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "odinofagia_cat": {
+      "variable": "odinofagia_cat",
+      "nombre_legible": "Odinofagia (dolor de garganta)",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor faríngeo al deglutir.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.56,
+        "SI": 0.44
+      },
+      "fuente_conceptual": "Semiología vía aérea superior",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "estridor_cat": {
+      "variable": "estridor_cat",
+      "nombre_legible": "Estridor laríngeo",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Ruido inspiratorio agudo por obstrucción laríngea.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_laringitis_aguda",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.88,
+        "SI": 0.12
+      },
+      "fuente_conceptual": "Evaluación vía aérea superior",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "fatiga_cat": {
+      "variable": "fatiga_cat",
+      "nombre_legible": "Fatiga / malestar general",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Astenia o decaimiento físico.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.44,
+        "SI": 0.56
+      },
+      "fuente_conceptual": "Síntoma sistémico viral",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "mialgias_cat": {
+      "variable": "mialgias_cat",
+      "nombre_legible": "Mialgias",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor muscular generalizado.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.54,
+        "SI": 0.46
+      },
+      "fuente_conceptual": "Cuadro viral sistémico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "cefalea_cat": {
+      "variable": "cefalea_cat",
+      "nombre_legible": "Cefalea",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor de cabeza asociado al episodio.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_influenza",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.58,
+        "SI": 0.42
+      },
+      "fuente_conceptual": "Semiología general",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "inicio_subito_cat": {
+      "variable": "inicio_subito_cat",
+      "nombre_legible": "Inicio súbito (<24 horas)",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Instalación brusca del síndrome febril respiratorio.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_influenza"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.52,
+        "SI": 0.48
+      },
+      "fuente_conceptual": "Diferenciación viral aguda",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "perdida_olfato_gusto_cat": {
+      "variable": "perdida_olfato_gusto_cat",
+      "nombre_legible": "Anosmia o disgeusia",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Pérdida o alteración reciente del olfato o gusto.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_covid_19"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Cribado clínico COVID-19",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "hemoptisis_cat": {
+      "variable": "hemoptisis_cat",
+      "nombre_legible": "Hemoptisis",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Expectoración con sangre o estrías hemáticas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Signo de alarma respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "perdida_peso_cat": {
+      "variable": "perdida_peso_cat",
+      "nombre_legible": "Pérdida de peso no intencionada",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Descenso ponderal significativo (>=5 %).",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Evaluación constitucional",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "sudoracion_nocturna_cat": {
+      "variable": "sudoracion_nocturna_cat",
+      "nombre_legible": "Sudoración nocturna",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Diaforesis nocturna recurrente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.74,
+        "SI": 0.26
+      },
+      "fuente_conceptual": "Evaluación constitucional infecciosa",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "temperatura_cat": {
+      "variable": "temperatura_cat",
+      "nombre_legible": "Temperatura corporal",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Temperatura medida discretizada por rangos.",
+      "estados": [
+        "<=37.5",
+        "37.6-38.4",
+        ">=38.5"
+      ],
+      "unidad": "°C (categoría)",
+      "valores_permitidos": [
+        "<=37.5",
+        "37.6-38.4",
+        ">=38.5"
+      ],
+      "dependencias": [
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "<=37.5": 0.48,
+        "37.6-38.4": 0.3,
+        ">=38.5": 0.22
+      },
+      "fuente_conceptual": "Signos vitales en triaje",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "rr_cat": {
+      "variable": "rr_cat",
+      "nombre_legible": "Frecuencia respiratoria",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Respiraciones por minuto agrupadas.",
+      "estados": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "unidad": "rpm (categoría)",
+      "valores_permitidos": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<12": 0.06,
+        "12-20": 0.48,
+        "21-24": 0.24,
+        "25-29": 0.14,
+        ">=30": 0.08
+      },
+      "fuente_conceptual": "Signos vitales en triaje",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "spo2_cat": {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "fc_cat": {
+      "variable": "fc_cat",
+      "nombre_legible": "Frecuencia cardíaca",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Latidos por minuto categorizados.",
+      "estados": [
+        "<50",
+        "50-100",
+        "101-120",
+        ">120"
+      ],
+      "unidad": "lpm (categoría)",
+      "valores_permitidos": [
+        "<50",
+        "50-100",
+        "101-120",
+        ">120"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<50": 0.07,
+        "50-100": 0.58,
+        "101-120": 0.23,
+        ">120": 0.12
+      },
+      "fuente_conceptual": "Signos vitales cardiovasculares",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "crepitantes_cat": {
+      "variable": "crepitantes_cat",
+      "nombre_legible": "Crepitantes pulmonares",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Hallazgo auscultatorio pulmonar.",
+      "estados": [
+        "NO",
+        "BASALES",
+        "DIFUSOS"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "BASALES",
+        "DIFUSOS"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.6,
+        "BASALES": 0.24,
+        "DIFUSOS": 0.16
+      },
+      "fuente_conceptual": "Auscultación pulmonar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "hipocratismo_digital_cat": {
+      "variable": "hipocratismo_digital_cat",
+      "nombre_legible": "Acropaquias / hipocratismo digital",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Engrosamiento de falanges distales por hipoxemia crónica.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.85,
+        "SI": 0.15
+      },
+      "fuente_conceptual": "Examen físico neumológico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "matidez_cat": {
+      "variable": "matidez_cat",
+      "nombre_legible": "Matidez a la percusión",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Disminución de sonoridad torácica en base pulmonar.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Semiología física pleural",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "disminucion_murmullo_cat": {
+      "variable": "disminucion_murmullo_cat",
+      "nombre_legible": "Disminución del murmullo vesicular",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Abolición o reducción localizada de ruidos respiratorios.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "matidez_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.7,
+        "SI": 0.3
+      },
+      "fuente_conceptual": "Auscultación torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "signos_tvp_cat": {
+      "variable": "signos_tvp_cat",
+      "nombre_legible": "Signos de trombosis venosa profunda",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Edema asimétrico o dolor en pantorrilla/muslo.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "inmovilizacion_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.8,
+        "SI": 0.2
+      },
+      "fuente_conceptual": "Exploración vascular periférica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "apnea_cat": {
+      "variable": "apnea_cat",
+      "nombre_legible": "Apnea o esfuerzo agónico",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Ausencia crítica de ventilación espontánea efectiva.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_paro_respiratorio"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Soporte vital avanzado",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "nivel_conciencia_cat": {
+      "variable": "nivel_conciencia_cat",
+      "nombre_legible": "Nivel de conciencia",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Estado neurológico clínico simplificado (AVPU).",
+      "estados": [
+        "ALERTA",
+        "SOMNOLIENTO",
+        "ESTUPOR_COMA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "ALERTA",
+        "SOMNOLIENTO",
+        "ESTUPOR_COMA"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "apnea_cat"
+      ],
+      "prevalencia_sintetica": {
+        "ALERTA": 0.64,
+        "SOMNOLIENTO": 0.21,
+        "ESTUPOR_COMA": 0.15
+      },
+      "fuente_conceptual": "Escala AVPU de urgencias",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "cianosis_cat": {
+      "variable": "cianosis_cat",
+      "nombre_legible": "Cianosis central o periférica",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Coloración azulada de mucosas/extremidades por desaturación.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "apnea_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.76,
+        "SI": 0.24
+      },
+      "fuente_conceptual": "Inspección clínica de hipoxemia",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "pulso_cat": {
+      "variable": "pulso_cat",
+      "nombre_legible": "Calidad de pulso central",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Palpación de pulso arterial central.",
+      "estados": [
+        "PRESENTE_REGULAR",
+        "DEBIL_FILIFORME",
+        "AUSENTE_MUY_DEBIL"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "PRESENTE_REGULAR",
+        "DEBIL_FILIFORME",
+        "AUSENTE_MUY_DEBIL"
+      ],
+      "dependencias": [
+        "dx_paro_respiratorio",
+        "fc_cat"
+      ],
+      "prevalencia_sintetica": {
+        "PRESENTE_REGULAR": 0.68,
+        "DEBIL_FILIFORME": 0.22,
+        "AUSENTE_MUY_DEBIL": 0.1
+      },
+      "fuente_conceptual": "Valoración hemodinámica urgente",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "infeccion_respiratoria_previa_cat": {
+      "variable": "infeccion_respiratoria_previa_cat",
+      "nombre_legible": "Infección respiratoria alta reciente",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Cuadro viral de vía aérea superior en días previos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.64,
+        "SI": 0.36
+      },
+      "fuente_conceptual": "Historia clínica de episodio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "contacto_covid_cat": {
+      "variable": "contacto_covid_cat",
+      "nombre_legible": "Contacto estrecho COVID-19",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición reciente a caso confirmado o sospechoso de SARS-CoV-2.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Vigilancia epidemiológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "vacunacion_covid_cat": {
+      "variable": "vacunacion_covid_cat",
+      "nombre_legible": "Estado de vacunación COVID-19",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Esquema de inmunización reportado.",
+      "estados": [
+        "NO_VACUNADO",
+        "INCOMPLETO",
+        "COMPLETO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_VACUNADO",
+        "INCOMPLETO",
+        "COMPLETO"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO_VACUNADO": 0.24,
+        "INCOMPLETO": 0.26,
+        "COMPLETO": 0.5
+      },
+      "fuente_conceptual": "Registro de inmunización",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "antecedente_cancer_cat": {
+      "variable": "antecedente_cancer_cat",
+      "nombre_legible": "Antecedente personal o familiar de cáncer",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Historia oncológica previa o en familiar de primer grado.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Antecedentes oncológicos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "antecedente_autoinmune_cat": {
+      "variable": "antecedente_autoinmune_cat",
+      "nombre_legible": "Enfermedad autoinmune / tejido conectivo",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Artritis reumatoide, esclerodermia u otras conectivopatías.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Antecedentes reumatológicos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "contacto_influenza_cat": {
+      "variable": "contacto_influenza_cat",
+      "nombre_legible": "Contacto cercano con síndrome gripal",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición reciente en domicilio, escuela o centro laboral.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Vigilancia estacional",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "vacunacion_influenza_cat": {
+      "variable": "vacunacion_influenza_cat",
+      "nombre_legible": "Vacunación estacional contra influenza",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Inmunización antigripal en la temporada actual.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.64,
+        "SI": 0.36
+      },
+      "fuente_conceptual": "Registro de vacunación",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "infecciones_recurrentes_cat": {
+      "variable": "infecciones_recurrentes_cat",
+      "nombre_legible": "Infecciones broncopulmonares recurrentes",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Dos o más episodios infecciosos respiratorios al año.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.7,
+        "SI": 0.3
+      },
+      "fuente_conceptual": "Historia clínica neumológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "antecedente_tuberculosis_cat": {
+      "variable": "antecedente_tuberculosis_cat",
+      "nombre_legible": "Antecedente de tuberculosis pulmonar",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Historia previa de infección tuberculosa tratada.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.86,
+        "SI": 0.14
+      },
+      "fuente_conceptual": "Antecedentes infecciosos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "contacto_tuberculosis_cat": {
+      "variable": "contacto_tuberculosis_cat",
+      "nombre_legible": "Contacto domiciliario/cercano con TB",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Contacto epidemiológico con caso bacilífero.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.8,
+        "SI": 0.2
+      },
+      "fuente_conceptual": "Control de tuberculosis",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "inmunosupresion_cat": {
+      "variable": "inmunosupresion_cat",
+      "nombre_legible": "Inmunosupresión",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "VIH, corticoterapia prolongada, quimioterapia o trasplante.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Antecedentes inmunológicos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "antecedente_cardiaco_cat": {
+      "variable": "antecedente_cardiaco_cat",
+      "nombre_legible": "Cardiopatía / insuficiencia cardíaca",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Antecedente de falla cardíaca o cardiopatía estructural.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Antecedentes cardiovasculares",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "inmovilizacion_cat": {
+      "variable": "inmovilizacion_cat",
+      "nombre_legible": "Inmovilización >=3 días",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Reposo en cama prolongado o viaje de larga duración reciente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "cirugia_reciente_cat",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.76,
+        "SI": 0.24
+      },
+      "fuente_conceptual": "Factores de riesgo tromboembólico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "cirugia_reciente_cat": {
+      "variable": "cirugia_reciente_cat",
+      "nombre_legible": "Cirugía mayor en las últimas 4 semanas",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Intervención quirúrgica reciente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Criterios de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "cancer_activo_cat": {
+      "variable": "cancer_activo_cat",
+      "nombre_legible": "Neoplasia maligna activa",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Cáncer activo o en tratamiento en los últimos 6 meses.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.86,
+        "SI": 0.14
+      },
+      "fuente_conceptual": "Criterios de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "antecedente_tromboembolico_cat": {
+      "variable": "antecedente_tromboembolico_cat",
+      "nombre_legible": "TVP o TEP previo",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Antecedente personal de enfermedad tromboembólica venosa.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.88,
+        "SI": 0.12
+      },
+      "fuente_conceptual": "Criterios de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "prueba_covid_cat": {
+      "variable": "prueba_covid_cat",
+      "nombre_legible": "Prueba diagnóstica COVID-19",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Antígeno o RT-PCR para SARS-CoV-2.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_covid_19",
+        "contacto_covid_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.5,
+        "NEGATIVA": 0.34,
+        "POSITIVA": 0.16
+      },
+      "fuente_conceptual": "Laboratorio microbiológico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "imagen_pulmon_cat": {
+      "variable": "imagen_pulmon_cat",
+      "nombre_legible": "Imagen pulmonar (Rx / TAC tórax)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Hallazgo radiológico o tomográfico de sospecha tumoral.",
+      "estados": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "NODULO_MASA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "NODULO_MASA"
+      ],
+      "dependencias": [
+        "dx_cancer_pulmon",
+        "hemoptisis_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.44,
+        "NORMAL": 0.34,
+        "NODULO_MASA": 0.22
+      },
+      "fuente_conceptual": "Radiología torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "patron_espirometrico_cat": {
+      "variable": "patron_espirometrico_cat",
+      "nombre_legible": "Patrón espirométrico",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen funcional",
+      "descripcion": "Clasificación ventilatoria funcional en espirometría.",
+      "estados": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "OBSTRUCTIVO",
+        "RESTRICTIVO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "OBSTRUCTIVO",
+        "RESTRICTIVO"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "capacidad_vital_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.44,
+        "NORMAL": 0.24,
+        "OBSTRUCTIVO": 0.12,
+        "RESTRICTIVO": 0.2
+      },
+      "fuente_conceptual": "Pruebas de función pulmonar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "capacidad_vital_cat": {
+      "variable": "capacidad_vital_cat",
+      "nombre_legible": "Capacidad vital forzada (CVF)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen funcional",
+      "descripcion": "Porcentaje del predicho de CVF.",
+      "estados": [
+        "NO_REALIZADA",
+        ">=80",
+        "50-79",
+        "<50"
+      ],
+      "unidad": "% predicho (categoría)",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        ">=80",
+        "50-79",
+        "<50"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.45,
+        ">=80": 0.25,
+        "50-79": 0.2,
+        "<50": 0.1
+      },
+      "fuente_conceptual": "Espirometría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tcar_cat": {
+      "variable": "tcar_cat",
+      "nombre_legible": "TCAR de tórax (alta resolución)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Hallazgo tomográfico intersticial (panalización/reticulación).",
+      "estados": [
+        "NO_REALIZADA",
+        "SIN_FIBROSIS",
+        "INDETERMINADO",
+        "FIBROSIS_TIPICA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "SIN_FIBROSIS",
+        "INDETERMINADO",
+        "FIBROSIS_TIPICA"
+      ],
+      "dependencias": [
+        "dx_fibrosis_pulmonar",
+        "disnea_cronica_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.5,
+        "SIN_FIBROSIS": 0.26,
+        "INDETERMINADO": 0.11,
+        "FIBROSIS_TIPICA": 0.13
+      },
+      "fuente_conceptual": "Consenso ATS/ERS EPI",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "prueba_influenza_cat": {
+      "variable": "prueba_influenza_cat",
+      "nombre_legible": "Prueba rápida / molecular influenza",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Detección viral de influenza A/B.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_influenza",
+        "contacto_influenza_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.52,
+        "NEGATIVA": 0.34,
+        "POSITIVA": 0.14
+      },
+      "fuente_conceptual": "Diagnóstico virológico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "tac_bronquiectasias_cat": {
+      "variable": "tac_bronquiectasias_cat",
+      "nombre_legible": "TAC de tórax (dilatación bronquial)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Evaluación tomográfica de dilataciones bronquiales irreversibles.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVO",
+        "COMPATIBLE"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVO",
+        "COMPATIBLE"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias",
+        "esputo_purulento_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.52,
+        "NEGATIVO": 0.32,
+        "COMPATIBLE": 0.16
+      },
+      "fuente_conceptual": "Radiología torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "baciloscopia_cat": {
+      "variable": "baciloscopia_cat",
+      "nombre_legible": "Baciloscopia de esputo (BK)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Microscopía para bacilos ácido-alcohol resistentes.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "tos_mayor_2_semanas_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.45,
+        "NEGATIVA": 0.41,
+        "POSITIVA": 0.14
+      },
+      "fuente_conceptual": "Laboratorio de tuberculosis",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "genexpert_cat": {
+      "variable": "genexpert_cat",
+      "nombre_legible": "Prueba molecular GeneXpert MTB/RIF",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Amplificación rápida de ADN de Mycobacterium tuberculosis.",
+      "estados": [
+        "NO_REALIZADA",
+        "NO_DETECTADO",
+        "DETECTADO"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NO_DETECTADO",
+        "DETECTADO"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "baciloscopia_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.55,
+        "NO_DETECTADO": 0.32,
+        "DETECTADO": 0.13
+      },
+      "fuente_conceptual": "Diagnóstico molecular TB",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "radiografia_tuberculosis_cat": {
+      "variable": "radiografia_tuberculosis_cat",
+      "nombre_legible": "Radiografía de tórax (patrón TB)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Infiltrados apicales, cavitaciones o patrón miliar.",
+      "estados": [
+        "NO_REALIZADA",
+        "NORMAL_NO_SUGESTIVA",
+        "SUGESTIVA_TB"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NORMAL_NO_SUGESTIVA",
+        "SUGESTIVA_TB"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "tos_mayor_2_semanas_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.42,
+        "NORMAL_NO_SUGESTIVA": 0.38,
+        "SUGESTIVA_TB": 0.2
+      },
+      "fuente_conceptual": "Radiología torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "radiografia_derrame_cat": {
+      "variable": "radiografia_derrame_cat",
+      "nombre_legible": "Radiografía de tórax (derrame)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Borramiento de seno costofrénico u opacidad pleural.",
+      "estados": [
+        "NO_REALIZADA",
+        "SIN_DERRAME",
+        "DERRAME_PROBABLE"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "SIN_DERRAME",
+        "DERRAME_PROBABLE"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "matidez_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.38,
+        "SIN_DERRAME": 0.4,
+        "DERRAME_PROBABLE": 0.22
+      },
+      "fuente_conceptual": "Radiología pleural",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "ecografia_pleural_cat": {
+      "variable": "ecografia_pleural_cat",
+      "nombre_legible": "Ecografía pleural",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Confirmación ecográfica de líquido libre en espacio pleural.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "radiografia_derrame_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.54,
+        "NEGATIVA": 0.28,
+        "POSITIVA": 0.18
+      },
+      "fuente_conceptual": "Ultrasonido pulmonar a pie de cama",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "liquido_pleural_cat": {
+      "variable": "liquido_pleural_cat",
+      "nombre_legible": "Análisis bioquímico de líquido pleural",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Laboratorio",
+      "descripcion": "Clasificación según criterios bioquímicos tras toracocentesis.",
+      "estados": [
+        "NO_REALIZADO",
+        "TRASUDADO",
+        "EXUDADO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_REALIZADO",
+        "TRASUDADO",
+        "EXUDADO"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "antecedente_cardiaco_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADO": 0.62,
+        "TRASUDADO": 0.17,
+        "EXUDADO": 0.21
+      },
+      "fuente_conceptual": "Criterios de Light",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "wells_cat": {
+      "variable": "wells_cat",
+      "nombre_legible": "Puntuación clínica de Wells (TEP)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Escala clínica",
+      "descripcion": "Probabilidad clínica pretest para tromboembolia pulmonar.",
+      "estados": [
+        "BAJA",
+        "MODERADA",
+        "ALTA"
+      ],
+      "unidad": "nivel de riesgo",
+      "valores_permitidos": [
+        "BAJA",
+        "MODERADA",
+        "ALTA"
+      ],
+      "dependencias": [
+        "signos_tvp_cat",
+        "inmovilizacion_cat",
+        "cirugia_reciente_cat",
+        "cancer_activo_cat",
+        "antecedente_tromboembolico_cat",
+        "fc_cat",
+        "hemoptisis_cat"
+      ],
+      "prevalencia_sintetica": {
+        "BAJA": 0.52,
+        "MODERADA": 0.32,
+        "ALTA": 0.16
+      },
+      "fuente_conceptual": "Escala de Wells",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "dimero_d_cat": {
+      "variable": "dimero_d_cat",
+      "nombre_legible": "Dímero D",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Laboratorio",
+      "descripcion": "Nivel cualitativo de dímero D ajustado por sospecha clínica.",
+      "estados": [
+        "NO_REALIZADO",
+        "NORMAL",
+        "ELEVADO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_REALIZADO",
+        "NORMAL",
+        "ELEVADO"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "wells_cat",
+        "cancer_activo_cat",
+        "cirugia_reciente_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADO": 0.35,
+        "NORMAL": 0.34,
+        "ELEVADO": 0.31
+      },
+      "fuente_conceptual": "Laboratorio hemostático",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "angiotomografia_cat": {
+      "variable": "angiotomografia_cat",
+      "nombre_legible": "Angiotomografía pulmonar (AngioTC)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Estudio vascular pulmonar para defectos de repleción.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_embolia_pulmonar",
+        "dimero_d_cat",
+        "wells_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.58,
+        "NEGATIVA": 0.29,
+        "POSITIVA": 0.13
+      },
+      "fuente_conceptual": "Imagenología vascular pulmonar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "inicio_menor_7_dias_cat": {
+      "variable": "inicio_menor_7_dias_cat",
+      "nombre_legible": "Inicio agudo <7 días",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Empeoramiento clínico dentro de los 7 días de la injuria conocida.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.44,
+        "SI": 0.56
+      },
+      "fuente_conceptual": "Definición de Berlín para SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "sepsis_neumonia_aspiracion_cat": {
+      "variable": "sepsis_neumonia_aspiracion_cat",
+      "nombre_legible": "Factor desencadenante (sepsis/neumonía/aspiración)",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Injuria pulmonar directa o indirecta desencadenante.",
+      "estados": [
+        "NINGUNO",
+        "NEUMONIA",
+        "SEPSIS",
+        "ASPIRACION_TRAUMA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NINGUNO",
+        "NEUMONIA",
+        "SEPSIS",
+        "ASPIRACION_TRAUMA"
+      ],
+      "dependencias": [
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "NINGUNO": 0.38,
+        "NEUMONIA": 0.3,
+        "SEPSIS": 0.22,
+        "ASPIRACION_TRAUMA": 0.1
+      },
+      "fuente_conceptual": "Definición de Berlín para SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "pao2_cat": {
+      "variable": "pao2_cat",
+      "nombre_legible": "Presión arterial de oxígeno (PaO2)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Gasometría arterial",
+      "descripcion": "Oxigenación arterial discretizada por gravedad.",
+      "estados": [
+        "<=60",
+        "61-80",
+        ">80"
+      ],
+      "unidad": "mmHg (categoría)",
+      "valores_permitidos": [
+        "<=60",
+        "61-80",
+        ">80"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "<=60": 0.28,
+        "61-80": 0.36,
+        ">80": 0.36
+      },
+      "fuente_conceptual": "Gasometría arterial",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "fio2_cat": {
+      "variable": "fio2_cat",
+      "nombre_legible": "Fracción inspirada de oxígeno (FiO2)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Soporte respiratorio",
+      "descripcion": "Concentración de O2 administrada.",
+      "estados": [
+        "<=0.40",
+        "0.41-0.60",
+        ">0.60"
+      ],
+      "unidad": "fracción (categoría)",
+      "valores_permitidos": [
+        "<=0.40",
+        "0.41-0.60",
+        ">0.60"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "<=0.40": 0.5,
+        "0.41-0.60": 0.28,
+        ">0.60": 0.22
+      },
+      "fuente_conceptual": "Soporte oxigenatorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "relacion_pao2_fio2_cat": {
+      "variable": "relacion_pao2_fio2_cat",
+      "nombre_legible": "Relación PaO2/FiO2 (PaFi)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Índice de oxigenación",
+      "descripcion": "Índice de severidad de hipoxemia derivado de PaO2 y FiO2.",
+      "estados": [
+        "<=100",
+        "101-200",
+        "201-300",
+        ">300"
+      ],
+      "unidad": "mmHg (categoría)",
+      "valores_permitidos": [
+        "<=100",
+        "101-200",
+        "201-300",
+        ">300"
+      ],
+      "dependencias": [
+        "pao2_cat",
+        "fio2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "<=100": 0.16,
+        "101-200": 0.26,
+        "201-300": 0.28,
+        ">300": 0.3
+      },
+      "fuente_conceptual": "Criterios de oxigenación SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "peep_cat": {
+      "variable": "peep_cat",
+      "nombre_legible": "PEEP / CPAP aplicada",
+      "categoria": "otra",
+      "etiqueta_categoria": "Soporte ventilatorio",
+      "descripcion": "Presión positiva al final de la espiración.",
+      "estados": [
+        "SIN_PEEP",
+        "<5",
+        "5-10",
+        ">10"
+      ],
+      "unidad": "cmH2O (categoría)",
+      "valores_permitidos": [
+        "SIN_PEEP",
+        "<5",
+        "5-10",
+        ">10"
+      ],
+      "dependencias": [
+        "dx_sdra",
+        "ventilacion_cat"
+      ],
+      "prevalencia_sintetica": {
+        "SIN_PEEP": 0.42,
+        "<5": 0.14,
+        "5-10": 0.28,
+        ">10": 0.16
+      },
+      "fuente_conceptual": "Parámetros de ventilación mecánica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "opacidades_bilaterales_cat": {
+      "variable": "opacidades_bilaterales_cat",
+      "nombre_legible": "Opacidades pulmonares bilaterales",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Infiltrados bilaterales no explicados solo por derrames o nódulos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_sdra",
+        "relacion_pao2_fio2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.62,
+        "SI": 0.38
+      },
+      "fuente_conceptual": "Radiología de SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "edema_no_cardiogenico_cat": {
+      "variable": "edema_no_cardiogenico_cat",
+      "nombre_legible": "Falla respiratoria no explicada por edema cardíaco",
+      "categoria": "otra",
+      "etiqueta_categoria": "Valoración hemodinámica",
+      "descripcion": "Evaluación clínica/ecocardiográfica que descarta sobrecarga cardiogénica exclusiva.",
+      "estados": [
+        "NO_EVALUADO",
+        "CARDIOGENICO_PROBABLE",
+        "NO_CARDIOGENICO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_EVALUADO",
+        "CARDIOGENICO_PROBABLE",
+        "NO_CARDIOGENICO"
+      ],
+      "dependencias": [
+        "dx_sdra",
+        "opacidades_bilaterales_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_EVALUADO": 0.35,
+        "CARDIOGENICO_PROBABLE": 0.28,
+        "NO_CARDIOGENICO": 0.37
+      },
+      "fuente_conceptual": "Criterios de Berlín",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "ventilacion_cat": {
+      "variable": "ventilacion_cat",
+      "nombre_legible": "Soporte ventilatorio",
+      "categoria": "otra",
+      "etiqueta_categoria": "Intervención",
+      "descripcion": "Modalidad ventilatoria empleada.",
+      "estados": [
+        "ESPONTANEA",
+        "NO_INVASIVA",
+        "INVASIVA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "ESPONTANEA",
+        "NO_INVASIVA",
+        "INVASIVA"
+      ],
+      "dependencias": [
+        "relacion_pao2_fio2_cat",
+        "rr_cat"
+      ],
+      "prevalencia_sintetica": {
+        "ESPONTANEA": 0.54,
+        "NO_INVASIVA": 0.22,
+        "INVASIVA": 0.24
+      },
+      "fuente_conceptual": "Soporte crítico respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "ventilacion_asistida_cat": {
+      "variable": "ventilacion_asistida_cat",
+      "nombre_legible": "Ventilación asistida / bolsa-mascarilla / intubación",
+      "categoria": "otra",
+      "etiqueta_categoria": "Intervención urgente",
+      "descripcion": "Necesidad inmediata de asistencia ventilatoria artificial.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "apnea_cat",
+        "nivel_conciencia_cat",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Reanimación respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    "causa_precipitante_cat": {
+      "variable": "causa_precipitante_cat",
+      "nombre_legible": "Causa precipitante aguda",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Factor agudo desencadenante del deterioro ventilatorio.",
+      "estados": [
+        "NINGUNA_IDENTIFICADA",
+        "OBSTRUCCION_VIA_AEREA",
+        "DEPRESION_SNC_FARMACOS",
+        "FALLA_RESPIRATORIA_AGUDA",
+        "TRAUMA_NEUROLOGICO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NINGUNA_IDENTIFICADA",
+        "OBSTRUCCION_VIA_AEREA",
+        "DEPRESION_SNC_FARMACOS",
+        "FALLA_RESPIRATORIA_AGUDA",
+        "TRAUMA_NEUROLOGICO"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NINGUNA_IDENTIFICADA": 0.42,
+        "OBSTRUCCION_VIA_AEREA": 0.14,
+        "DEPRESION_SNC_FARMACOS": 0.16,
+        "FALLA_RESPIRATORIA_AGUDA": 0.18,
+        "TRAUMA_NEUROLOGICO": 0.1
+      },
+      "fuente_conceptual": "Etiología de urgencias críticas",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  }
+}
