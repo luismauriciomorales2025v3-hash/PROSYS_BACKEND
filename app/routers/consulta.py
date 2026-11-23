@@ -6,7 +6,7 @@ from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import obtener_usuario_actual
+from app.core.dependencies import exigir_admin_o_especialista
 from app.database import get_db
 from app.models.consulta import Consulta
 from app.models.detalle_consulta import DetalleConsulta
@@ -140,7 +140,7 @@ def _extraer_resumen_ranking(resultado_probabilistico: dict[str, Any]) -> tuple[
 )
 def crear_consulta_completa(
     payload: ConsultaCompletaRequest,
-    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
     db: Session = Depends(get_db),
 ) -> ConsultaCompletaResponse:
     paciente = (
@@ -399,7 +399,7 @@ def listar_consultas_historial(
     busqueda: str | None = Query(default=None),
     salto: int = Query(default=0, ge=0),
     limite: int = Query(default=20, ge=1, le=100),
-    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
     db: Session = Depends(get_db),
 ) -> ConsultaHistorialListaResponse:
     consulta_base = (
@@ -454,7 +454,7 @@ def listar_consultas_historial(
 )
 def obtener_detalle_consulta(
     id_consulta: int,
-    usuario_actual: Usuario = Depends(obtener_usuario_actual),
+    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
     db: Session = Depends(get_db),
 ) -> ConsultaHistorialDetalleResponse:
     fila = (
