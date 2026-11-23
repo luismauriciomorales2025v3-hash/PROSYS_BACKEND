@@ -1,4 +1,6 @@
 {
+  "estado_documental": "HISTORICO_NO_OPERATIVO",
+  "nota_historica": "Registro histórico de investigación SUSALUD 2025. Los artefactos anteriores fueron retirados de las carpetas operativas y reemplazados por los 12 modelos sintéticos EXPERIMENTAL_EN_MEJORA en app/modelos_bayesianos_sinteticos/.",
   "version": "1.0.0",
   "fecha_generacion_utc": "2026-11-22T19:12:25.407206+00:00",
   "estado_general": "ENTRENAMIENTO_Y_EVALUACION_COMPLETADOS",

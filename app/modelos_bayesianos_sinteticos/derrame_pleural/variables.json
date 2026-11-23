@@ -1,0 +1,341 @@
+{
+  "modelo_id": "derrame_pleural",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_derrame_pleural",
+    "nombre_legible": "Derrame pleural (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para derrame pleural.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "antecedente_cardiaco_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.82,
+      "1": 0.18
+    },
+    "fuente_conceptual": "CIE-10 J90 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "disnea_cat",
+      "nombre_legible": "Disnea",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dificultad respiratoria referida.",
+      "estados": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.48,
+        "LEVE": 0.28,
+        "MODERADA_SEVERA": 0.24
+      },
+      "fuente_conceptual": "Escala clínica funcional respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "dolor_pleuritico_cat",
+      "nombre_legible": "Dolor pleurítico",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor torácico punzante que empeora con la inspiración o tos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.68,
+        "SI": 0.32
+      },
+      "fuente_conceptual": "Semiología pleural",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tos_cat",
+      "nombre_legible": "Tos",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Presencia de tos al momento de la evaluación.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.42,
+        "SI": 0.58
+      },
+      "fuente_conceptual": "Semiología respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "matidez_cat",
+      "nombre_legible": "Matidez a la percusión",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Disminución de sonoridad torácica en base pulmonar.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Semiología física pleural",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "disminucion_murmullo_cat",
+      "nombre_legible": "Disminución del murmullo vesicular",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Abolición o reducción localizada de ruidos respiratorios.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "matidez_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.7,
+        "SI": 0.3
+      },
+      "fuente_conceptual": "Auscultación torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "radiografia_derrame_cat",
+      "nombre_legible": "Radiografía de tórax (derrame)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Borramiento de seno costofrénico u opacidad pleural.",
+      "estados": [
+        "NO_REALIZADA",
+        "SIN_DERRAME",
+        "DERRAME_PROBABLE"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "SIN_DERRAME",
+        "DERRAME_PROBABLE"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "matidez_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.38,
+        "SIN_DERRAME": 0.4,
+        "DERRAME_PROBABLE": 0.22
+      },
+      "fuente_conceptual": "Radiología pleural",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "ecografia_pleural_cat",
+      "nombre_legible": "Ecografía pleural",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Confirmación ecográfica de líquido libre en espacio pleural.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "radiografia_derrame_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.54,
+        "NEGATIVA": 0.28,
+        "POSITIVA": 0.18
+      },
+      "fuente_conceptual": "Ultrasonido pulmonar a pie de cama",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "liquido_pleural_cat",
+      "nombre_legible": "Análisis bioquímico de líquido pleural",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Laboratorio",
+      "descripcion": "Clasificación según criterios bioquímicos tras toracocentesis.",
+      "estados": [
+        "NO_REALIZADO",
+        "TRASUDADO",
+        "EXUDADO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_REALIZADO",
+        "TRASUDADO",
+        "EXUDADO"
+      ],
+      "dependencias": [
+        "dx_derrame_pleural",
+        "antecedente_cardiaco_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADO": 0.62,
+        "TRASUDADO": 0.17,
+        "EXUDADO": 0.21
+      },
+      "fuente_conceptual": "Criterios de Light",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "antecedente_cardiaco_cat",
+      "nombre_legible": "Cardiopatía / insuficiencia cardíaca",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Antecedente de falla cardíaca o cardiopatía estructural.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.72,
+        "SI": 0.28
+      },
+      "fuente_conceptual": "Antecedentes cardiovasculares",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 11
+}

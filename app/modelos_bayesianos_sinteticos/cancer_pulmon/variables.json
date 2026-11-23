@@ -1,0 +1,363 @@
+{
+  "modelo_id": "cancer_pulmon",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_cancer_pulmon",
+    "nombre_legible": "Cáncer de pulmón (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para cáncer de pulmón.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "tabaquismo_cat",
+      "paquetes_anio_cat",
+      "antecedente_cancer_cat",
+      "exposicion_ocupacional_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.85,
+      "1": 0.15
+    },
+    "fuente_conceptual": "CIE-10 C34 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "sexo_cat",
+      "nombre_legible": "Sexo registrado",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Sexo biológico categórico.",
+      "estados": [
+        "F",
+        "M"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "F",
+        "M"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "F": 0.48,
+        "M": 0.52
+      },
+      "fuente_conceptual": "Codificación demográfica clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tabaquismo_cat",
+      "nombre_legible": "Tabaquismo",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Condición de consumo de tabaco.",
+      "estados": [
+        "NUNCA",
+        "EXFUMADOR",
+        "ACTIVO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NUNCA",
+        "EXFUMADOR",
+        "ACTIVO"
+      ],
+      "dependencias": [
+        "grupo_edad",
+        "sexo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NUNCA": 0.52,
+        "EXFUMADOR": 0.26,
+        "ACTIVO": 0.22
+      },
+      "fuente_conceptual": "Historia clínica neumológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "paquetes_anio_cat",
+      "nombre_legible": "Carga tabáquica (paquetes-año)",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición acumulada estimada a tabaco.",
+      "estados": [
+        "0",
+        "1-19",
+        "20-39",
+        ">=40"
+      ],
+      "unidad": "paquetes-año (categoría)",
+      "valores_permitidos": [
+        "0",
+        "1-19",
+        "20-39",
+        ">=40"
+      ],
+      "dependencias": [
+        "tabaquismo_cat",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "0": 0.52,
+        "1-19": 0.22,
+        "20-39": 0.16,
+        ">=40": 0.1
+      },
+      "fuente_conceptual": "Cribado oncológico torácico",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tos_persistente_cat",
+      "nombre_legible": "Tos persistente",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Tos mantenida >=3 semanas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_cancer_pulmon",
+        "tabaquismo_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.65,
+        "SI": 0.35
+      },
+      "fuente_conceptual": "Guías clínicas respiratorias",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "hemoptisis_cat",
+      "nombre_legible": "Hemoptisis",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Expectoración con sangre o estrías hemáticas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Signo de alarma respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "perdida_peso_cat",
+      "nombre_legible": "Pérdida de peso no intencionada",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Descenso ponderal significativo (>=5 %).",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Evaluación constitucional",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "dolor_toracico_cat",
+      "nombre_legible": "Dolor torácico",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dolor o malestar torácico asociado.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*",
+        "tos_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.68,
+        "SI": 0.32
+      },
+      "fuente_conceptual": "Anamnesis torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "disnea_cat",
+      "nombre_legible": "Disnea",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dificultad respiratoria referida.",
+      "estados": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.48,
+        "LEVE": 0.28,
+        "MODERADA_SEVERA": 0.24
+      },
+      "fuente_conceptual": "Escala clínica funcional respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "imagen_pulmon_cat",
+      "nombre_legible": "Imagen pulmonar (Rx / TAC tórax)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Hallazgo radiológico o tomográfico de sospecha tumoral.",
+      "estados": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "NODULO_MASA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NORMAL",
+        "NODULO_MASA"
+      ],
+      "dependencias": [
+        "dx_cancer_pulmon",
+        "hemoptisis_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.44,
+        "NORMAL": 0.34,
+        "NODULO_MASA": 0.22
+      },
+      "fuente_conceptual": "Radiología torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "antecedente_cancer_cat",
+      "nombre_legible": "Antecedente personal o familiar de cáncer",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Historia oncológica previa o en familiar de primer grado.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Antecedentes oncológicos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "exposicion_ocupacional_cat",
+      "nombre_legible": "Exposición ocupacional inhalatoria",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Exposición crónica a sílice, asbesto, humos o polvos minerales/orgánicos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Anamnesis ocupacional neumológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 12
+}

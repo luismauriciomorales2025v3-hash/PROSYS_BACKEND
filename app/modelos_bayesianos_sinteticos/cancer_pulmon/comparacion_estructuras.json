@@ -1,0 +1,49 @@
+{
+  "modelo_id": "cancer_pulmon",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 13,
+      "numero_aristas": 12,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0077067278,
+      "max_prob_cpd": 0.8951997935,
+      "roc_auc_validacion": 0.921373,
+      "pr_auc_validacion": 0.776777,
+      "brier_score_validacion": 0.072868,
+      "log_loss_validacion": 0.246102,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 13,
+      "numero_aristas": 23,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0077067278,
+      "max_prob_cpd": 0.9673075968,
+      "roc_auc_validacion": 0.924625,
+      "pr_auc_validacion": 0.783005,
+      "brier_score_validacion": 0.070581,
+      "log_loss_validacion": 0.238839,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 13,
+      "numero_aristas": 15,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0037821483,
+      "max_prob_cpd": 0.9962178517,
+      "roc_auc_validacion": 0.923626,
+      "pr_auc_validacion": 0.782607,
+      "brier_score_validacion": 0.071146,
+      "log_loss_validacion": 0.240766,
+      "notas": []
+    }
+  ]
+}

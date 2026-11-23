@@ -1,0 +1,148 @@
+{
+  "modelo_id": "bronquitis_aguda",
+  "nombre_modelo": "modelo_bronquitis_aguda_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:33.401631+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_bronquitis_aguda_v1.csv.gz",
+  "dataset_sha256": "385e99058397f9b9b0f7bb8a49e207096430d72a5900d53753ded0667d5c377e",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 3672,
+    "n_val": 3000,
+    "pos_val": 787,
+    "n_test": 3000,
+    "pos_test": 787,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "tabaquismo_cat"
+    ],
+    [
+      "tabaquismo_cat",
+      "esputo_cat"
+    ],
+    [
+      "tabaquismo_cat",
+      "sibilancias_cat"
+    ],
+    [
+      "tabaquismo_cat",
+      "duracion_sintomas_cat"
+    ],
+    [
+      "esputo_cat",
+      "tipo_tos_cat"
+    ],
+    [
+      "esputo_cat",
+      "rr_cat"
+    ],
+    [
+      "esputo_cat",
+      "fiebre_cat"
+    ],
+    [
+      "tipo_tos_cat",
+      "tos_cat"
+    ],
+    [
+      "rr_cat",
+      "spo2_cat"
+    ],
+    [
+      "fiebre_cat",
+      "temperatura_cat"
+    ],
+    [
+      "tos_cat",
+      "dolor_toracico_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "grupo_edad"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "tos_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "tipo_tos_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "duracion_sintomas_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "esputo_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "fiebre_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "temperatura_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "rr_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "spo2_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "sibilancias_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "dolor_toracico_cat"
+    ],
+    [
+      "dx_bronquitis_aguda",
+      "tabaquismo_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0207936563,
+    "max_prob_cpd": 0.9792063437,
+    "numero_nodos": 13,
+    "numero_aristas": 23,
+    "numero_cpds": 13,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_bronquitis_aguda_sintetico_v1.pkl",
+  "sha256_pkl": "061b2588c4e469868c28d355c13f334f3afe9cefaeb4431de003fe3f3d479592"
+}

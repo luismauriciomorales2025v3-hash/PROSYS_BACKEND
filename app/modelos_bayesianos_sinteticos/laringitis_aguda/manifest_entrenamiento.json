@@ -1,0 +1,124 @@
+{
+  "modelo_id": "laringitis_aguda",
+  "nombre_modelo": "modelo_laringitis_aguda_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:34.597575+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_laringitis_aguda_v1.csv.gz",
+  "dataset_sha256": "5307e1119247445780e819083321500cc2ec3f0711678e19f54344e766c9103f",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 3126,
+    "n_val": 3000,
+    "pos_val": 670,
+    "n_test": 3000,
+    "pos_test": 670,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "estridor_cat"
+    ],
+    [
+      "grupo_edad",
+      "duracion_sintomas_cat"
+    ],
+    [
+      "duracion_sintomas_cat",
+      "disfonia_cat"
+    ],
+    [
+      "disfonia_cat",
+      "infeccion_respiratoria_previa_cat"
+    ],
+    [
+      "infeccion_respiratoria_previa_cat",
+      "odinofagia_cat"
+    ],
+    [
+      "odinofagia_cat",
+      "tos_seca_cat"
+    ],
+    [
+      "tos_seca_cat",
+      "fiebre_cat"
+    ],
+    [
+      "fiebre_cat",
+      "temperatura_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "grupo_edad"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "disfonia_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "odinofagia_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "tos_seca_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "estridor_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "fiebre_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "temperatura_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "duracion_sintomas_cat"
+    ],
+    [
+      "dx_laringitis_aguda",
+      "infeccion_respiratoria_previa_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0275147929,
+    "max_prob_cpd": 0.9518803672,
+    "numero_nodos": 10,
+    "numero_aristas": 17,
+    "numero_cpds": 10,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_laringitis_aguda_sintetico_v1.pkl",
+  "sha256_pkl": "375f3c2c3c8bd1a28815c1cef8f5b2ece38793f3d118fb44d19766866b12bc18"
+}

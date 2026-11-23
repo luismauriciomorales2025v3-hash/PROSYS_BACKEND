@@ -1,0 +1,148 @@
+{
+  "modelo_id": "influenza",
+  "nombre_modelo": "modelo_influenza_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:41.731112+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_influenza_v1.csv.gz",
+  "dataset_sha256": "36a7230bc9b547b8ac727af8bbc8f86cf95cf01fe4ef9ec7a4993d1af266e497",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 3436,
+    "n_val": 3000,
+    "pos_val": 737,
+    "n_test": 3000,
+    "pos_test": 736,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "vacunacion_influenza_cat"
+    ],
+    [
+      "grupo_edad",
+      "cefalea_cat"
+    ],
+    [
+      "vacunacion_influenza_cat",
+      "contacto_influenza_cat"
+    ],
+    [
+      "cefalea_cat",
+      "fiebre_cat"
+    ],
+    [
+      "contacto_influenza_cat",
+      "prueba_influenza_cat"
+    ],
+    [
+      "fiebre_cat",
+      "temperatura_cat"
+    ],
+    [
+      "temperatura_cat",
+      "tos_cat"
+    ],
+    [
+      "tos_cat",
+      "fatiga_cat"
+    ],
+    [
+      "tos_cat",
+      "inicio_subito_cat"
+    ],
+    [
+      "fatiga_cat",
+      "mialgias_cat"
+    ],
+    [
+      "fatiga_cat",
+      "odinofagia_cat"
+    ],
+    [
+      "dx_influenza",
+      "grupo_edad"
+    ],
+    [
+      "dx_influenza",
+      "inicio_subito_cat"
+    ],
+    [
+      "dx_influenza",
+      "fiebre_cat"
+    ],
+    [
+      "dx_influenza",
+      "tos_cat"
+    ],
+    [
+      "dx_influenza",
+      "odinofagia_cat"
+    ],
+    [
+      "dx_influenza",
+      "mialgias_cat"
+    ],
+    [
+      "dx_influenza",
+      "cefalea_cat"
+    ],
+    [
+      "dx_influenza",
+      "fatiga_cat"
+    ],
+    [
+      "dx_influenza",
+      "temperatura_cat"
+    ],
+    [
+      "dx_influenza",
+      "contacto_influenza_cat"
+    ],
+    [
+      "dx_influenza",
+      "prueba_influenza_cat"
+    ],
+    [
+      "dx_influenza",
+      "vacunacion_influenza_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0331276422,
+    "max_prob_cpd": 0.8427389913,
+    "numero_nodos": 13,
+    "numero_aristas": 23,
+    "numero_cpds": 13,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_influenza_sintetico_v1.pkl",
+  "sha256_pkl": "343668fb08cacfe9cc9f14642d123f0e2c5b7c7a67407594333a91ab5e7beb3e"
+}

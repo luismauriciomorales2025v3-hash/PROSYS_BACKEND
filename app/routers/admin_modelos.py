@@ -39,8 +39,10 @@ from app.schemas.admin_modelos import (
     SolicitudSimulacionAdmin,
     TablaCpdAdmin,
 )
+from app.services.generador_datos_sinteticos_respiratorios import (
+    DICCIONARIO_VARIABLES_SINTETICAS,
+)
 from app.services.inferencia_epidemiologica import (
-    DICCIONARIO_VARIABLES_EPIDEMIOLOGICAS,
     listar_catalogo_admin as listar_catalogo_admin_srv,
     obtener_detalle_no_clinico_catalogo,
     obtener_modelo_bn_catalogo,
@@ -133,9 +135,13 @@ def _convertir_a_nativo(valor: Any) -> Any:
 def _metadatos_presentacion(nombre_variable: str) -> tuple[str, CategoriaNodo, str]:
     if nombre_variable in DICCIONARIO_VARIABLES:
         return DICCIONARIO_VARIABLES[nombre_variable]
-    if nombre_variable in DICCIONARIO_VARIABLES_EPIDEMIOLOGICAS:
-        nombre_leg, cat, etq = DICCIONARIO_VARIABLES_EPIDEMIOLOGICAS[nombre_variable]
-        return nombre_leg, cat, etq  # type: ignore[return-value]
+    if nombre_variable in DICCIONARIO_VARIABLES_SINTETICAS:
+        info = DICCIONARIO_VARIABLES_SINTETICAS[nombre_variable]
+        return (
+            str(info["nombre_legible"]),
+            str(info["categoria"]),  # type: ignore[return-value]
+            str(info["etiqueta_categoria"]),
+        )
     return (nombre_variable, "otra", "Variable clínica")
 
 
@@ -548,6 +554,9 @@ def obtener_detalle_catalogo_admin(
             nombre_modelo=det_c.nombre_modelo,
             version=det_c.version,
             estado=det_c.estado,
+            origen_datos="COHORTE_CLINICA_V1",
+            uso_clinico=True,
+            ranking_clinico=True,
             tipo_modelo=det_c.tipo_modelo,
             estructura=det_c.estructura,
             estimador=det_c.estimador,
@@ -640,6 +649,15 @@ def simular_catalogo_admin(
     inicio = time.perf_counter()
     if tipo_norm == "clinico":
         sim_c = simular_inferencia_admin(clave, solicitud, admin)
+        descartadas_clinicas = {
+            str(item.get("variable") or f"var_{idx}"): {
+                "valor": str(item.get("valor", "")),
+                "motivo": str(item.get("motivo", "Descartada por validación del modelo.")),
+            }
+            if isinstance(item, dict)
+            else {"valor": str(item), "motivo": "Descartada por validación del modelo."}
+            for idx, item in enumerate(sim_c.evidencias_descartadas)
+        }
         return RespuestaSimulacionCatalogoAdmin(
             tipo_categoria="clinico",
             modelo_id=sim_c.enfermedad,
@@ -650,7 +668,7 @@ def simular_catalogo_admin(
             probabilidad_ausencia=sim_c.probabilidad_ausencia,
             probabilidad_porcentaje=sim_c.probabilidad_porcentaje,
             evidencias_utilizadas=sim_c.evidencias_utilizadas,
-            evidencias_descartadas=sim_c.evidencias_descartadas,
+            evidencias_descartadas=descartadas_clinicas,
             avisos_simulacion=sim_c.avisos_simulacion,
             duracion_ms=sim_c.duracion_ms,
         )

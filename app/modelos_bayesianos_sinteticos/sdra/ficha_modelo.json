@@ -1,0 +1,35 @@
+{
+  "modelo_id": "sdra",
+  "nombre": "SDRA (Sintético)",
+  "nombre_modelo": "modelo_sdra_sintetico_v1",
+  "version": "1.0.0",
+  "regla_cie10": "J80",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "etiquetas_administrativas": [
+    "EXPERIMENTAL EN MEJORA",
+    "Entrenamiento sintético",
+    "Sin validación clínica",
+    "Solo administrador",
+    "Simulación habilitada",
+    "No incluido en diagnóstico clínico"
+  ],
+  "fuente_datos": "Cohorte sintética independiente con dependencias probabilísticas y ruido estocástico (sin datos SUSALUD ni MIMIC).",
+  "reglas_generacion_principales": [
+    "Coherencia fisiológica explícita entre pao2_cat, fio2_cat y relacion_pao2_fio2_cat con variabilidad de medición.",
+    "SpO2 baja se asocia a PaO2 reducida, FiO2 elevada, PEEP >=5, taquipnea y ventilación mecánica.",
+    "Imitadores de edema cardiogénico / neumonía bilateral producen consolidaciones sin cumplir todos los criterios de Berlín."
+  ],
+  "advertencia_obligatoria": "Modelo EXPERIMENTAL EN MEJORA entrenado con datos 100 % SINTÉTICOS. Sin validación clínica. Excluido de consultas, diagnóstico clínico, ranking y conclusión.",
+  "limitaciones": [
+    "Entrenado y evaluado exclusivamente sobre cohortes sintéticas generadas algorítmicamente (semilla 42).",
+    "Sus métricas miden consistencia probabilística frente a reglas generativas con ruido y no rendimiento hospitalario real.",
+    "No posee validación clínica prospectiva ni reemplaza al criterio médico.",
+    "Habilitado exclusivamente para exploración y simulación administrativa de solo lectura."
+  ]
+}

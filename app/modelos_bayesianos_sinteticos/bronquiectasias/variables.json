@@ -1,0 +1,311 @@
+{
+  "modelo_id": "bronquiectasias",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_bronquiectasias",
+    "nombre_legible": "Bronquiectasias (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para bronquiectasias.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "antecedente_tuberculosis_cat",
+      "infecciones_recurrentes_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.84,
+      "1": 0.16
+    },
+    "fuente_conceptual": "CIE-10 J47 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tos_cronica_cat",
+      "nombre_legible": "Tos crónica (>=8 semanas)",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Tos habitual de curso crónico.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.62,
+        "SI": 0.38
+      },
+      "fuente_conceptual": "Consenso de tos crónica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "esputo_purulento_cat",
+      "nombre_legible": "Esputo mucopurulento diario",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Expectoración purulenta abundante o recurrente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias",
+        "tos_cronica_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.66,
+        "SI": 0.34
+      },
+      "fuente_conceptual": "Valoración clínica bronquiectasias",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "hemoptisis_cat",
+      "nombre_legible": "Hemoptisis",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Expectoración con sangre o estrías hemáticas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Signo de alarma respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "infecciones_recurrentes_cat",
+      "nombre_legible": "Infecciones broncopulmonares recurrentes",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Dos o más episodios infecciosos respiratorios al año.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.7,
+        "SI": 0.3
+      },
+      "fuente_conceptual": "Historia clínica neumológica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "disnea_cat",
+      "nombre_legible": "Disnea",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Dificultad respiratoria referida.",
+      "estados": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "LEVE",
+        "MODERADA_SEVERA"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.48,
+        "LEVE": 0.28,
+        "MODERADA_SEVERA": 0.24
+      },
+      "fuente_conceptual": "Escala clínica funcional respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "crepitantes_cat",
+      "nombre_legible": "Crepitantes pulmonares",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Hallazgo auscultatorio pulmonar.",
+      "estados": [
+        "NO",
+        "BASALES",
+        "DIFUSOS"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO",
+        "BASALES",
+        "DIFUSOS"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.6,
+        "BASALES": 0.24,
+        "DIFUSOS": 0.16
+      },
+      "fuente_conceptual": "Auscultación pulmonar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tac_bronquiectasias_cat",
+      "nombre_legible": "TAC de tórax (dilatación bronquial)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Evaluación tomográfica de dilataciones bronquiales irreversibles.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVO",
+        "COMPATIBLE"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVO",
+        "COMPATIBLE"
+      ],
+      "dependencias": [
+        "dx_bronquiectasias",
+        "esputo_purulento_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.52,
+        "NEGATIVO": 0.32,
+        "COMPATIBLE": 0.16
+      },
+      "fuente_conceptual": "Radiología torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "antecedente_tuberculosis_cat",
+      "nombre_legible": "Antecedente de tuberculosis pulmonar",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Historia previa de infección tuberculosa tratada.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.86,
+        "SI": 0.14
+      },
+      "fuente_conceptual": "Antecedentes infecciosos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 10
+}

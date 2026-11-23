@@ -1,0 +1,49 @@
+{
+  "modelo_id": "tuberculosis_pulmonar",
+  "criterio_seleccion": "Menor log_loss en validación sintética (desempate por brier_score y roc_auc).",
+  "estructura_ganadora": "tan",
+  "candidatas": [
+    {
+      "estructura": "naive_bayes",
+      "numero_nodos": 12,
+      "numero_aristas": 11,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.016058479,
+      "max_prob_cpd": 0.89830841,
+      "roc_auc_validacion": 0.958867,
+      "pr_auc_validacion": 0.889056,
+      "brier_score_validacion": 0.051476,
+      "log_loss_validacion": 0.179858,
+      "notas": []
+    },
+    {
+      "estructura": "tan",
+      "numero_nodos": 12,
+      "numero_aristas": 21,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0136507487,
+      "max_prob_cpd": 0.9149071844,
+      "roc_auc_validacion": 0.960096,
+      "pr_auc_validacion": 0.891813,
+      "brier_score_validacion": 0.050233,
+      "log_loss_validacion": 0.176216,
+      "notas": []
+    },
+    {
+      "estructura": "estructura_restringida",
+      "numero_nodos": 12,
+      "numero_aristas": 14,
+      "check_model": true,
+      "sin_cpd_degeneradas": true,
+      "min_prob_cpd": 0.0138346091,
+      "max_prob_cpd": 0.8993673389,
+      "roc_auc_validacion": 0.958953,
+      "pr_auc_validacion": 0.888359,
+      "brier_score_validacion": 0.05145,
+      "log_loss_validacion": 0.179417,
+      "notas": []
+    }
+  ]
+}

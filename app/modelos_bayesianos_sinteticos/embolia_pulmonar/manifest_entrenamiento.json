@@ -1,0 +1,164 @@
+{
+  "modelo_id": "embolia_pulmonar",
+  "nombre_modelo": "modelo_embolia_pulmonar_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:49.477312+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_embolia_pulmonar_v1.csv.gz",
+  "dataset_sha256": "f84472cecb9fae85f4bebdbee922e86595b24644577cf295101f5151c6b6e90c",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 2520,
+    "n_val": 3000,
+    "pos_val": 540,
+    "n_test": 3000,
+    "pos_test": 540,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "cancer_activo_cat"
+    ],
+    [
+      "cancer_activo_cat",
+      "wells_cat"
+    ],
+    [
+      "wells_cat",
+      "signos_tvp_cat"
+    ],
+    [
+      "wells_cat",
+      "inmovilizacion_cat"
+    ],
+    [
+      "wells_cat",
+      "fc_cat"
+    ],
+    [
+      "wells_cat",
+      "antecedente_tromboembolico_cat"
+    ],
+    [
+      "wells_cat",
+      "hemoptisis_cat"
+    ],
+    [
+      "wells_cat",
+      "angiotomografia_cat"
+    ],
+    [
+      "inmovilizacion_cat",
+      "cirugia_reciente_cat"
+    ],
+    [
+      "fc_cat",
+      "spo2_cat"
+    ],
+    [
+      "angiotomografia_cat",
+      "dimero_d_cat"
+    ],
+    [
+      "spo2_cat",
+      "disnea_subita_cat"
+    ],
+    [
+      "dimero_d_cat",
+      "dolor_pleuritico_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "grupo_edad"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "disnea_subita_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "dolor_pleuritico_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "fc_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "spo2_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "hemoptisis_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "signos_tvp_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "inmovilizacion_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "cirugia_reciente_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "cancer_activo_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "antecedente_tromboembolico_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "wells_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "dimero_d_cat"
+    ],
+    [
+      "dx_embolia_pulmonar",
+      "angiotomografia_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0159146641,
+    "max_prob_cpd": 0.9715509998,
+    "numero_nodos": 15,
+    "numero_aristas": 27,
+    "numero_cpds": 15,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_embolia_pulmonar_sintetico_v1.pkl",
+  "sha256_pkl": "55bb614b63b952ddb6cfe54dd334904c5a135e129c1ee520d6e4621a80d90851"
+}
