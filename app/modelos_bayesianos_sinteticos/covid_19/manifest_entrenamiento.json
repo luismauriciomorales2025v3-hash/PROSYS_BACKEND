@@ -1,0 +1,148 @@
+{
+  "modelo_id": "covid_19",
+  "nombre_modelo": "modelo_covid_19_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:36.330865+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_covid_19_v1.csv.gz",
+  "dataset_sha256": "d65adef2277c0a4dd216767b9730be8101c90b5130cafc591b1e233eb1fabc59",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 3378,
+    "n_val": 3000,
+    "pos_val": 724,
+    "n_test": 3000,
+    "pos_test": 723,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "spo2_cat"
+    ],
+    [
+      "grupo_edad",
+      "vacunacion_covid_cat"
+    ],
+    [
+      "grupo_edad",
+      "prueba_covid_cat"
+    ],
+    [
+      "spo2_cat",
+      "disnea_cat"
+    ],
+    [
+      "spo2_cat",
+      "rr_cat"
+    ],
+    [
+      "prueba_covid_cat",
+      "contacto_covid_cat"
+    ],
+    [
+      "disnea_cat",
+      "tos_cat"
+    ],
+    [
+      "disnea_cat",
+      "fatiga_cat"
+    ],
+    [
+      "tos_cat",
+      "fiebre_cat"
+    ],
+    [
+      "tos_cat",
+      "perdida_olfato_gusto_cat"
+    ],
+    [
+      "fatiga_cat",
+      "mialgias_cat"
+    ],
+    [
+      "dx_covid_19",
+      "grupo_edad"
+    ],
+    [
+      "dx_covid_19",
+      "fiebre_cat"
+    ],
+    [
+      "dx_covid_19",
+      "tos_cat"
+    ],
+    [
+      "dx_covid_19",
+      "disnea_cat"
+    ],
+    [
+      "dx_covid_19",
+      "fatiga_cat"
+    ],
+    [
+      "dx_covid_19",
+      "mialgias_cat"
+    ],
+    [
+      "dx_covid_19",
+      "perdida_olfato_gusto_cat"
+    ],
+    [
+      "dx_covid_19",
+      "spo2_cat"
+    ],
+    [
+      "dx_covid_19",
+      "rr_cat"
+    ],
+    [
+      "dx_covid_19",
+      "contacto_covid_cat"
+    ],
+    [
+      "dx_covid_19",
+      "prueba_covid_cat"
+    ],
+    [
+      "dx_covid_19",
+      "vacunacion_covid_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0162533384,
+    "max_prob_cpd": 0.9094363916,
+    "numero_nodos": 13,
+    "numero_aristas": 23,
+    "numero_cpds": 13,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_covid_19_sintetico_v1.pkl",
+  "sha256_pkl": "634b14390c61b549bf2b6fc57ce8183f2088a6f6834eb81ec031237daf0db855"
+}

@@ -1,0 +1,278 @@
+{
+  "modelo_id": "influenza",
+  "particion_evaluada": "validacion_sintetica",
+  "criterio_seleccion": "Mejor F1-score en validación (desempate por índice de Youden).",
+  "umbral_seleccionado": 0.4,
+  "mejor_resultado_validacion": {
+    "umbral": 0.4,
+    "accuracy": 0.858,
+    "sensibilidad_recall": 0.724559,
+    "especificidad": 0.901458,
+    "precision": 0.705416,
+    "f1_score": 0.714859,
+    "indice_youden": 0.626017,
+    "matriz_confusion": {
+      "tn": 2040,
+      "fp": 223,
+      "fn": 203,
+      "tp": 534
+    }
+  },
+  "barrido": [
+    {
+      "umbral": 0.05,
+      "accuracy": 0.632333,
+      "sensibilidad_recall": 0.971506,
+      "especificidad": 0.521874,
+      "precision": 0.39822,
+      "f1_score": 0.564892,
+      "indice_youden": 0.49338,
+      "matriz_confusion": {
+        "tn": 1181,
+        "fp": 1082,
+        "fn": 21,
+        "tp": 716
+      }
+    },
+    {
+      "umbral": 0.1,
+      "accuracy": 0.74,
+      "sensibilidad_recall": 0.930801,
+      "especificidad": 0.677861,
+      "precision": 0.484806,
+      "f1_score": 0.637546,
+      "indice_youden": 0.608662,
+      "matriz_confusion": {
+        "tn": 1534,
+        "fp": 729,
+        "fn": 51,
+        "tp": 686
+      }
+    },
+    {
+      "umbral": 0.15,
+      "accuracy": 0.781667,
+      "sensibilidad_recall": 0.873813,
+      "especificidad": 0.751657,
+      "precision": 0.533997,
+      "f1_score": 0.662892,
+      "indice_youden": 0.62547,
+      "matriz_confusion": {
+        "tn": 1701,
+        "fp": 562,
+        "fn": 93,
+        "tp": 644
+      }
+    },
+    {
+      "umbral": 0.2,
+      "accuracy": 0.81,
+      "sensibilidad_recall": 0.846676,
+      "especificidad": 0.798056,
+      "precision": 0.577243,
+      "f1_score": 0.686469,
+      "indice_youden": 0.644731,
+      "matriz_confusion": {
+        "tn": 1806,
+        "fp": 457,
+        "fn": 113,
+        "tp": 624
+      }
+    },
+    {
+      "umbral": 0.25,
+      "accuracy": 0.824667,
+      "sensibilidad_recall": 0.814111,
+      "especificidad": 0.828104,
+      "precision": 0.606673,
+      "f1_score": 0.695249,
+      "indice_youden": 0.642216,
+      "matriz_confusion": {
+        "tn": 1874,
+        "fp": 389,
+        "fn": 137,
+        "tp": 600
+      }
+    },
+    {
+      "umbral": 0.3,
+      "accuracy": 0.841333,
+      "sensibilidad_recall": 0.785617,
+      "especificidad": 0.859479,
+      "precision": 0.645485,
+      "f1_score": 0.70869,
+      "indice_youden": 0.645096,
+      "matriz_confusion": {
+        "tn": 1945,
+        "fp": 318,
+        "fn": 158,
+        "tp": 579
+      }
+    },
+    {
+      "umbral": 0.35,
+      "accuracy": 0.851,
+      "sensibilidad_recall": 0.75848,
+      "especificidad": 0.881131,
+      "precision": 0.675121,
+      "f1_score": 0.714377,
+      "indice_youden": 0.639612,
+      "matriz_confusion": {
+        "tn": 1994,
+        "fp": 269,
+        "fn": 178,
+        "tp": 559
+      }
+    },
+    {
+      "umbral": 0.4,
+      "accuracy": 0.858,
+      "sensibilidad_recall": 0.724559,
+      "especificidad": 0.901458,
+      "precision": 0.705416,
+      "f1_score": 0.714859,
+      "indice_youden": 0.626017,
+      "matriz_confusion": {
+        "tn": 2040,
+        "fp": 223,
+        "fn": 203,
+        "tp": 534
+      }
+    },
+    {
+      "umbral": 0.45,
+      "accuracy": 0.863,
+      "sensibilidad_recall": 0.694708,
+      "especificidad": 0.917808,
+      "precision": 0.733524,
+      "f1_score": 0.713589,
+      "indice_youden": 0.612516,
+      "matriz_confusion": {
+        "tn": 2077,
+        "fp": 186,
+        "fn": 225,
+        "tp": 512
+      }
+    },
+    {
+      "umbral": 0.5,
+      "accuracy": 0.865333,
+      "sensibilidad_recall": 0.664858,
+      "especificidad": 0.930623,
+      "precision": 0.757342,
+      "f1_score": 0.708092,
+      "indice_youden": 0.595481,
+      "matriz_confusion": {
+        "tn": 2106,
+        "fp": 157,
+        "fn": 247,
+        "tp": 490
+      }
+    },
+    {
+      "umbral": 0.55,
+      "accuracy": 0.862333,
+      "sensibilidad_recall": 0.624152,
+      "especificidad": 0.939903,
+      "precision": 0.771812,
+      "f1_score": 0.690173,
+      "indice_youden": 0.564055,
+      "matriz_confusion": {
+        "tn": 2127,
+        "fp": 136,
+        "fn": 277,
+        "tp": 460
+      }
+    },
+    {
+      "umbral": 0.6,
+      "accuracy": 0.865333,
+      "sensibilidad_recall": 0.591588,
+      "especificidad": 0.954485,
+      "precision": 0.808905,
+      "f1_score": 0.683386,
+      "indice_youden": 0.546073,
+      "matriz_confusion": {
+        "tn": 2160,
+        "fp": 103,
+        "fn": 301,
+        "tp": 436
+      }
+    },
+    {
+      "umbral": 0.65,
+      "accuracy": 0.859667,
+      "sensibilidad_recall": 0.550882,
+      "especificidad": 0.96023,
+      "precision": 0.818548,
+      "f1_score": 0.658556,
+      "indice_youden": 0.511112,
+      "matriz_confusion": {
+        "tn": 2173,
+        "fp": 90,
+        "fn": 331,
+        "tp": 406
+      }
+    },
+    {
+      "umbral": 0.7,
+      "accuracy": 0.854,
+      "sensibilidad_recall": 0.497965,
+      "especificidad": 0.969951,
+      "precision": 0.843678,
+      "f1_score": 0.62628,
+      "indice_youden": 0.467916,
+      "matriz_confusion": {
+        "tn": 2195,
+        "fp": 68,
+        "fn": 370,
+        "tp": 367
+      }
+    },
+    {
+      "umbral": 0.75,
+      "accuracy": 0.849667,
+      "sensibilidad_recall": 0.459973,
+      "especificidad": 0.97658,
+      "precision": 0.864796,
+      "f1_score": 0.600531,
+      "indice_youden": 0.436553,
+      "matriz_confusion": {
+        "tn": 2210,
+        "fp": 53,
+        "fn": 398,
+        "tp": 339
+      }
+    },
+    {
+      "umbral": 0.8,
+      "accuracy": 0.839667,
+      "sensibilidad_recall": 0.405699,
+      "especificidad": 0.980999,
+      "precision": 0.874269,
+      "f1_score": 0.554217,
+      "indice_youden": 0.386697,
+      "matriz_confusion": {
+        "tn": 2220,
+        "fp": 43,
+        "fn": 438,
+        "tp": 299
+      }
+    },
+    {
+      "umbral": 0.85,
+      "accuracy": 0.832667,
+      "sensibilidad_recall": 0.363636,
+      "especificidad": 0.985418,
+      "precision": 0.890365,
+      "f1_score": 0.516378,
+      "indice_youden": 0.349054,
+      "matriz_confusion": {
+        "tn": 2230,
+        "fp": 33,
+        "fn": 469,
+        "tp": 268
+      }
+    }
+  ]
+}

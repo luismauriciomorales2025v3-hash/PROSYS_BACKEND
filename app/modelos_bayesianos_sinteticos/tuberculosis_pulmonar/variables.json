@@ -1,0 +1,328 @@
+{
+  "modelo_id": "tuberculosis_pulmonar",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_tuberculosis_pulmonar",
+    "nombre_legible": "Tuberculosis pulmonar (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para tuberculosis pulmonar.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "contacto_tuberculosis_cat",
+      "inmunosupresion_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.84,
+      "1": 0.16
+    },
+    "fuente_conceptual": "CIE-10 A15-A16 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "tos_mayor_2_semanas_cat",
+      "nombre_legible": "Tos >=2 semanas",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Síntoma respiratorio sintomático para cribado de tuberculosis.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.62,
+        "SI": 0.38
+      },
+      "fuente_conceptual": "Cribado de sintomático respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "hemoptisis_cat",
+      "nombre_legible": "Hemoptisis",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Expectoración con sangre o estrías hemáticas.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Signo de alarma respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fiebre_cat",
+      "nombre_legible": "Fiebre",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Fiebre referida u objetivada.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.5,
+        "SI": 0.5
+      },
+      "fuente_conceptual": "Signo/síntoma febril respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "sudoracion_nocturna_cat",
+      "nombre_legible": "Sudoración nocturna",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Diaforesis nocturna recurrente.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "fiebre_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.74,
+        "SI": 0.26
+      },
+      "fuente_conceptual": "Evaluación constitucional infecciosa",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "perdida_peso_cat",
+      "nombre_legible": "Pérdida de peso no intencionada",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Descenso ponderal significativo (>=5 %).",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Evaluación constitucional",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "contacto_tuberculosis_cat",
+      "nombre_legible": "Contacto domiciliario/cercano con TB",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Contacto epidemiológico con caso bacilífero.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NO": 0.8,
+        "SI": 0.2
+      },
+      "fuente_conceptual": "Control de tuberculosis",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "inmunosupresion_cat",
+      "nombre_legible": "Inmunosupresión",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "VIH, corticoterapia prolongada, quimioterapia o trasplante.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Antecedentes inmunológicos",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "baciloscopia_cat",
+      "nombre_legible": "Baciloscopia de esputo (BK)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Microscopía para bacilos ácido-alcohol resistentes.",
+      "estados": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NEGATIVA",
+        "POSITIVA"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "tos_mayor_2_semanas_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.45,
+        "NEGATIVA": 0.41,
+        "POSITIVA": 0.14
+      },
+      "fuente_conceptual": "Laboratorio de tuberculosis",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "genexpert_cat",
+      "nombre_legible": "Prueba molecular GeneXpert MTB/RIF",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Prueba",
+      "descripcion": "Amplificación rápida de ADN de Mycobacterium tuberculosis.",
+      "estados": [
+        "NO_REALIZADA",
+        "NO_DETECTADO",
+        "DETECTADO"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NO_DETECTADO",
+        "DETECTADO"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "baciloscopia_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.55,
+        "NO_DETECTADO": 0.32,
+        "DETECTADO": 0.13
+      },
+      "fuente_conceptual": "Diagnóstico molecular TB",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "radiografia_tuberculosis_cat",
+      "nombre_legible": "Radiografía de tórax (patrón TB)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Infiltrados apicales, cavitaciones o patrón miliar.",
+      "estados": [
+        "NO_REALIZADA",
+        "NORMAL_NO_SUGESTIVA",
+        "SUGESTIVA_TB"
+      ],
+      "unidad": "resultado categórico",
+      "valores_permitidos": [
+        "NO_REALIZADA",
+        "NORMAL_NO_SUGESTIVA",
+        "SUGESTIVA_TB"
+      ],
+      "dependencias": [
+        "dx_tuberculosis_pulmonar",
+        "tos_mayor_2_semanas_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_REALIZADA": 0.42,
+        "NORMAL_NO_SUGESTIVA": 0.38,
+        "SUGESTIVA_TB": 0.2
+      },
+      "fuente_conceptual": "Radiología torácica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 11
+}

@@ -1,0 +1,396 @@
+{
+  "modelo_id": "sdra",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_sdra",
+    "nombre_legible": "SDRA (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para síndrome de dificultad respiratoria aguda.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "sepsis_neumonia_aspiracion_cat",
+      "inicio_menor_7_dias_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.82,
+      "1": 0.18
+    },
+    "fuente_conceptual": "CIE-10 J80 / Criterios de Berlín sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "inicio_menor_7_dias_cat",
+      "nombre_legible": "Inicio agudo <7 días",
+      "categoria": "sintoma",
+      "etiqueta_categoria": "Síntoma",
+      "descripcion": "Empeoramiento clínico dentro de los 7 días de la injuria conocida.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.44,
+        "SI": 0.56
+      },
+      "fuente_conceptual": "Definición de Berlín para SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "sepsis_neumonia_aspiracion_cat",
+      "nombre_legible": "Factor desencadenante (sepsis/neumonía/aspiración)",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Injuria pulmonar directa o indirecta desencadenante.",
+      "estados": [
+        "NINGUNO",
+        "NEUMONIA",
+        "SEPSIS",
+        "ASPIRACION_TRAUMA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NINGUNO",
+        "NEUMONIA",
+        "SEPSIS",
+        "ASPIRACION_TRAUMA"
+      ],
+      "dependencias": [
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "NINGUNO": 0.38,
+        "NEUMONIA": 0.3,
+        "SEPSIS": 0.22,
+        "ASPIRACION_TRAUMA": 0.1
+      },
+      "fuente_conceptual": "Definición de Berlín para SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "rr_cat",
+      "nombre_legible": "Frecuencia respiratoria",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Respiraciones por minuto agrupadas.",
+      "estados": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "unidad": "rpm (categoría)",
+      "valores_permitidos": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<12": 0.06,
+        "12-20": 0.48,
+        "21-24": 0.24,
+        "25-29": 0.14,
+        ">=30": 0.08
+      },
+      "fuente_conceptual": "Signos vitales en triaje",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "pao2_cat",
+      "nombre_legible": "Presión arterial de oxígeno (PaO2)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Gasometría arterial",
+      "descripcion": "Oxigenación arterial discretizada por gravedad.",
+      "estados": [
+        "<=60",
+        "61-80",
+        ">80"
+      ],
+      "unidad": "mmHg (categoría)",
+      "valores_permitidos": [
+        "<=60",
+        "61-80",
+        ">80"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "<=60": 0.28,
+        "61-80": 0.36,
+        ">80": 0.36
+      },
+      "fuente_conceptual": "Gasometría arterial",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fio2_cat",
+      "nombre_legible": "Fracción inspirada de oxígeno (FiO2)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Soporte respiratorio",
+      "descripcion": "Concentración de O2 administrada.",
+      "estados": [
+        "<=0.40",
+        "0.41-0.60",
+        ">0.60"
+      ],
+      "unidad": "fracción (categoría)",
+      "valores_permitidos": [
+        "<=0.40",
+        "0.41-0.60",
+        ">0.60"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_sdra"
+      ],
+      "prevalencia_sintetica": {
+        "<=0.40": 0.5,
+        "0.41-0.60": 0.28,
+        ">0.60": 0.22
+      },
+      "fuente_conceptual": "Soporte oxigenatorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "relacion_pao2_fio2_cat",
+      "nombre_legible": "Relación PaO2/FiO2 (PaFi)",
+      "categoria": "otra",
+      "etiqueta_categoria": "Índice de oxigenación",
+      "descripcion": "Índice de severidad de hipoxemia derivado de PaO2 y FiO2.",
+      "estados": [
+        "<=100",
+        "101-200",
+        "201-300",
+        ">300"
+      ],
+      "unidad": "mmHg (categoría)",
+      "valores_permitidos": [
+        "<=100",
+        "101-200",
+        "201-300",
+        ">300"
+      ],
+      "dependencias": [
+        "pao2_cat",
+        "fio2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "<=100": 0.16,
+        "101-200": 0.26,
+        "201-300": 0.28,
+        ">300": 0.3
+      },
+      "fuente_conceptual": "Criterios de oxigenación SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "peep_cat",
+      "nombre_legible": "PEEP / CPAP aplicada",
+      "categoria": "otra",
+      "etiqueta_categoria": "Soporte ventilatorio",
+      "descripcion": "Presión positiva al final de la espiración.",
+      "estados": [
+        "SIN_PEEP",
+        "<5",
+        "5-10",
+        ">10"
+      ],
+      "unidad": "cmH2O (categoría)",
+      "valores_permitidos": [
+        "SIN_PEEP",
+        "<5",
+        "5-10",
+        ">10"
+      ],
+      "dependencias": [
+        "dx_sdra",
+        "ventilacion_cat"
+      ],
+      "prevalencia_sintetica": {
+        "SIN_PEEP": 0.42,
+        "<5": 0.14,
+        "5-10": 0.28,
+        ">10": 0.16
+      },
+      "fuente_conceptual": "Parámetros de ventilación mecánica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "opacidades_bilaterales_cat",
+      "nombre_legible": "Opacidades pulmonares bilaterales",
+      "categoria": "otra",
+      "etiqueta_categoria": "Examen / Imagen",
+      "descripcion": "Infiltrados bilaterales no explicados solo por derrames o nódulos.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_sdra",
+        "relacion_pao2_fio2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.62,
+        "SI": 0.38
+      },
+      "fuente_conceptual": "Radiología de SDRA",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "edema_no_cardiogenico_cat",
+      "nombre_legible": "Falla respiratoria no explicada por edema cardíaco",
+      "categoria": "otra",
+      "etiqueta_categoria": "Valoración hemodinámica",
+      "descripcion": "Evaluación clínica/ecocardiográfica que descarta sobrecarga cardiogénica exclusiva.",
+      "estados": [
+        "NO_EVALUADO",
+        "CARDIOGENICO_PROBABLE",
+        "NO_CARDIOGENICO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NO_EVALUADO",
+        "CARDIOGENICO_PROBABLE",
+        "NO_CARDIOGENICO"
+      ],
+      "dependencias": [
+        "dx_sdra",
+        "opacidades_bilaterales_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO_EVALUADO": 0.35,
+        "CARDIOGENICO_PROBABLE": 0.28,
+        "NO_CARDIOGENICO": 0.37
+      },
+      "fuente_conceptual": "Criterios de Berlín",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "ventilacion_cat",
+      "nombre_legible": "Soporte ventilatorio",
+      "categoria": "otra",
+      "etiqueta_categoria": "Intervención",
+      "descripcion": "Modalidad ventilatoria empleada.",
+      "estados": [
+        "ESPONTANEA",
+        "NO_INVASIVA",
+        "INVASIVA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "ESPONTANEA",
+        "NO_INVASIVA",
+        "INVASIVA"
+      ],
+      "dependencias": [
+        "relacion_pao2_fio2_cat",
+        "rr_cat"
+      ],
+      "prevalencia_sintetica": {
+        "ESPONTANEA": 0.54,
+        "NO_INVASIVA": 0.22,
+        "INVASIVA": 0.24
+      },
+      "fuente_conceptual": "Soporte crítico respiratorio",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 12
+}

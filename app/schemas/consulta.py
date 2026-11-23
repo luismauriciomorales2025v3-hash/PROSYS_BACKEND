@@ -84,6 +84,7 @@ class DatosConsultaInput(BaseModel):
     antecedentes: AntecedentesInput = Field(default_factory=AntecedentesInput)
     sintomas: list[SintomaConsultaInput] = Field(default_factory=list)
     enfermedades: list[EnfermedadConsultaInput] = Field(default_factory=list)
+    variables_ampliadas: dict[str, Any] = Field(default_factory=dict)
 
 
 class ConclusionProfesionalInput(BaseModel):
@@ -93,6 +94,9 @@ class ConclusionProfesionalInput(BaseModel):
     prioridad: Literal["baja", "moderada", "alta", "inmediata"]
     observaciones: str = Field(min_length=10, max_length=1000)
     recomendaciones: str = Field(min_length=10, max_length=1000)
+    consulto_resultados_experimentales: bool = False
+    utilizo_resultados_experimentales: bool = False
+    modelos_experimentales_consultados: list[str] = Field(default_factory=list)
 
     @field_validator("observaciones", "recomendaciones", "diagnostico_principal")
     @classmethod
@@ -116,6 +120,8 @@ class ConsultaCompletaRequest(BaseModel):
     datos_consulta: DatosConsultaInput
     evidencias_modelo: dict[str, Any] = Field(default_factory=dict)
     resultado_probabilistico: dict[str, Any] = Field(default_factory=dict)
+    resultados_clinicos: dict[str, Any] | None = None
+    resultados_experimentales: list[dict[str, Any]] = Field(default_factory=list)
     conclusion_profesional: ConclusionProfesionalInput
 
     @field_validator("resultado_probabilistico")
@@ -182,5 +188,8 @@ class ConsultaHistorialDetalleResponse(BaseModel):
     enfermedades: list[dict[str, Any]]
     evidencias_modelo: dict[str, Any]
     resultado_probabilistico: dict[str, Any]
+    resultados_clinicos: dict[str, Any] = Field(default_factory=dict)
+    resultados_experimentales: list[dict[str, Any]] = Field(default_factory=list)
+    variables_ampliadas: dict[str, Any] = Field(default_factory=dict)
     conclusion_profesional: dict[str, Any]
     version_modelos: str | None = None

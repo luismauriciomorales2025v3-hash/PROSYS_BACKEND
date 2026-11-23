@@ -1,0 +1,148 @@
+{
+  "modelo_id": "sdra",
+  "nombre_modelo": "modelo_sdra_sintetico_v1",
+  "version_generador": "1.0.0",
+  "fecha_entrenamiento_utc": "2026-11-22T22:57:51.330770+00:00",
+  "estado": "EXPERIMENTAL_EN_MEJORA",
+  "origen_datos": "SINTETICO",
+  "uso_clinico": false,
+  "solo_administrador": true,
+  "permite_simulacion": true,
+  "ranking_clinico": false,
+  "validacion_clinica": false,
+  "semilla": 42,
+  "dataset_sintetico_relativo": "app/datasets/sinteticos/respiratorios/cohorte_sintetica_sdra_v1.csv.gz",
+  "dataset_sha256": "e24b41efdd793626d9fb60b800bead018fc8c533138a263e40f573fb7b0b2d03",
+  "es_sintetico_100_pct": true,
+  "contiene_datos_personales": false,
+  "mezclado_con_susalud_o_mimic": false,
+  "particion": {
+    "metodo": "StratifiedShuffleSplit_por_id_sujeto_sintetico",
+    "proporciones_objetivo": {
+      "train": 0.7,
+      "validacion": 0.15,
+      "test": 0.15
+    },
+    "semilla": 42,
+    "n_total": 20000,
+    "sujetos_unicos_total": 20000,
+    "n_train": 14000,
+    "pos_train": 2894,
+    "n_val": 3000,
+    "pos_val": 620,
+    "n_test": 3000,
+    "pos_test": 620,
+    "interseccion_train_val": 0,
+    "interseccion_train_test": 0,
+    "interseccion_val_test": 0,
+    "fuga_particiones_detectada": false
+  },
+  "estructura_ganadora": "tan",
+  "aristas": [
+    [
+      "grupo_edad",
+      "sepsis_neumonia_aspiracion_cat"
+    ],
+    [
+      "grupo_edad",
+      "rr_cat"
+    ],
+    [
+      "rr_cat",
+      "spo2_cat"
+    ],
+    [
+      "spo2_cat",
+      "pao2_cat"
+    ],
+    [
+      "pao2_cat",
+      "relacion_pao2_fio2_cat"
+    ],
+    [
+      "pao2_cat",
+      "inicio_menor_7_dias_cat"
+    ],
+    [
+      "relacion_pao2_fio2_cat",
+      "fio2_cat"
+    ],
+    [
+      "relacion_pao2_fio2_cat",
+      "ventilacion_cat"
+    ],
+    [
+      "relacion_pao2_fio2_cat",
+      "opacidades_bilaterales_cat"
+    ],
+    [
+      "ventilacion_cat",
+      "peep_cat"
+    ],
+    [
+      "ventilacion_cat",
+      "edema_no_cardiogenico_cat"
+    ],
+    [
+      "dx_sdra",
+      "grupo_edad"
+    ],
+    [
+      "dx_sdra",
+      "inicio_menor_7_dias_cat"
+    ],
+    [
+      "dx_sdra",
+      "sepsis_neumonia_aspiracion_cat"
+    ],
+    [
+      "dx_sdra",
+      "rr_cat"
+    ],
+    [
+      "dx_sdra",
+      "spo2_cat"
+    ],
+    [
+      "dx_sdra",
+      "pao2_cat"
+    ],
+    [
+      "dx_sdra",
+      "fio2_cat"
+    ],
+    [
+      "dx_sdra",
+      "relacion_pao2_fio2_cat"
+    ],
+    [
+      "dx_sdra",
+      "peep_cat"
+    ],
+    [
+      "dx_sdra",
+      "opacidades_bilaterales_cat"
+    ],
+    [
+      "dx_sdra",
+      "edema_no_cardiogenico_cat"
+    ],
+    [
+      "dx_sdra",
+      "ventilacion_cat"
+    ]
+  ],
+  "validacion_modelo": {
+    "check_model": true,
+    "sin_cpd_degeneradas": true,
+    "min_prob_cpd": 0.0004837929,
+    "max_prob_cpd": 0.9976390905,
+    "numero_nodos": 13,
+    "numero_aristas": 23,
+    "numero_cpds": 13,
+    "metricas_sinteticas": true,
+    "no_representan_rendimiento_clinico": true
+  },
+  "archivo_pkl": "modelo_sdra_sintetico_v1.pkl",
+  "sha256_pkl": "0baad56ab80ec570c44b857ff1fdf8294c98b322fc4182461874f776a8df3be8"
+}

@@ -33,10 +33,10 @@ from app.services.arquitectura_modelos_bayesianos import (
     RUTA_RAIZ_BACKEND,
     calcular_sha256_archivo,
 )
+from app.services.generador_datos_sinteticos_respiratorios import MODELOS_SINTETICOS_DOCE
 from app.services.inferencia_epidemiologica import (
-    MODELOS_EPIDEMIOLOGICOS_ADMITIDOS,
-    RUTA_MODELOS_EPIDEMIOLOGICOS_DEFECTO,
-    RUTA_MODELOS_EXPERIMENTALES_DEFECTO,
+    ESTADO_MODULO_EPIDEMIOLOGICO,
+    MODELOS_CLINICOS_ADMITIDOS,
 )
 
 SHA256_CLINICOS = {
@@ -115,12 +115,24 @@ def test_01_a_16_integracion_epidemiologica_y_explorador_admin():
         assert set(b_clin["resultados"].keys()) == {"neumonia", "insuficiencia_respiratoria", "epoc", "asma"}
         assert {x["enfermedad"] for x in b_clin["ranking_probabilistico"]} == {"neumonia", "insuficiencia_respiratoria", "epoc", "asma"}
 
-        # 2. /epidemiologia/modelos devuelve exactamente los cuatro modelos operativos aprobados
-        r_epi_list = cliente.get("/epidemiologia/modelos", headers=h_esp)
-        assert r_epi_list.status_code == 200
-        lista_epi = r_epi_list.json()
-        assert len(lista_epi) == 4
-        assert [m["modelo_id"] for m in lista_epi] == list(MODELOS_EPIDEMIOLOGICOS_ADMITIDOS)
+        # 2. Módulo epidemiológico heredado retirado (410 Gone HISTORICO_NO_OPERATIVO)
+        with patch("joblib.load") as mock_load:
+            r_epi_list = cliente.get("/epidemiologia/modelos", headers=h_esp)
+            assert r_epi_list.status_code == 410
+            assert ESTADO_MODULO_EPIDEMIOLOGICO in r_epi_list.json()["detail"]
+
+            r_epi_det = cliente.get("/epidemiologia/modelos/cancer_pulmon", headers=h_adm)
+            assert r_epi_det.status_code == 410
+            assert ESTADO_MODULO_EPIDEMIOLOGICO in r_epi_det.json()["detail"]
+
+            r_epi_inf = cliente.post(
+                "/epidemiologia/inferir",
+                headers=h_esp,
+                json={"grupo_edad": "30-44", "sexo": "F", "mes": "11"},
+            )
+            assert r_epi_inf.status_code == 410
+            assert ESTADO_MODULO_EPIDEMIOLOGICO in r_epi_inf.json()["detail"]
+            mock_load.assert_not_called()
 
         # 3. Sin JWT -> 401
         assert cliente.get("/epidemiologia/modelos").status_code == 401
@@ -134,144 +146,92 @@ def test_01_a_16_integracion_epidemiologica_y_explorador_admin():
         assert cliente.get("/epidemiologia/modelos", headers=h_otro).status_code == 403
         assert cliente.post("/epidemiologia/inferir", headers=h_otro, json={"grupo_edad": "30-44", "sexo": "F", "mes": "11"}).status_code == 403
 
-        # 6, 7 y 8. Inferencia real, descarte de desconocidos y tratamiento especial de cáncer pulmonar
-        r_inf = cliente.post(
-            "/epidemiologia/inferir",
-            headers=h_esp,
-            json={
-                "grupo_edad": "30-44",
-                "sexo": "F",
-                "mes": "ESTADO_DESCONOCIDO",
-                "campo_extra": "INEXISTENTE",
-            },
-        )
-        assert r_inf.status_code == 200
-        b_inf = r_inf.json()
-        assert b_inf["tipo_resultado"] == "EPIDEMIOLOGICO_EXPERIMENTAL"
-        assert "no constituye diagnóstico" in b_inf["advertencia_general"].lower()
-        assert len(b_inf["modelos"]) == 4
-
-        por_id = {m["modelo_id"]: m for m in b_inf["modelos"]}
-        for mid in MODELOS_EPIDEMIOLOGICOS_ADMITIDOS:
-            m = por_id[mid]
-            assert 0.0 < m["probabilidad"] < 1.0
-            assert m["prevalencia_referencia"] > 0.0
-            assert m["evidencias_utilizadas"] == {"grupo_edad": "30-44", "sexo": "F"}
-            vars_desc = {e["variable"] for e in m["evidencias_descartadas"]}
-            assert {"mes", "campo_extra"}.issubset(vars_desc)
-            # No lenguaje clínico prohibido
-            txt_m = str(m).lower()
-            for prohib in ("diagnóstico confirmado", "enfermedad detectada", "condición principal detectada", "riesgo clínico"):
-                assert prohib not in txt_m
-
-        # 8. Cáncer pulmonar no devuelve umbral operativo ni señal positiva/negativa
-        cancer = por_id["cancer_pulmon"]
-        assert cancer["umbral_operativo"] is None
-        assert cancer["estado_umbral"] == "PENDIENTE_REVISION"
-        assert cancer["supera_umbral_experimental"] is None
-        assert cancer["etiqueta_umbral"] is None
-
-        # Detalle de cáncer también respeta umbral_operativo = None
-        r_det_can = cliente.get("/epidemiologia/modelos/cancer_pulmon", headers=h_adm)
-        assert r_det_can.status_code == 200
-        assert r_det_can.json()["umbral_operativo"] is None
-        assert r_det_can.json()["estado_umbral"] == "PENDIENTE_REVISION"
-
-        # 9 y 10. No se crean consultas ni detalles en BD / Supabase tras inferir o simular
-        with SessionLocal() as db:
-            assert db.query(Consulta).count() == 0
-            assert db.query(DetalleConsulta).count() == 0
-
-        # 11. Experimentales, bloqueados y conceptual NO aparecen en endpoint operativo
-        for prohibido_op in ("fibrosis_pulmonar", "influenza", "embolia_pulmonar", "sdra", "paro_respiratorio"):
-            assert cliente.get(f"/epidemiologia/modelos/{prohibido_op}", headers=h_adm).status_code == 404
-
-        # 12. Administrador puede inspeccionar los 16 modelos y simular experimentales
+        # 6. Catálogo administrativo contiene exactamente 16 modelos vigentes (4 clínicos + 12 sintéticos)
         r_cat = cliente.get("/admin/modelos-probabilisticos/catalogo", headers=h_adm)
         assert r_cat.status_code == 200
         cat = r_cat.json()
         assert len(cat) == 16
-        assert {c["clave"] for c in cat if c["tipo_categoria"] == "experimental"} == {
-            "fibrosis_pulmonar",
-            "influenza",
-            "bronquiectasias",
-            "tuberculosis_pulmonar",
-            "derrame_pleural",
-        }
+        assert {item["tipo_categoria"] for item in cat} == {"clinico", "sintetico_experimental"}
 
-        r_exp_det = cliente.get("/admin/modelos-probabilisticos/catalogo/experimental/influenza", headers=h_adm)
-        assert r_exp_det.status_code == 200
-        assert r_exp_det.json()["permite_simulacion"] is True
+        clinicos = [c for c in cat if c["tipo_categoria"] == "clinico"]
+        sinteticos = [c for c in cat if c["tipo_categoria"] == "sintetico_experimental"]
+        assert len(clinicos) == 4
+        assert len(sinteticos) == 12
+        assert {c["clave"] for c in clinicos} == set(MODELOS_CLINICOS_ADMITIDOS)
+        assert {c["clave"] for c in sinteticos} == set(MODELOS_SINTETICOS_DOCE)
+        assert len({c["clave"] for c in cat}) == 16
 
-        r_exp_sim = cliente.post(
-            "/admin/modelos-probabilisticos/catalogo/experimental/influenza/simular",
-            headers=h_adm,
-            json={"evidencias": {"grupo_edad": "0-11", "sexo": "M", "mes": "09"}},
-        )
-        assert r_exp_sim.status_code == 200
-        assert 0.0 < r_exp_sim.json()["probabilidad_presencia"] < 1.0
+        # Filtros por categoría vigente funcionan; categorías obsoletas se rechazan (400)
+        assert len(cliente.get("/admin/modelos-probabilisticos/catalogo?tipo=clinico", headers=h_adm).json()) == 4
+        assert len(cliente.get("/admin/modelos-probabilisticos/catalogo?tipo=sintetico_experimental", headers=h_adm).json()) == 12
+        for cat_obs in ("epidemiologico", "experimental", "bloqueado", "conceptual"):
+            assert cliente.get(f"/admin/modelos-probabilisticos/catalogo?tipo={cat_obs}", headers=h_adm).status_code == 400
+            assert cliente.get(f"/admin/modelos-probabilisticos/catalogo/{cat_obs}/influenza", headers=h_adm).status_code == 400
+            assert cliente.get(f"/admin/modelos-probabilisticos/catalogo/{cat_obs}/influenza/cpds/grupo_edad", headers=h_adm).status_code == 400
+            assert cliente.post(
+                f"/admin/modelos-probabilisticos/catalogo/{cat_obs}/influenza/simular",
+                headers=h_adm,
+                json={"evidencias": {"grupo_edad": "60-74"}},
+            ).status_code == 400
 
-        # Bloqueados permiten CPD/estructura, pero rechazan simulación (400)
-        r_bloq_det = cliente.get("/admin/modelos-probabilisticos/catalogo/bloqueado/embolia_pulmonar", headers=h_adm)
-        assert r_bloq_det.status_code == 200
-        assert r_bloq_det.json()["permite_cpd"] is True
-        assert r_bloq_det.json()["permite_simulacion"] is False
-        assert cliente.post(
-            "/admin/modelos-probabilisticos/catalogo/bloqueado/embolia_pulmonar/simular",
+        # 7. Inspección, CPD y simulación sobre modelos vigentes (clínico y sintético)
+        r_cli_det = cliente.get("/admin/modelos-probabilisticos/catalogo/clinico/neumonia", headers=h_adm)
+        assert r_cli_det.status_code == 200
+        assert r_cli_det.json()["uso_clinico"] is True
+        assert r_cli_det.json()["ranking_clinico"] is True
+
+        r_syn_det = cliente.get("/admin/modelos-probabilisticos/catalogo/sintetico_experimental/influenza", headers=h_adm)
+        assert r_syn_det.status_code == 200
+        syn_det = r_syn_det.json()
+        assert syn_det["estado"] == "EXPERIMENTAL_EN_MEJORA"
+        assert syn_det["origen_datos"] == "SINTETICO"
+        assert syn_det["uso_clinico"] is False
+        assert syn_det["permite_cpd"] is True
+        assert syn_det["permite_simulacion"] is True
+
+        r_syn_cpd = cliente.get("/admin/modelos-probabilisticos/catalogo/sintetico_experimental/influenza/cpds/grupo_edad", headers=h_adm)
+        assert r_syn_cpd.status_code == 200
+        assert r_syn_cpd.json()["variable"] == "grupo_edad"
+
+        r_syn_sim = cliente.post(
+            "/admin/modelos-probabilisticos/catalogo/sintetico_experimental/influenza/simular",
             headers=h_adm,
             json={"evidencias": {"grupo_edad": "60-74"}},
-        ).status_code == 400
+        )
+        assert r_syn_sim.status_code == 200
+        assert 0.0 < r_syn_sim.json()["probabilidad_presencia"] < 1.0
 
-        # 13. Especialista NO puede inspeccionar ni simular modelos administrativos/experimentales
+        # 8. Especialista NO puede inspeccionar ni simular modelos en el explorador administrativo
         assert cliente.get("/admin/modelos-probabilisticos/catalogo", headers=h_esp).status_code == 403
-        assert cliente.get("/admin/modelos-probabilisticos/catalogo/experimental/influenza", headers=h_esp).status_code == 403
+        assert cliente.get("/admin/modelos-probabilisticos/catalogo/sintetico_experimental/influenza", headers=h_esp).status_code == 403
         assert cliente.post(
-            "/admin/modelos-probabilisticos/catalogo/experimental/influenza/simular",
+            "/admin/modelos-probabilisticos/catalogo/sintetico_experimental/influenza/simular",
             headers=h_esp,
-            json={"evidencias": {"grupo_edad": "0-11"}},
+            json={"evidencias": {"grupo_edad": "60-74"}},
         ).status_code == 403
 
-        # 14. Paro respiratorio no intenta cargar PKL (y rechaza CPD/simulador)
-        with patch("app.services.inferencia_epidemiologica.joblib.load") as mock_load:
-            r_paro = cliente.get("/admin/modelos-probabilisticos/catalogo/conceptual/paro_respiratorio", headers=h_adm)
-            assert r_paro.status_code == 200
-            b_paro = r_paro.json()
-            assert b_paro["tiene_pkl"] is False
-            assert b_paro["permite_cpd"] is False
-            assert b_paro["permite_simulacion"] is False
-            assert b_paro["diseno_conceptual"]["pacientes_reales"] == 2
-            mock_load.assert_not_called()
+        # 9. Ninguna consulta o simulación administrativa crea filas en BD
+        with SessionLocal() as db:
+            assert db.query(Consulta).count() == 0
+            assert db.query(DetalleConsulta).count() == 0
 
-        assert cliente.get(
-            "/admin/modelos-probabilisticos/catalogo/conceptual/paro_respiratorio/cpds/dx_paro_respiratorio",
-            headers=h_adm,
-        ).status_code == 400
-        assert cliente.post(
-            "/admin/modelos-probabilisticos/catalogo/conceptual/paro_respiratorio/simular",
-            headers=h_adm,
-            json={"evidencias": {}},
-        ).status_code == 400
-        assert list((RUTA_MODELOS_EXPERIMENTALES_DEFECTO / "paro_respiratorio").glob("*.pkl")) == []
+        # 10. Carpetas obsoletas retiradas del sistema y respuestas sin rutas locales absolutas
+        assert not (RUTA_RAIZ_BACKEND / "app" / "modelos_bayesianos_epidemiologicos").exists()
+        assert not (RUTA_RAIZ_BACKEND / "app" / "modelos_bayesianos_experimentales").exists()
+        txt_cat = str(cat) + str(syn_det)
+        assert "C:\\" not in txt_cat and "C:/" not in txt_cat and "luism" not in txt_cat
 
-        # 15. Hash SHA-256 coincide con sha256.txt y sin rutas absolutas en respuestas
-        for mid in MODELOS_EPIDEMIOLOGICOS_ADMITIDOS:
-            r_det = cliente.get(f"/epidemiologia/modelos/{mid}", headers=h_adm)
-            assert r_det.status_code == 200
-            det = r_det.json()
-            assert det["archivo_pkl"]["sha256_coincide_txt"] is True
-            txt_det = str(det)
-            assert "C:\\" not in txt_det and "C:/" not in txt_det and "luism" not in txt_det
-
-        # 16. Cuatro modelos clínicos conservan SHA-256 e integridad
+        # 11. Cuatro modelos clínicos conservan SHA-256 e integridad
         for enf, sha_esp in SHA256_CLINICOS.items():
             assert calcular_sha256_archivo(RUTA_MODELOS_PREDETERMINADA / enf / f"modelo_{enf}_v1.pkl") == sha_esp
 
-        # OpenAPI contiene rutas requeridas
+        # OpenAPI conserva rutas esperadas
         openapi_paths = set(app.openapi()["paths"].keys())
         assert {
             "/epidemiologia/modelos",
             "/epidemiologia/modelos/{modelo}",
             "/epidemiologia/inferir",
+            "/admin/modelos-probabilisticos/catalogo",
         }.issubset(openapi_paths)
     finally:
         app.dependency_overrides.clear()

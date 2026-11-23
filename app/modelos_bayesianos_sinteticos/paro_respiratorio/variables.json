@@ -1,0 +1,333 @@
+{
+  "modelo_id": "paro_respiratorio",
+  "origen_datos": "SINTETICO",
+  "variables_continuas_usadas": false,
+  "objetivo": {
+    "variable": "dx_paro_respiratorio",
+    "nombre_legible": "Paro respiratorio (objetivo)",
+    "categoria": "objetivo",
+    "etiqueta_categoria": "Objetivo",
+    "descripcion": "Etiqueta sintética binaria para paro respiratorio.",
+    "estados": [
+      "0",
+      "1"
+    ],
+    "unidad": "binario (0/1)",
+    "valores_permitidos": [
+      "0",
+      "1"
+    ],
+    "dependencias": [
+      "grupo_edad",
+      "causa_precipitante_cat"
+    ],
+    "prevalencia_sintetica": {
+      "0": 0.85,
+      "1": 0.15
+    },
+    "fuente_conceptual": "CIE-10 R09.2 sintético",
+    "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+  },
+  "predictores": [
+    {
+      "variable": "grupo_edad",
+      "nombre_legible": "Grupo de edad",
+      "categoria": "demografica",
+      "etiqueta_categoria": "Demográfica",
+      "descripcion": "Tramo etario discretizado sin almacenar edad exacta.",
+      "estados": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "unidad": "años (categoría)",
+      "valores_permitidos": [
+        "0-17",
+        "18-39",
+        "40-59",
+        "60-74",
+        "75+"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "0-17": 0.1,
+        "18-39": 0.25,
+        "40-59": 0.28,
+        "60-74": 0.22,
+        "75+": 0.15
+      },
+      "fuente_conceptual": "Estratificación demográfica clínica estándar",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "apnea_cat",
+      "nombre_legible": "Apnea o esfuerzo agónico",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Ausencia crítica de ventilación espontánea efectiva.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "dx_paro_respiratorio"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.84,
+        "SI": 0.16
+      },
+      "fuente_conceptual": "Soporte vital avanzado",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "rr_cat",
+      "nombre_legible": "Frecuencia respiratoria",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Respiraciones por minuto agrupadas.",
+      "estados": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "unidad": "rpm (categoría)",
+      "valores_permitidos": [
+        "<12",
+        "12-20",
+        "21-24",
+        "25-29",
+        ">=30"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<12": 0.06,
+        "12-20": 0.48,
+        "21-24": 0.24,
+        "25-29": 0.14,
+        ">=30": 0.08
+      },
+      "fuente_conceptual": "Signos vitales en triaje",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "spo2_cat",
+      "nombre_legible": "Saturación de oxígeno (SpO2)",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Oximetría de pulso discretizada.",
+      "estados": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "unidad": "% (categoría)",
+      "valores_permitidos": [
+        ">=95",
+        "92-94",
+        "88-91",
+        "<88"
+      ],
+      "dependencias": [
+        "dx_*",
+        "grupo_edad"
+      ],
+      "prevalencia_sintetica": {
+        ">=95": 0.56,
+        "92-94": 0.22,
+        "88-91": 0.14,
+        "<88": 0.08
+      },
+      "fuente_conceptual": "Oximetría clínica",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "fc_cat",
+      "nombre_legible": "Frecuencia cardíaca",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Latidos por minuto categorizados.",
+      "estados": [
+        "<50",
+        "50-100",
+        "101-120",
+        ">120"
+      ],
+      "unidad": "lpm (categoría)",
+      "valores_permitidos": [
+        "<50",
+        "50-100",
+        "101-120",
+        ">120"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "dx_*"
+      ],
+      "prevalencia_sintetica": {
+        "<50": 0.07,
+        "50-100": 0.58,
+        "101-120": 0.23,
+        ">120": 0.12
+      },
+      "fuente_conceptual": "Signos vitales cardiovasculares",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "nivel_conciencia_cat",
+      "nombre_legible": "Nivel de conciencia",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Estado neurológico clínico simplificado (AVPU).",
+      "estados": [
+        "ALERTA",
+        "SOMNOLIENTO",
+        "ESTUPOR_COMA"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "ALERTA",
+        "SOMNOLIENTO",
+        "ESTUPOR_COMA"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "apnea_cat"
+      ],
+      "prevalencia_sintetica": {
+        "ALERTA": 0.64,
+        "SOMNOLIENTO": 0.21,
+        "ESTUPOR_COMA": 0.15
+      },
+      "fuente_conceptual": "Escala AVPU de urgencias",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "cianosis_cat",
+      "nombre_legible": "Cianosis central o periférica",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Coloración azulada de mucosas/extremidades por desaturación.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "spo2_cat",
+        "apnea_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.76,
+        "SI": 0.24
+      },
+      "fuente_conceptual": "Inspección clínica de hipoxemia",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "pulso_cat",
+      "nombre_legible": "Calidad de pulso central",
+      "categoria": "signo_vital",
+      "etiqueta_categoria": "Signo vital",
+      "descripcion": "Palpación de pulso arterial central.",
+      "estados": [
+        "PRESENTE_REGULAR",
+        "DEBIL_FILIFORME",
+        "AUSENTE_MUY_DEBIL"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "PRESENTE_REGULAR",
+        "DEBIL_FILIFORME",
+        "AUSENTE_MUY_DEBIL"
+      ],
+      "dependencias": [
+        "dx_paro_respiratorio",
+        "fc_cat"
+      ],
+      "prevalencia_sintetica": {
+        "PRESENTE_REGULAR": 0.68,
+        "DEBIL_FILIFORME": 0.22,
+        "AUSENTE_MUY_DEBIL": 0.1
+      },
+      "fuente_conceptual": "Valoración hemodinámica urgente",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "ventilacion_asistida_cat",
+      "nombre_legible": "Ventilación asistida / bolsa-mascarilla / intubación",
+      "categoria": "otra",
+      "etiqueta_categoria": "Intervención urgente",
+      "descripcion": "Necesidad inmediata de asistencia ventilatoria artificial.",
+      "estados": [
+        "NO",
+        "SI"
+      ],
+      "unidad": "binario (SI/NO)",
+      "valores_permitidos": [
+        "NO",
+        "SI"
+      ],
+      "dependencias": [
+        "apnea_cat",
+        "nivel_conciencia_cat",
+        "spo2_cat"
+      ],
+      "prevalencia_sintetica": {
+        "NO": 0.78,
+        "SI": 0.22
+      },
+      "fuente_conceptual": "Reanimación respiratoria",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    },
+    {
+      "variable": "causa_precipitante_cat",
+      "nombre_legible": "Causa precipitante aguda",
+      "categoria": "antecedente",
+      "etiqueta_categoria": "Antecedente",
+      "descripcion": "Factor agudo desencadenante del deterioro ventilatorio.",
+      "estados": [
+        "NINGUNA_IDENTIFICADA",
+        "OBSTRUCCION_VIA_AEREA",
+        "DEPRESION_SNC_FARMACOS",
+        "FALLA_RESPIRATORIA_AGUDA",
+        "TRAUMA_NEUROLOGICO"
+      ],
+      "unidad": "categoría",
+      "valores_permitidos": [
+        "NINGUNA_IDENTIFICADA",
+        "OBSTRUCCION_VIA_AEREA",
+        "DEPRESION_SNC_FARMACOS",
+        "FALLA_RESPIRATORIA_AGUDA",
+        "TRAUMA_NEUROLOGICO"
+      ],
+      "dependencias": [],
+      "prevalencia_sintetica": {
+        "NINGUNA_IDENTIFICADA": 0.42,
+        "OBSTRUCCION_VIA_AEREA": 0.14,
+        "DEPRESION_SNC_FARMACOS": 0.16,
+        "FALLA_RESPIRATORIA_AGUDA": 0.18,
+        "TRAUMA_NEUROLOGICO": 0.1
+      },
+      "fuente_conceptual": "Etiología de urgencias críticas",
+      "advertencias": "Variable sintética categórica; no corresponde a registros reales de pacientes."
+    }
+  ],
+  "total_predictores": 10
+}

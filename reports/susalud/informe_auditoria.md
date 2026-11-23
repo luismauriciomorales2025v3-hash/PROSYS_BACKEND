@@ -1,3 +1,5 @@
+> **ESTADO: HISTORICO_NO_OPERATIVO** — Informe histórico de investigación SUSALUD 2025. Los artefactos operativos anteriores fueron retirados y reemplazados por los 12 modelos sintéticos EXPERIMENTAL_EN_MEJORA en `app/modelos_bayesianos_sinteticos/`.
+
 # Informe de Auditoría Epidemiológica SUSALUD 2025 (Sep–Dic)
 
 - **Fecha UTC:** 2026-11-22T18:39:38.492054+00:00

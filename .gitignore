@@ -52,3 +52,7 @@ app/datasets/procesados/prosys_cohorte_respiratoria_v2_manifest.json
 app/datasets/peru/susalud/*.csv
 app/datasets/procesados/susalud/
 app/datasets/procesados/susalud/**
+
+# Datasets sinteticos respiratorios experimentales (nunca versionar)
+app/datasets/sinteticos/
+app/datasets/sinteticos/**
