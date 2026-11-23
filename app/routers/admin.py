@@ -1,3 +1,4 @@
+import logging
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -21,6 +22,7 @@ from app.schemas.admin import (
 )
 
 router = APIRouter(prefix="/admin", tags=["Administración"])
+logger = logging.getLogger(__name__)
 
 
 def _armar_respuesta(usuario: Usuario, especialista: Optional[Especialista]) -> UsuarioAdminResponse:
@@ -74,6 +76,7 @@ def crear_estudiante(
     if db.query(Usuario).filter(Usuario.email == email).first():
         raise HTTPException(status_code=409, detail="Ese correo ya está registrado")
 
+    fase = "rol"
     try:
         rol = db.query(Rol).filter(Rol.nombre == "estudiante").first()
         if rol is None:
@@ -82,6 +85,7 @@ def crear_estudiante(
             db.add(rol)
             db.flush()
 
+        fase = "cuenta"
         usuario = Usuario(
             email=email,
             password_hash=cifrar_password(datos.password_temporal),
@@ -89,19 +93,46 @@ def crear_estudiante(
         )
         db.add(usuario)
         db.flush()
+        db.refresh(usuario)
+
+        fase = "asignación de rol"
         db.add(UsuarioRol(id_usuario=usuario.id_usuario, id_rol=rol.id_rol))
+        db.flush()
+
+        fase = "auditoría"
         db.add(Auditoria(
             id_admin=admin.id_usuario,
             id_usuario_afectado=usuario.id_usuario,
-            accion="crear_estudiante",
+            accion="aprobado",
         ))
+        db.flush()
+
+        respuesta = UsuarioAdminResponse(
+            id_usuario=usuario.id_usuario,
+            email=usuario.email,
+            estado=usuario.estado,
+            rol="estudiante",
+            fecha_registro=usuario.fecha_registro,
+        )
+        fase = "confirmación"
         db.commit()
-        db.refresh(usuario)
     except Exception as error:
         db.rollback()
-        raise HTTPException(status_code=500, detail="No se pudo crear la cuenta de estudiante") from error
+        origen = getattr(error, "orig", None)
+        diagnostico = getattr(origen, "diag", None)
+        logger.error(
+            "No se pudo crear la cuenta de estudiante: fase=%s tipo=%s sqlstate=%s restriccion=%s",
+            fase,
+            type(error).__name__,
+            getattr(origen, "sqlstate", None),
+            getattr(diagnostico, "constraint_name", None),
+        )
+        raise HTTPException(
+            status_code=500,
+            detail=f"No se pudo crear la cuenta de estudiante (etapa: {fase})",
+        ) from error
 
-    return _armar_respuesta(usuario, None)
+    return respuesta
 
 
 @router.patch("/usuarios/{id_usuario}/estado", response_model=UsuarioAdminResponse)

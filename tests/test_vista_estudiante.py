@@ -5,7 +5,7 @@ os.environ.setdefault("DATABASE_URL", "sqlite://")
 os.environ.setdefault("SECRET_KEY", "test-secret-key-prosys-solo-pruebas")
 
 from fastapi import HTTPException
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import sessionmaker
@@ -34,6 +34,13 @@ class VistaEstudianteTestCase(unittest.TestCase):
             "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
         )
         Base.metadata.create_all(bind=self.engine)
+        with self.engine.begin() as conexion:
+            conexion.execute(text("""
+                CREATE TRIGGER auditoria_accion_valida
+                BEFORE INSERT ON auditoria
+                WHEN NEW.accion NOT IN ('aprobado', 'rechazado')
+                BEGIN SELECT RAISE(ABORT, 'accion no permitida'); END
+            """))
         self.session_factory = sessionmaker(bind=self.engine)
 
     def tearDown(self):
