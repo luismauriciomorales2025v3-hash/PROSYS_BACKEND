@@ -1,5 +1,6 @@
 from datetime import date, datetime, timezone
 from typing import Any
+import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, or_
@@ -26,6 +27,10 @@ from app.schemas.consulta import (
     PacienteResumenHistorial,
 )
 from app.services.preparacion_entrenamiento import CONFIGURACIONES_MODELOS
+from app.services.clustering_kmeans import actualizar_clustering_tras_consulta
+
+
+logger = logging.getLogger(__name__)
 
 
 _CLAVES_MODELOS_CLINICOS = set(CONFIGURACIONES_MODELOS.keys())
@@ -239,14 +244,12 @@ def crear_consulta_completa(
         )
 
         for sintoma in payload.datos_consulta.sintomas:
-            if not sintoma.presente:
-                continue
             concepto = _buscar_o_crear_concepto(db, "SINTOMA", sintoma.nombre)
             db.add(
                 DetalleConsulta(
                     id_consulta=nueva_consulta.id_consulta,
                     id_concepto=concepto.id_concepto,
-                    presente=True,
+                    presente=sintoma.presente,
                     intensidad=sintoma.intensidad,
                     duracion_dias=sintoma.duracion_dias,
                     tipo_concepto="SINTOMA",
@@ -352,6 +355,15 @@ def crear_consulta_completa(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Error inesperado al guardar la consulta clínica.",
         ) from error
+
+    try:
+        actualizar_clustering_tras_consulta(db, paciente.id_paciente)
+    except Exception as error:
+        db.rollback()
+        logger.warning(
+            "No se pudo actualizar el clustering tras guardar una consulta: %s",
+            type(error).__name__,
+        )
 
     return ConsultaCompletaResponse(
         id_consulta=nueva_consulta.id_consulta,

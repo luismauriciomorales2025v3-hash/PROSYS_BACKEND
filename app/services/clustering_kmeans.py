@@ -10,18 +10,15 @@ Sigue el diagrama de flujo del proyecto:
   6. ¿Cambió algún medoide?           -> bucle de kmedoids()
   7. Guardar resultados               -> guardar_resultados()
 
-El núcleo numérico se prueba sin base de datos. El módulo también utiliza
-SQLAlchemy y joblib para consultar y guardar el modelo:
+El núcleo numérico se prueba sin base de datos. SQLAlchemy guarda el modelo
+en PostgreSQL para que todas las instancias del backend compartan la corrida:
 
     python -m app.services.clustering_kmeans
 """
 from dataclasses import dataclass, field
 from datetime import date, datetime
-from pathlib import Path
 import unicodedata
-from uuid import uuid4
 
-import joblib
 import numpy as np
 from sqlalchemy import func
 
@@ -46,7 +43,6 @@ CATEGORIAS_ANTECEDENTE = {"antecedente_respiratorio"}
 K_MAXIMO = 9           # mayor k que se prueba en elegir_k()
 MIN_PACIENTES = 10
 MAX_ITERACIONES = 100  # tope del bucle (el diagrama no lo muestra, pero hace falta)
-RUTA_MODELO = Path(__file__).resolve().parents[1] / "ml_artifacts" / "modelo_clustering.joblib"
 
 
 # ---------------------------------------------------------------------------
@@ -271,17 +267,24 @@ def cargar_datos(db) -> DatosClustering:
         PacienteAntecedente, SignosVitales,
     )
 
-    # --- Signos vitales: el registro más reciente de cada paciente ---
-    ultimo_signo = {}
-    filas = db.query(SignosVitales).order_by(SignosVitales.fecha_toma, SignosVitales.id_signos).all()
-    for s in filas:
-        ultimo_signo[s.id_paciente] = s
-
     # --- Consulta más reciente de cada paciente ---
     ultima_consulta = {}
-    for c in db.query(Consulta).order_by(Consulta.fecha_hora, Consulta.id_consulta).all():
-        ultima_consulta[c.id_paciente] = c.id_consulta
-    consulta_a_paciente = {idc: idp for idp, idc in ultima_consulta.items()}
+    consultas = db.query(Consulta).order_by(
+        Consulta.fecha_hora.nullsfirst(), Consulta.id_consulta
+    ).all()
+    consultas_por_id = {c.id_consulta: c for c in consultas}
+    for c in consultas:
+        ultima_consulta[c.id_paciente] = c
+    consulta_a_paciente = {c.id_consulta: idp for idp, c in ultima_consulta.items()}
+
+    # Los signos de una consulta deben provenir de esa misma consulta.
+    ultimo_signo = {}
+    for s in db.query(SignosVitales).order_by(SignosVitales.fecha_toma, SignosVitales.id_signos).all():
+        consulta = ultima_consulta.get(s.id_paciente)
+        if (consulta is not None and s.id_consulta == consulta.id_consulta) or (
+            consulta is None and s.id_consulta is None
+        ):
+            ultimo_signo[s.id_paciente] = s
 
     # --- Vocabulario de síntomas (columnas) ---
     conceptos = db.query(DiccionarioClinico).all()
@@ -305,8 +308,25 @@ def cargar_datos(db) -> DatosClustering:
         if _sin_tildes(c.categoria) in CATEGORIAS_ANTECEDENTE
     }
     antecedentes_por_paciente = {}
-    for a in db.query(PacienteAntecedente).order_by(PacienteAntecedente.id_pac_ant).all():
+    antecedentes_ordenados = sorted(
+        db.query(PacienteAntecedente).all(),
+        key=lambda a: (
+            consultas_por_id[a.id_consulta].fecha_hora.date()
+            if a.id_consulta in consultas_por_id
+            and consultas_por_id[a.id_consulta].fecha_hora else date.min,
+            a.id_pac_ant,
+        ),
+    )
+    for a in antecedentes_ordenados:
         if a.id_concepto not in antecedentes_vocab:
+            continue
+        consulta = ultima_consulta.get(a.id_paciente)
+        origen = consultas_por_id.get(a.id_consulta) if a.id_consulta is not None else None
+        if a.id_consulta is not None and (origen is None or origen.id_paciente != a.id_paciente):
+            continue
+        if origen and consulta and origen.fecha_hora and consulta.fecha_hora and (
+            origen.fecha_hora > consulta.fecha_hora
+        ):
             continue
         estado = (a.estado or "").strip().upper()
         if estado in {"SI", "NO"}:
@@ -329,8 +349,14 @@ def cargar_datos(db) -> DatosClustering:
     antecedentes = np.full((n, len(ids_antecedentes)), np.nan)
 
     for i, p in enumerate(pacientes):
+        consulta = ultima_consulta.get(p.id_paciente)
+        fecha_referencia = (
+            consulta.fecha_hora.date() if consulta and consulta.fecha_hora
+            else ultimo_signo[p.id_paciente].fecha_toma if p.id_paciente in ultimo_signo
+            and ultimo_signo[p.id_paciente].fecha_toma else hoy
+        )
         if p.fecha_nacim:
-            edad[i] = (hoy - p.fecha_nacim).days / 365.25
+            edad[i] = (fecha_referencia - p.fecha_nacim).days / 365.25
         sexo[i] = _codificar_sexo(p.sexo)
         s = ultimo_signo.get(p.id_paciente)
         if s:
@@ -366,6 +392,57 @@ def _seleccionar_filas(datos: DatosClustering, indices: list[int]) -> DatosClust
     )
 
 
+def _serializar_medoides(datos: DatosClustering) -> dict:
+    """Convierte matrices con valores faltantes en JSON válido para PostgreSQL."""
+    def lista(array):
+        return np.where(np.isnan(array), None, array.astype(object)).tolist()
+
+    return {
+        "ids": datos.ids,
+        "edad": lista(datos.edad),
+        "sexo": lista(datos.sexo),
+        "signos": lista(datos.signos),
+        "sintomas": lista(datos.sintomas),
+        "antecedentes": lista(datos.antecedentes),
+        "nombres_sintomas": datos.nombres_sintomas,
+        "nombres_antecedentes": datos.nombres_antecedentes,
+        "ids_sintomas": datos.ids_sintomas,
+        "ids_antecedentes": datos.ids_antecedentes,
+    }
+
+
+def _deserializar_medoides(payload: dict) -> DatosClustering:
+    """Recupera la instantánea sin consultar datos clínicos modificados después."""
+    return DatosClustering(
+        ids=payload["ids"],
+        edad=np.array(payload["edad"], dtype=float),
+        sexo=np.array(payload["sexo"], dtype=float),
+        signos=np.array(payload["signos"], dtype=float),
+        sintomas=np.array(payload["sintomas"], dtype=float),
+        antecedentes=np.array(payload["antecedentes"], dtype=float),
+        nombres_sintomas=payload["nombres_sintomas"],
+        nombres_antecedentes=payload["nombres_antecedentes"],
+        ids_sintomas=payload["ids_sintomas"],
+        ids_antecedentes=payload["ids_antecedentes"],
+    )
+
+
+def _modelo_vigente(db) -> dict:
+    """Carga el modelo desde la base compartida por todas las instancias."""
+    from app.models import ClusterModelo
+
+    fila = db.query(ClusterModelo).order_by(ClusterModelo.id_modelo.desc()).first()
+    if fila is None:
+        raise FileNotFoundError("No hay un modelo de clustering entrenado.")
+    modelo = dict(fila.payload)
+    if modelo.get("version") != 1:
+        raise ValueError("La versión del modelo de clustering no es compatible.")
+    modelo["fecha_entrenamiento"] = fila.fecha_entrenamiento
+    modelo["pacientes_entrenamiento"] = fila.pacientes_entrenamiento
+    modelo["medoides"] = _deserializar_medoides(modelo["medoides"])
+    return modelo
+
+
 # ---------------------------------------------------------------------------
 # Paso 7: guardar resultados
 # ---------------------------------------------------------------------------
@@ -374,12 +451,11 @@ def guardar_resultados(db, datos: DatosClustering, medoides, etiquetas, rangos: 
     """
     Crea un cluster_perfil por grupo y un paciente_cluster por paciente.
     No borra nada: cada corrida queda como una nueva fecha, lo que conserva el
-    historial. Un artefacto local conserva los medoides y rangos de esta corrida.
+    historial. La instantánea de rangos y medoides se guarda en PostgreSQL.
     """
-    from app.models import ClusterPerfil, PacienteCluster
+    from app.models import ClusterModelo, ClusterPerfil, PacienteCluster
 
     ahora = datetime.now()
-    ruta_temporal = RUTA_MODELO.with_name(f".{RUTA_MODELO.name}.{uuid4().hex}.tmp")
     try:
         perfiles = []
         for c, fila_medoide in enumerate(medoides):
@@ -400,18 +476,18 @@ def guardar_resultados(db, datos: DatosClustering, medoides, etiquetas, rangos: 
             ))
         modelo = {
             "version": 1,
-            "fecha_entrenamiento": ahora,
             "rangos": rangos,
-            "medoides": _seleccionar_filas(datos, list(medoides)),
+            "medoides": _serializar_medoides(_seleccionar_filas(datos, list(medoides))),
             "ids_cluster": [perfil.id_cluster for perfil in perfiles],
         }
-        RUTA_MODELO.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(modelo, ruta_temporal)
+        db.add(ClusterModelo(
+            fecha_entrenamiento=ahora,
+            pacientes_entrenamiento=len(datos.ids),
+            payload=modelo,
+        ))
         db.commit()
-        ruta_temporal.replace(RUTA_MODELO)
     except Exception:
         db.rollback()
-        ruta_temporal.unlink(missing_ok=True)
         raise
 
 
@@ -450,21 +526,114 @@ def entrenar_clustering(db, k=None, guardar=True) -> dict:
 
 def obtener_asignacion_vigente(db, id_paciente: int):
     """Devuelve la asignación de la corrida más reciente de un paciente."""
-    from app.models import ClusterPerfil, PacienteCluster
+    from app.models import ClusterModelo, ClusterPerfil, PacienteCluster
 
-    fecha_vigente = db.query(func.max(ClusterPerfil.fecha_actualizacion)).scalar()
-    if fecha_vigente is None:
+    modelo = db.query(ClusterModelo).order_by(ClusterModelo.id_modelo.desc()).first()
+    if modelo is None:
         return None
     return (
         db.query(PacienteCluster)
         .join(ClusterPerfil, PacienteCluster.id_cluster == ClusterPerfil.id_cluster)
         .filter(
             PacienteCluster.id_paciente == id_paciente,
-            ClusterPerfil.fecha_actualizacion == fecha_vigente,
+            ClusterPerfil.fecha_actualizacion == modelo.fecha_entrenamiento,
         )
         .order_by(PacienteCluster.id_asignacion.desc())
         .first()
     )
+
+
+def obtener_perfil_paciente(db, id_paciente: int) -> dict | None:
+    """Resume la asignación vigente sin recalcular la distancia del paciente."""
+    from app.models import PacienteCluster
+
+    asignacion = obtener_asignacion_vigente(db, id_paciente)
+    if asignacion is None:
+        return None
+    id_cluster = asignacion.id_cluster
+    tamano = db.query(func.count(func.distinct(PacienteCluster.id_paciente))).filter(
+        PacienteCluster.id_cluster == id_cluster
+    ).scalar()
+    diagnosticos, total = _diagnosticos_frecuentes(db, id_cluster)
+    return {
+        "id_paciente": id_paciente,
+        "id_cluster": id_cluster,
+        "tamano_cluster": int(tamano),
+        "confianza": "baja" if tamano < 5 else "normal",
+        "pacientes_con_diagnostico": total,
+        "diagnosticos_frecuentes": diagnosticos,
+    }
+
+
+def registrar_asignacion(db, id_paciente: int) -> dict:
+    """Clasifica y registra una sola asignación por paciente en la corrida vigente."""
+    from app.models import PacienteCluster
+
+    existente = obtener_perfil_paciente(db, id_paciente)
+    if existente is not None:
+        return existente
+    datos = cargar_datos(db)
+    if id_paciente not in datos.ids:
+        raise ValueError("El paciente no tiene datos clínicos para clasificar.")
+    fila = datos.ids.index(id_paciente)
+    paciente = {
+        "edad": float(datos.edad[fila]),
+        "sexo": "M" if datos.sexo[fila] == 1 else "F",
+        "saturacion_o2": float(datos.signos[fila, 0]),
+        "frec_respiratoria": float(datos.signos[fila, 1]),
+        "temperatura": float(datos.signos[fila, 2]),
+        "sintomas": {
+            idc: bool(valor) for idc, valor in zip(datos.ids_sintomas, datos.sintomas[fila])
+            if not np.isnan(valor)
+        },
+        "antecedentes": {
+            idc: bool(valor) for idc, valor in zip(datos.ids_antecedentes, datos.antecedentes[fila])
+            if not np.isnan(valor)
+        },
+    }
+    resultado = clasificar_paciente(db, paciente)
+    try:
+        db.add(PacienteCluster(
+            id_cluster=resultado["id_cluster"],
+            id_paciente=id_paciente,
+            fecha_asignacion=date.today(),
+        ))
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    return obtener_perfil_paciente(db, id_paciente)
+
+
+def reentrenar_si_corresponde(db, lote: int = 20) -> dict | None:
+    """Reentrena después de un lote de pacientes incorporados desde la última corrida."""
+    if lote < 1:
+        raise ValueError("El tamaño del lote debe ser positivo.")
+    try:
+        modelo = _modelo_vigente(db)
+    except FileNotFoundError:
+        return None
+    entrenados = modelo.get("pacientes_entrenamiento")
+    if entrenados is None:
+        return None
+    if len(cargar_datos(db).ids) - entrenados >= lote:
+        return entrenar_clustering(db)
+    return None
+
+
+def actualizar_clustering_tras_consulta(db, id_paciente: int) -> dict | None:
+    """Inicia el modelo al llegar al mínimo; luego asigna y reentrena por lotes."""
+    from app.models import ClusterModelo
+
+    if db.query(func.count(ClusterModelo.id_modelo)).scalar() == 0:
+        if len(cargar_datos(db).ids) >= MIN_PACIENTES:
+            entrenar_clustering(db)
+            return obtener_perfil_paciente(db, id_paciente)
+        return None
+    resultado = registrar_asignacion(db, id_paciente)
+    if reentrenar_si_corresponde(db) is not None:
+        return obtener_perfil_paciente(db, id_paciente)
+    return resultado
 
 
 def _datos_paciente_nuevo(paciente: dict, medoides: DatosClustering) -> DatosClustering:
@@ -553,11 +722,7 @@ def clasificar_paciente(db, paciente: dict) -> dict:
     """Asigna un perfil usando únicamente los medoides y rangos entrenados."""
     from app.models import ClusterPerfil, PacienteCluster
 
-    if not RUTA_MODELO.exists():
-        raise FileNotFoundError("No hay un modelo de clustering entrenado.")
-    modelo = joblib.load(RUTA_MODELO)
-    if modelo.get("version") != 1:
-        raise ValueError("La versión del modelo de clustering no es compatible.")
+    modelo = _modelo_vigente(db)
     fecha_vigente = db.query(func.max(ClusterPerfil.fecha_actualizacion)).scalar()
     if fecha_vigente != modelo["fecha_entrenamiento"]:
         raise RuntimeError("El modelo local no coincide con la última corrida de la base de datos.")
