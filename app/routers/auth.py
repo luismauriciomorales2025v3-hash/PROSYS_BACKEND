@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.security import cifrar_password, verificar_password, crear_token
 from app.database import get_db
 from app.models.especialista import Especialista
+from app.models.rol import Rol
 from app.models.usuario import Usuario
 from app.models.usuario_rol import UsuarioRol
 from app.core.dependencies import obtener_usuario_actual
@@ -13,12 +14,45 @@ from app.schemas.auth import (
     CuentaResponse,
     LoginRequest,
     RegistroRequest,
+    RegistroEstudianteRequest,
     TokenResponse,
 )
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
 ID_ROL_ESPECIALISTA = 2
+
+
+@router.post("/registro-estudiante", status_code=status.HTTP_201_CREATED)
+def registro_estudiante(datos: RegistroEstudianteRequest, db: Session = Depends(get_db)):
+    """Crea una solicitud educativa pendiente y asigna el rol en el servidor."""
+    email = str(datos.email).strip().lower()
+    if len(email) > 50:
+        raise HTTPException(status_code=422, detail="El email es demasiado largo (máximo 50 caracteres)")
+    if db.query(Usuario).filter(Usuario.email == email).first():
+        raise HTTPException(status_code=409, detail="Ese correo ya está registrado")
+
+    rol = db.query(Rol).filter(Rol.nombre.ilike("estudiante")).first()
+    if rol is None:
+        raise HTTPException(status_code=503, detail="El rol de estudiante no está configurado")
+
+    try:
+        usuario = Usuario(
+            email=email,
+            nombres=datos.nombres,
+            apellidos=datos.apellidos,
+            password_hash=cifrar_password(datos.password),
+            estado="pendiente",
+        )
+        db.add(usuario)
+        db.flush()
+        db.add(UsuarioRol(id_usuario=usuario.id_usuario, id_rol=rol.id_rol))
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise HTTPException(status_code=500, detail="No se pudo completar el registro")
+
+    return {"mensaje": "Solicitud enviada. El administrador debe aprobar tu cuenta antes de que puedas iniciar sesión."}
 
 
 @router.post("/registro", status_code=status.HTTP_201_CREATED)
@@ -98,8 +132,8 @@ def mi_cuenta(
         estado=usuario.estado,
         rol=nombre_rol,
         roles=nombres_roles,
-        nombres=especialista.nombres if especialista else None,
-        apellidos=especialista.apellidos if especialista else None,
+        nombres=especialista.nombres if especialista else usuario.nombres,
+        apellidos=especialista.apellidos if especialista else usuario.apellidos,
     )
 
 @router.post("/cambiar-password")
