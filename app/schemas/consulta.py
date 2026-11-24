@@ -191,5 +191,6 @@ class ConsultaHistorialDetalleResponse(BaseModel):
     resultados_clinicos: dict[str, Any] = Field(default_factory=dict)
     resultados_experimentales: list[dict[str, Any]] = Field(default_factory=list)
     variables_ampliadas: dict[str, Any] = Field(default_factory=dict)
+    resultado_cluster_previo: dict[str, Any] | None = None
     conclusion_profesional: dict[str, Any]
     version_modelos: str | None = None
