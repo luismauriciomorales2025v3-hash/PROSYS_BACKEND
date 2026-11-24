@@ -7,7 +7,10 @@ from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.core.dependencies import exigir_admin_o_especialista
+from app.core.dependencies import (
+    exigir_admin_o_especialista,
+    exigir_especialista,
+)
 from app.database import get_db
 from app.models.consulta import Consulta
 from app.models.detalle_consulta import DetalleConsulta
@@ -139,6 +142,26 @@ def _extraer_resumen_ranking(resultado_probabilistico: dict[str, Any]) -> tuple[
     return None, None, version_modelos
 
 
+def _paciente_esta_activo(paciente: Paciente) -> bool:
+    """
+    Valida que el paciente esté activo.
+    En el esquema actual de public.paciente no existen columnas activo/estado,
+    por lo que todo paciente registrado se considera activo salvo que un campo
+    explícito indique lo contrario.
+    """
+    activo = getattr(paciente, "activo", True)
+    if activo is False:
+        return False
+    estado = getattr(paciente, "estado", None)
+    if isinstance(estado, str) and estado.strip().lower() in {
+        "inactivo",
+        "eliminado",
+        "baja",
+    }:
+        return False
+    return True
+
+
 @router.post(
     "/completa",
     response_model=ConsultaCompletaResponse,
@@ -147,21 +170,18 @@ def _extraer_resumen_ranking(resultado_probabilistico: dict[str, Any]) -> tuple[
 )
 def crear_consulta_completa(
     payload: ConsultaCompletaRequest,
-    usuario_actual: Usuario = Depends(exigir_admin_o_especialista),
+    usuario_actual: Usuario = Depends(exigir_especialista),
     db: Session = Depends(get_db),
 ) -> ConsultaCompletaResponse:
     paciente = (
         db.query(Paciente)
-        .filter(
-            Paciente.id_paciente == payload.id_paciente,
-            Paciente.id_usuario == usuario_actual.id_usuario,
-        )
+        .filter(Paciente.id_paciente == payload.id_paciente)
         .first()
     )
-    if paciente is None:
+    if paciente is None or not _paciente_esta_activo(paciente):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="El paciente no existe o no pertenece al especialista autenticado.",
+            detail="El paciente no existe o no está activo.",
         )
 
     especialista = (
@@ -427,7 +447,8 @@ def listar_consultas_historial(
     consulta_base = (
         db.query(Consulta, Paciente)
         .join(Paciente, Consulta.id_paciente == Paciente.id_paciente)
-        .filter(Paciente.id_usuario == usuario_actual.id_usuario)
+        .join(Especialista, Consulta.id_especialista == Especialista.id_especialista)
+        .filter(Especialista.id_usuario == usuario_actual.id_usuario)
     )
 
     if id_paciente is not None:
@@ -485,7 +506,7 @@ def obtener_detalle_consulta(
         .join(Especialista, Consulta.id_especialista == Especialista.id_especialista)
         .filter(
             Consulta.id_consulta == id_consulta,
-            Paciente.id_usuario == usuario_actual.id_usuario,
+            Especialista.id_usuario == usuario_actual.id_usuario,
         )
         .first()
     )
