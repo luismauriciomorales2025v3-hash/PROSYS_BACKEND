@@ -5,6 +5,7 @@ de clustering. No representan validación clínica ni predicciones confirmadas.
 """
 
 import json
+import random
 from datetime import date
 from pathlib import Path
 
@@ -14,6 +15,50 @@ from app.services.inferencia_bayesiana import inferir_todas_las_enfermedades
 ID_ESPECIALISTA = 7
 ID_USUARIO = 8
 SALIDA = Path(__file__).with_name("lote_84_prosys.sql")
+
+NOMBRES_F = (
+    "María", "Ana", "Lucía", "Valeria", "Camila", "Daniela", "Rosa", "Elena",
+    "Paola", "Carolina", "Andrea", "Gabriela", "Sofía", "Alejandra", "Patricia",
+    "Isabel", "Natalia", "Claudia", "Fernanda", "Mariana", "Carmen", "Julia",
+)
+NOMBRES_M = (
+    "Luis", "Carlos", "José", "Miguel", "Jorge", "Diego", "Andrés", "Marco",
+    "Fernando", "Ricardo", "Daniel", "Eduardo", "Juan", "Pedro", "Víctor",
+    "Raúl", "Óscar", "Alonso", "Sebastián", "Manuel", "Adrián", "Héctor",
+)
+APELLIDOS = (
+    "Quispe", "Flores", "García", "Torres", "Rojas", "Ramírez", "Vargas",
+    "Paredes", "Castillo", "Mendoza", "Sánchez", "Salazar", "Morales",
+    "Chávez", "Huamán", "Cárdenas", "Espinoza", "Reyes", "Medina", "López",
+    "Aguilar", "Navarro", "Cruz", "Silva", "Campos", "Díaz", "Romero",
+    "Vásquez", "Herrera", "Gutiérrez",
+)
+
+
+def construir_identidades() -> list[dict]:
+    """Identidades ficticias y estables; los DNI no pertenecen a una fuente real."""
+    rng = random.Random(20261123)
+    dni = rng.sample(range(81000000, 89999999), 84)
+    usados: set[tuple[str, str]] = set()
+    identidades = []
+    for indice_perfil, (_, edad_base, *_resto) in enumerate(PERFILES):
+        for variante in range(6):
+            numero = indice_perfil * 6 + variante + 1
+            sexo = "M" if variante % 2 else "F"
+            while True:
+                nombres = rng.choice(NOMBRES_M if sexo == "M" else NOMBRES_F)
+                apellidos = f"{rng.choice(APELLIDOS)} {rng.choice(APELLIDOS)}"
+                if (nombres, apellidos) not in usados:
+                    usados.add((nombres, apellidos))
+                    break
+            edad = edad_base + (variante % 3) - 1
+            nacimiento = date(2026 - edad, rng.randint(1, 10), rng.randint(1, 28))
+            identidades.append({
+                "numero": numero, "nombres": nombres, "apellidos": apellidos,
+                "dni": str(dni[numero - 1]), "sexo": sexo,
+                "fecha_nacim": nacimiento.isoformat(),
+            })
+    return identidades
 
 SINTOMAS = (
     "Tos seca", "Tos con flema (productiva)",
@@ -75,6 +120,7 @@ def evidencias_caso(edad: int, sexo: str, spo2: int, fr: int, fc: int,
 
 def construir_casos() -> list[dict]:
     casos = []
+    identidades = construir_identidades()
     for indice_perfil, (etiqueta, edad_base, spo2_base, fr_base, temp_base,
                         sintomas_positivos, antecedentes_positivos) in enumerate(PERFILES):
         for variante in range(6):
@@ -106,9 +152,8 @@ def construir_casos() -> list[dict]:
             }
             casos.append({
                 "numero": numero,
-                "dni": f"{80000000 + numero:08d}",
-                "sexo": sexo,
-                "fecha_nacim": date(2026 - edad, 6, 15).isoformat(),
+                **{k: identidades[numero - 1][k] for k in
+                   ("nombres", "apellidos", "dni", "sexo", "fecha_nacim")},
                 "etiqueta": etiqueta,
                 "signos": signos,
                 "sintomas": sintomas,
@@ -160,7 +205,7 @@ BEGIN
     END IF;
     FOR v_caso IN SELECT value FROM jsonb_array_elements(v_casos) LOOP
         INSERT INTO public.paciente (nombres, apellidos, num_dni, sexo, fecha_nacim, id_usuario)
-        VALUES ('Caso', 'Sintético ' || lpad(v_caso->>'numero', 3, '0'), v_caso->>'dni',
+        VALUES (v_caso->>'nombres', v_caso->>'apellidos', v_caso->>'dni',
                 v_caso->>'sexo', (v_caso->>'fecha_nacim')::date, {ID_USUARIO})
         RETURNING id_paciente INTO v_id_paciente;
 
