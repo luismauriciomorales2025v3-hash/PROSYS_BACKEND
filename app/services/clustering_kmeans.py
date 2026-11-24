@@ -677,7 +677,9 @@ def _datos_paciente_nuevo(paciente: dict, medoides: DatosClustering) -> DatosClu
     )
 
 
-def _diagnosticos_frecuentes(db, id_cluster: int) -> tuple[list[dict], int]:
+def _diagnosticos_frecuentes(
+    db, id_cluster: int, excluir_id_paciente: int | None = None
+) -> tuple[list[dict], int]:
     """Cuenta la última conclusión específica de cada paciente del grupo."""
     from app.models import Consulta, PacienteCluster
 
@@ -694,7 +696,7 @@ def _diagnosticos_frecuentes(db, id_cluster: int) -> tuple[list[dict], int]:
     )
     diagnostico = func.lower(func.trim(ultimas.c.diagnostico))
     cantidad = func.count(func.distinct(PacienteCluster.id_paciente))
-    filas = (
+    consulta = (
         db.query(diagnostico.label("diagnostico"), cantidad.label("cantidad"))
         .join(PacienteCluster, PacienteCluster.id_paciente == ultimas.c.id_paciente)
         .filter(
@@ -702,6 +704,11 @@ def _diagnosticos_frecuentes(db, id_cluster: int) -> tuple[list[dict], int]:
             ultimas.c.orden == 1,
             diagnostico.notin_(("", "otro", "sin_conclusion")),
         )
+    )
+    if excluir_id_paciente is not None:
+        consulta = consulta.filter(PacienteCluster.id_paciente != excluir_id_paciente)
+    filas = (
+        consulta
         .group_by(diagnostico)
         .order_by(cantidad.desc(), diagnostico)
         .all()
@@ -718,7 +725,7 @@ def _diagnosticos_frecuentes(db, id_cluster: int) -> tuple[list[dict], int]:
     return frecuentes, total
 
 
-def clasificar_paciente(db, paciente: dict) -> dict:
+def clasificar_paciente(db, paciente: dict, excluir_id_paciente: int | None = None) -> dict:
     """Asigna un perfil usando únicamente los medoides y rangos entrenados."""
     from app.models import ClusterPerfil, PacienteCluster
 
@@ -739,12 +746,14 @@ def clasificar_paciente(db, paciente: dict) -> dict:
     distancias = distancia_gower(nuevo, modelo["medoides"], modelo["rangos"])[0]
     posicion = int(np.argmin(distancias))
     id_cluster = int(modelo["ids_cluster"][posicion])
-    tamano = (
+    miembros = (
         db.query(func.count(PacienteCluster.id_asignacion))
         .filter(PacienteCluster.id_cluster == id_cluster)
-        .scalar()
     )
-    diagnosticos, total_con_diagnostico = _diagnosticos_frecuentes(db, id_cluster)
+    if excluir_id_paciente is not None:
+        miembros = miembros.filter(PacienteCluster.id_paciente != excluir_id_paciente)
+    tamano = miembros.scalar()
+    diagnosticos, total_con_diagnostico = _diagnosticos_frecuentes(db, id_cluster, excluir_id_paciente)
     return {
         "id_cluster": id_cluster,
         "distancia_al_medoid": float(distancias[posicion]),
@@ -752,6 +761,59 @@ def clasificar_paciente(db, paciente: dict) -> dict:
         "confianza": "baja" if tamano < 5 else "normal",
         "pacientes_con_diagnostico": total_con_diagnostico,
         "diagnosticos_frecuentes": diagnosticos,
+    }
+
+
+def previsualizar_cluster_desde_consulta(
+    db, paciente, datos_consulta, fecha: date | None = None
+) -> dict:
+    """Compara los datos actuales con los medoides sin guardar asignaciones."""
+    from app.models import DiccionarioClinico
+
+    conceptos = db.query(DiccionarioClinico).all()
+    vocabulario = {
+        (_sin_tildes(c.categoria), _sin_tildes(c.nombre)): c.id_concepto
+        for c in conceptos
+    }
+    sintomas = {}
+    for item in datos_consulta.sintomas:
+        nombre = _sin_tildes(item.nombre)
+        id_concepto = None
+        for categoria in CATEGORIAS_SINTOMA:
+            id_concepto = vocabulario.get((categoria, nombre))
+            if id_concepto is not None:
+                break
+        if id_concepto is not None:
+            sintomas[id_concepto] = item.presente
+
+    respiratorios = datos_consulta.antecedentes.respiratorios
+    nombres = {
+        "neumonia": "Antecedente de neumonía",
+        "insuficiencia_respiratoria": "Antecedente de insuficiencia respiratoria",
+        "epoc": "Antecedente de EPOC",
+        "asma": "Antecedente de asma",
+    }
+    antecedentes = {}
+    for variable, nombre in nombres.items():
+        valor = getattr(respiratorios, variable)
+        id_concepto = vocabulario.get(("antecedente_respiratorio", _sin_tildes(nombre)))
+        if id_concepto is not None and valor in {"SI", "NO"}:
+            antecedentes[id_concepto] = valor == "SI"
+
+    signos = datos_consulta.signos_vitales
+    referencia = fecha or date.today()
+    entrada = {
+        "edad": (referencia - paciente.fecha_nacim).days / 365.25,
+        "sexo": paciente.sexo,
+        "saturacion_o2": signos.saturacion_o2,
+        "frec_respiratoria": signos.frecuencia_respiratoria,
+        "temperatura": signos.temperatura,
+        "sintomas": sintomas,
+        "antecedentes": antecedentes,
+    }
+    return {
+        "id_paciente": paciente.id_paciente,
+        **clasificar_paciente(db, entrada, excluir_id_paciente=paciente.id_paciente),
     }
 
 
