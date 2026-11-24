@@ -6,8 +6,8 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 class RegistroRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8)
-    nombres: str = Field(min_length=1, max_length=50)
-    apellidos: str = Field(min_length=1, max_length=50)
+    nombres: str = Field(min_length=1, max_length=100)
+    apellidos: str = Field(min_length=1, max_length=100)
     num_dni: str
     celular: str
     colegiatura: Optional[str] = Field(default=None, max_length=20)
@@ -33,6 +33,27 @@ class RegistroRequest(BaseModel):
             raise ValueError("El celular debe tener 9 dígitos")
         return v
 
+
+class RegistroEstudianteRequest(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8)
+    nombres: str = Field(min_length=1, max_length=50)
+    apellidos: str = Field(min_length=1, max_length=50)
+
+    @field_validator("password")
+    @classmethod
+    def password_max_72_bytes(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 72:
+            raise ValueError("La contraseña es demasiado larga (máximo 72 bytes)")
+        return v
+
+    @field_validator("nombres", "apellidos")
+    @classmethod
+    def limpiar_nombre(cls, v: str) -> str:
+        valor = " ".join(v.split())
+        if not valor:
+            raise ValueError("Este campo es obligatorio")
+        return valor
 
 class LoginRequest(BaseModel):
     email: EmailStr
