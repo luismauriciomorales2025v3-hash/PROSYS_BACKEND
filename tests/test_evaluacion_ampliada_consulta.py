@@ -266,15 +266,23 @@ class EvaluacionAmpliadaConsultaTestCase(unittest.TestCase):
                 "grupo_edad": {"estado": "valor_registrado", "valor": "60-74"},
                 "hemoptisis_cat": {"estado": "no_evaluado", "valor": None},
                 "fiebre_cat": {"estado": "no_disponible", "valor": None},
+                "genexpert_cat": {
+                    "estado": "pendiente",
+                    "valor": None,
+                    "detalle": {"estadoEvaluacion": "solicitado", "resultadoClinico": "PENDIENTE"},
+                },
                 "tos_mayor_2_semanas_cat": "DESCONOCIDO",
             },
         )
         self.assertEqual(res_vacio["evidencias_utilizadas"], {"grupo_edad": "60-74"})
         self.assertIn("hemoptisis_cat", res_vacio["evidencias_faltantes"])
         self.assertIn("fiebre_cat", res_vacio["evidencias_faltantes"])
+        self.assertIn("genexpert_cat", res_vacio["evidencias_faltantes"])
         self.assertIn("tos_mayor_2_semanas_cat", res_vacio["evidencias_faltantes"])
         self.assertNotIn("hemoptisis_cat", res_vacio["evidencias_utilizadas"])
         self.assertNotIn("fiebre_cat", res_vacio["evidencias_utilizadas"])
+        self.assertNotIn("genexpert_cat", res_vacio["evidencias_utilizadas"])
+        self.assertEqual(res_vacio["evidencias_descartadas"], [])
 
         # Únicamente 'no_presente' explícito se registra como ausencia clínica ('NO')
         res_no_pres = evaluar_modelo_sintetico_consulta(
