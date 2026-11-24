@@ -8,6 +8,7 @@ EstadoVariableAmpliada = Literal[
     "no_presente",
     "no_evaluado",
     "no_disponible",
+    "pendiente",
 ]
 
 
@@ -48,6 +49,7 @@ class SolicitudInferencia(BaseModel):
 class EvidenciaAmpliadaInput(BaseModel):
     estado: EstadoVariableAmpliada = "no_evaluado"
     valor: Any = None
+    detalle: dict[str, Any] | None = None
 
 
 class DatosBasicosConsultaInput(BaseModel):
