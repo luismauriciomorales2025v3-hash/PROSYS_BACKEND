@@ -27,7 +27,9 @@ from app.schemas.consulta import (
     PacienteResumenHistorial,
 )
 from app.services.preparacion_entrenamiento import CONFIGURACIONES_MODELOS
-from app.services.clustering_kmeans import actualizar_clustering_tras_consulta
+from app.services.clustering_kmeans import (
+    actualizar_clustering_tras_consulta, previsualizar_cluster_desde_consulta,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -195,6 +197,14 @@ def crear_consulta_completa(
     }
 
     datos_clinicos_serializados = payload.datos_consulta.model_dump(mode="json")
+    try:
+        datos_clinicos_serializados["resultado_cluster_previo"] = (
+            previsualizar_cluster_desde_consulta(
+                db, paciente, payload.datos_consulta, fecha_consulta.date()
+            )
+        )
+    except (ValueError, FileNotFoundError, RuntimeError):
+        datos_clinicos_serializados["resultado_cluster_previo"] = None
     conclusion = payload.conclusion_profesional
     datos_clinicos_serializados["registro_uso_experimental"] = {
         "consulto_resultados_experimentales": bool(conclusion.consulto_resultados_experimentales),
@@ -591,6 +601,7 @@ def obtener_detalle_consulta(
         resultados_clinicos=resultados_clinicos,
         resultados_experimentales=resultados_experimentales,
         variables_ampliadas=variables_ampliadas,
+        resultado_cluster_previo=datos_clinicos.get("resultado_cluster_previo"),
         conclusion_profesional=conclusion_profesional,
         version_modelos=consulta.version_modelos,
     )
