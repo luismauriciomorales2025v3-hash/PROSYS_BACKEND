@@ -1,6 +1,8 @@
 """Respuestas públicas del servicio de clustering."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from app.schemas.consulta import DatosConsultaInput
 
 
 class DiagnosticoFrecuente(BaseModel):
@@ -16,6 +18,15 @@ class PerfilClusterResponse(BaseModel):
     confianza: str
     pacientes_con_diagnostico: int
     diagnosticos_frecuentes: list[DiagnosticoFrecuente]
+
+
+class PrevisualizacionClusterRequest(BaseModel):
+    id_paciente: int = Field(gt=0)
+    datos_consulta: DatosConsultaInput
+
+
+class PrevisualizacionClusterResponse(PerfilClusterResponse):
+    distancia_al_medoid: float
 
 
 class ReentrenamientoResponse(BaseModel):

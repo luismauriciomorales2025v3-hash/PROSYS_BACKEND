@@ -15,7 +15,7 @@ from app.models import (  # noqa: E402
     Paciente, PacienteAntecedente, PacienteCluster, SignosVitales, Usuario,
 )
 from app.routers.consulta import crear_consulta_completa  # noqa: E402
-from app.schemas.consulta import ConsultaCompletaRequest  # noqa: E402
+from app.schemas.consulta import ConsultaCompletaRequest, DatosConsultaInput  # noqa: E402
 from app.services import clustering_kmeans as clustering  # noqa: E402
 
 
@@ -110,6 +110,27 @@ class PruebasFlujoClustering(unittest.TestCase):
                 primero = clustering.actualizar_clustering_tras_consulta(self.db, ids[-1])
                 self.assertIsNotNone(primero)
                 self.assertEqual(self.db.query(PacienteCluster).count(), 10)
+                paciente = self.db.query(Paciente).filter(Paciente.id_paciente == ids[-1]).one()
+                previo = clustering.previsualizar_cluster_desde_consulta(
+                    self.db, paciente, DatosConsultaInput.model_validate({
+                        "signos_vitales": {
+                            "presion_sistolica": 120, "presion_diastolica": 80,
+                            "glucosa": 90, "temperatura": 38,
+                            "saturacion_o2": 90, "frecuencia_respiratoria": 29,
+                        },
+                    }),
+                )
+                self.assertEqual(self.db.query(PacienteCluster).count(), 10)
+                miembros = self.db.query(PacienteCluster).filter(
+                    PacienteCluster.id_cluster == previo["id_cluster"]
+                ).count()
+                esperado = miembros - int(
+                    self.db.query(PacienteCluster).filter(
+                        PacienteCluster.id_cluster == previo["id_cluster"],
+                        PacienteCluster.id_paciente == paciente.id_paciente,
+                    ).count() > 0
+                )
+                self.assertEqual(previo["tamano_cluster"], esperado)
                 nuevo = self.agregar_caso(10)
                 self.db.commit()
                 clustering.actualizar_clustering_tras_consulta(self.db, nuevo)
