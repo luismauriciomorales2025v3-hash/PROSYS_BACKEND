@@ -4,7 +4,7 @@ from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.dependencies import exigir_admin
 from app.core.security import cifrar_password
@@ -66,7 +66,9 @@ def listar_usuarios(
     admin: Usuario = Depends(exigir_admin),
     db: Session = Depends(get_db),
 ):
-    consulta = db.query(Usuario)
+    consulta = db.query(Usuario).options(
+        joinedload(Usuario.roles).joinedload(UsuarioRol.rol)
+    )
     if estado:
         consulta = consulta.filter(Usuario.estado == estado)
 
@@ -376,7 +378,10 @@ def listar_auditoria(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="El inicio del rango no puede ser posterior al final",
         )
-    consulta = db.query(Auditoria)
+    consulta = db.query(Auditoria).options(
+        joinedload(Auditoria.admin),
+        joinedload(Auditoria.usuario_afectado),
+    )
 
     if accion:
         consulta = consulta.filter(Auditoria.accion == accion.strip())
