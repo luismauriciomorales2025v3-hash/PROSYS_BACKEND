@@ -2,10 +2,10 @@ from datetime import date, datetime, timezone
 from typing import Any
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.dependencies import (
     exigir_admin_o_especialista,
@@ -63,23 +63,81 @@ router = APIRouter(
 )
 
 
+def _normalizar_clave_concepto(
+    categoria: str,
+    nombre: str,
+) -> tuple[str, str, str, str]:
+    categoria_limpia = categoria.strip().upper()[:40]
+    nombre_limpio = nombre.strip()[:300]
+    return (
+        categoria_limpia.lower(),
+        nombre_limpio.lower(),
+        categoria_limpia,
+        nombre_limpio,
+    )
+
+
+def _precargar_conceptos_diccionario(
+    db: Session,
+    pares: list[tuple[str, str]],
+) -> dict[tuple[str, str], DiccionarioClinico]:
+    if not pares:
+        return {}
+
+    claves_solicitadas: dict[tuple[str, str], tuple[str, str]] = {}
+    categorias_lower: set[str] = set()
+    nombres_lower: set[str] = set()
+
+    for categoria, nombre in pares:
+        cat_low, nom_low, cat_limpia, nom_limpio = _normalizar_clave_concepto(categoria, nombre)
+        claves_solicitadas[(cat_low, nom_low)] = (cat_limpia, nom_limpio)
+        categorias_lower.add(cat_low)
+        nombres_lower.add(nom_low)
+
+    existentes = (
+        db.query(DiccionarioClinico)
+        .filter(
+            func.lower(func.trim(DiccionarioClinico.categoria)).in_(categorias_lower),
+            func.lower(func.trim(DiccionarioClinico.nombre)).in_(nombres_lower),
+        )
+        .all()
+    )
+
+    cache: dict[tuple[str, str], DiccionarioClinico] = {}
+    for item in existentes:
+        cat_k = (item.categoria or "").strip().lower()
+        nom_k = (item.nombre or "").strip().lower()
+        if (cat_k, nom_k) in claves_solicitadas and (cat_k, nom_k) not in cache:
+            cache[(cat_k, nom_k)] = item
+
+    return cache
+
+
 def _buscar_o_crear_concepto(
     db: Session,
     categoria: str,
     nombre: str,
+    cache_conceptos: dict[tuple[str, str], DiccionarioClinico] | None = None,
 ) -> DiccionarioClinico:
-    categoria_limpia = categoria.strip().upper()[:40]
-    nombre_limpio = nombre.strip()[:300]
+    cat_low, nom_low, categoria_limpia, nombre_limpio = _normalizar_clave_concepto(
+        categoria, nombre
+    )
+    clave = (cat_low, nom_low)
+
+    if cache_conceptos is not None and clave in cache_conceptos:
+        return cache_conceptos[clave]
 
     concepto = (
         db.query(DiccionarioClinico)
         .filter(
-            func.lower(func.trim(DiccionarioClinico.categoria)) == categoria_limpia.lower(),
-            func.lower(func.trim(DiccionarioClinico.nombre)) == nombre_limpio.lower(),
+            func.lower(func.trim(DiccionarioClinico.categoria)) == cat_low,
+            func.lower(func.trim(DiccionarioClinico.nombre)) == nom_low,
         )
         .first()
     )
     if concepto is not None:
+        if cache_conceptos is not None:
+            cache_conceptos[clave] = concepto
         return concepto
 
     concepto = DiccionarioClinico(
@@ -88,6 +146,8 @@ def _buscar_o_crear_concepto(
     )
     db.add(concepto)
     db.flush()
+    if cache_conceptos is not None:
+        cache_conceptos[clave] = concepto
     return concepto
 
 
@@ -162,6 +222,34 @@ def _paciente_esta_activo(paciente: Paciente) -> bool:
     return True
 
 
+def _ejecutar_clustering_en_background(
+    id_paciente: int,
+    bind_engine: Any = None,
+) -> None:
+    """
+    Ejecuta la actualización de clustering K-Medoids en segundo plano con una
+    sesión independiente ligada al mismo motor que persistió la consulta.
+    """
+    from app.database import SessionLocal as DefaultSessionLocal
+
+    fabrica_sesion = (
+        sessionmaker(autocommit=False, autoflush=False, bind=bind_engine)
+        if bind_engine is not None
+        else DefaultSessionLocal
+    )
+    db_bg = fabrica_sesion()
+    try:
+        actualizar_clustering_tras_consulta(db_bg, id_paciente)
+    except Exception as error:
+        db_bg.rollback()
+        logger.warning(
+            "No se pudo actualizar el clustering tras guardar una consulta: %s",
+            type(error).__name__,
+        )
+    finally:
+        db_bg.close()
+
+
 @router.post(
     "/completa",
     response_model=ConsultaCompletaResponse,
@@ -172,6 +260,7 @@ def crear_consulta_completa(
     payload: ConsultaCompletaRequest,
     usuario_actual: Usuario = Depends(exigir_especialista),
     db: Session = Depends(get_db),
+    background_tasks: BackgroundTasks = None,  # type: ignore[assignment]
 ) -> ConsultaCompletaResponse:
     paciente = (
         db.query(Paciente)
@@ -273,8 +362,36 @@ def crear_consulta_completa(
             )
         )
 
+        ant = payload.datos_consulta.antecedentes
+        mapa_resp = {
+            "Antecedente de neumonía": ant.respiratorios.neumonia,
+            "Antecedente de insuficiencia respiratoria": ant.respiratorios.insuficiencia_respiratoria,
+            "Antecedente de EPOC": ant.respiratorios.epoc,
+            "Antecedente de asma": ant.respiratorios.asma,
+        }
+
+        pares_conceptos: list[tuple[str, str]] = []
         for sintoma in payload.datos_consulta.sintomas:
-            concepto = _buscar_o_crear_concepto(db, "SINTOMA", sintoma.nombre)
+            pares_conceptos.append(("SINTOMA", sintoma.nombre))
+        for enfermedad in payload.datos_consulta.enfermedades:
+            if enfermedad.seleccionada:
+                pares_conceptos.append(("ENFERMEDAD_CIE10", enfermedad.nombre))
+        for nombre_ant, valor_ant in mapa_resp.items():
+            if valor_ant in ("SI", "NO"):
+                pares_conceptos.append(("ANTECEDENTE_RESPIRATORIO", nombre_ant))
+        for alergia in ant.alergias:
+            pares_conceptos.append(("ALERGIA", alergia.agente))
+        for cronica in ant.cronicas:
+            pares_conceptos.append(("ENFERMEDAD_CRONICA", cronica.nombre))
+        for med in ant.medicacion:
+            pares_conceptos.append(("MEDICACION", med.nombre))
+
+        cache_conceptos = _precargar_conceptos_diccionario(db, pares_conceptos)
+
+        for sintoma in payload.datos_consulta.sintomas:
+            concepto = _buscar_o_crear_concepto(
+                db, "SINTOMA", sintoma.nombre, cache_conceptos
+            )
             db.add(
                 DetalleConsulta(
                     id_consulta=nueva_consulta.id_consulta,
@@ -289,7 +406,9 @@ def crear_consulta_completa(
         for enfermedad in payload.datos_consulta.enfermedades:
             if not enfermedad.seleccionada:
                 continue
-            concepto = _buscar_o_crear_concepto(db, "ENFERMEDAD_CIE10", enfermedad.nombre)
+            concepto = _buscar_o_crear_concepto(
+                db, "ENFERMEDAD_CIE10", enfermedad.nombre, cache_conceptos
+            )
             db.add(
                 DetalleConsulta(
                     id_consulta=nueva_consulta.id_consulta,
@@ -300,16 +419,11 @@ def crear_consulta_completa(
                 )
             )
 
-        ant = payload.datos_consulta.antecedentes
-        mapa_resp = {
-            "Antecedente de neumonía": ant.respiratorios.neumonia,
-            "Antecedente de insuficiencia respiratoria": ant.respiratorios.insuficiencia_respiratoria,
-            "Antecedente de EPOC": ant.respiratorios.epoc,
-            "Antecedente de asma": ant.respiratorios.asma,
-        }
         for nombre_ant, valor_ant in mapa_resp.items():
             if valor_ant in ("SI", "NO"):
-                concepto = _buscar_o_crear_concepto(db, "ANTECEDENTE_RESPIRATORIO", nombre_ant)
+                concepto = _buscar_o_crear_concepto(
+                    db, "ANTECEDENTE_RESPIRATORIO", nombre_ant, cache_conceptos
+                )
                 db.add(
                     PacienteAntecedente(
                         id_paciente=paciente.id_paciente,
@@ -322,7 +436,9 @@ def crear_consulta_completa(
                 )
 
         for alergia in ant.alergias:
-            concepto = _buscar_o_crear_concepto(db, "ALERGIA", alergia.agente)
+            concepto = _buscar_o_crear_concepto(
+                db, "ALERGIA", alergia.agente, cache_conceptos
+            )
             db.add(
                 PacienteAntecedente(
                     id_paciente=paciente.id_paciente,
@@ -336,7 +452,9 @@ def crear_consulta_completa(
             )
 
         for cronica in ant.cronicas:
-            concepto = _buscar_o_crear_concepto(db, "ENFERMEDAD_CRONICA", cronica.nombre)
+            concepto = _buscar_o_crear_concepto(
+                db, "ENFERMEDAD_CRONICA", cronica.nombre, cache_conceptos
+            )
             db.add(
                 PacienteAntecedente(
                     id_paciente=paciente.id_paciente,
@@ -350,7 +468,9 @@ def crear_consulta_completa(
             )
 
         for med in ant.medicacion:
-            concepto = _buscar_o_crear_concepto(db, "MEDICACION", med.nombre)
+            concepto = _buscar_o_crear_concepto(
+                db, "MEDICACION", med.nombre, cache_conceptos
+            )
             db.add(
                 PacienteAntecedente(
                     id_paciente=paciente.id_paciente,
@@ -386,14 +506,21 @@ def crear_consulta_completa(
             detail="Error inesperado al guardar la consulta clínica.",
         ) from error
 
-    try:
-        actualizar_clustering_tras_consulta(db, paciente.id_paciente)
-    except Exception as error:
-        db.rollback()
-        logger.warning(
-            "No se pudo actualizar el clustering tras guardar una consulta: %s",
-            type(error).__name__,
+    if isinstance(background_tasks, BackgroundTasks):
+        background_tasks.add_task(
+            _ejecutar_clustering_en_background,
+            paciente.id_paciente,
+            db.get_bind(),
         )
+    else:
+        try:
+            actualizar_clustering_tras_consulta(db, paciente.id_paciente)
+        except Exception as error:
+            db.rollback()
+            logger.warning(
+                "No se pudo actualizar el clustering tras guardar una consulta: %s",
+                type(error).__name__,
+            )
 
     return ConsultaCompletaResponse(
         id_consulta=nueva_consulta.id_consulta,

@@ -1,10 +1,11 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.security import leer_token
 from app.database import get_db
 from app.models.usuario import Usuario
+from app.models.usuario_rol import UsuarioRol
 
 ID_ROL_ADMIN = 1
 ID_ROL_ESPECIALISTA = 2
@@ -54,7 +55,12 @@ def obtener_usuario_actual(
     if id_usuario is None:
         raise error_401
 
-    usuario = db.query(Usuario).filter(Usuario.id_usuario == id_usuario).first()
+    usuario = (
+        db.query(Usuario)
+        .options(joinedload(Usuario.roles).joinedload(UsuarioRol.rol))
+        .filter(Usuario.id_usuario == id_usuario)
+        .first()
+    )
     if usuario is None or usuario.estado != "aprobado":
         raise error_401
 

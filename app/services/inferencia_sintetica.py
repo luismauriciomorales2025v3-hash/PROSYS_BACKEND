@@ -146,6 +146,11 @@ def _cargar_modelo_pkl_sintetico_cacheado(ruta_str: str) -> Any:
 
 
 @lru_cache(maxsize=32)
+def _obtener_motor_inferencia_sintetico_cacheado(ruta_str: str) -> VariableElimination:
+    return VariableElimination(_cargar_modelo_pkl_sintetico_cacheado(ruta_str))
+
+
+@lru_cache(maxsize=32)
 def _leer_sha256_txt_sintetico_cacheado(ruta_str: str) -> dict[str, str]:
     if not ruta_str:
         return {}
@@ -202,24 +207,47 @@ def _metadatos_variable_sintetica(nombre_var: str) -> tuple[str, str, str]:
     )
 
 
+@lru_cache(maxsize=32)
+def _cargar_paquete_sintetico_cacheado(
+    clave: str,
+    ruta_base_str: str,
+) -> dict[str, Any]:
+    carpeta = Path(ruta_base_str) / clave
+    ruta_pkl = carpeta / f"modelo_{clave}_sintetico_v1.pkl"
+    ruta_pkl_str = str(ruta_pkl)
+    modelo = _cargar_modelo_pkl_sintetico_cacheado(ruta_pkl_str)
+    motor = _obtener_motor_inferencia_sintetico_cacheado(ruta_pkl_str)
+    artefactos: dict[str, Any] = {
+        nombre: _leer_json_sintetico_cacheado(str(carpeta / nombre))
+        for nombre in ARCHIVOS_SINTETICOS_REQUERIDOS
+    }
+    meta_pkl = _metadata_pkl_sintetico_cacheada(ruta_pkl_str, str(carpeta / "sha256.txt"))
+    cfg = artefactos["configuracion.json"]
+    objetivo = str(cfg.get("objetivo", f"dx_{clave}"))
+    nodos_predictores = tuple(str(n) for n in modelo.nodes() if str(n) != objetivo)
+    estados_por_variable = {
+        var: frozenset(str(s) for s in modelo.states[var])
+        for var in nodos_predictores
+    }
+    target_states = tuple(str(s) for s in modelo.states[objetivo])
+    return {
+        "modelo": modelo,
+        "motor_inferencia": motor,
+        "objetivo": objetivo,
+        "nodos_predictores": nodos_predictores,
+        "estados_por_variable": estados_por_variable,
+        "target_states": target_states,
+        "pkl_info": meta_pkl,
+        **artefactos,
+    }
+
+
 def _cargar_paquete_sintetico(
     modelo_id: str,
     ruta_base: Path = RUTA_MODELOS_SINTETICOS_DEFECTO,
 ) -> dict[str, Any]:
     clave = validar_modelo_sintetico(modelo_id)
-    carpeta = ruta_base / clave
-    ruta_pkl = carpeta / f"modelo_{clave}_sintetico_v1.pkl"
-    modelo = _cargar_modelo_pkl_sintetico_cacheado(str(ruta_pkl))
-    artefactos: dict[str, Any] = {
-        nombre: _leer_json_sintetico_cacheado(str(carpeta / nombre))
-        for nombre in ARCHIVOS_SINTETICOS_REQUERIDOS
-    }
-    meta_pkl = _metadata_pkl_sintetico_cacheada(str(ruta_pkl), str(carpeta / "sha256.txt"))
-    return {
-        "modelo": modelo,
-        "pkl_info": meta_pkl,
-        **artefactos,
-    }
+    return _cargar_paquete_sintetico_cacheado(clave, str(Path(ruta_base).resolve()))
 
 
 def listar_modelos_sinteticos_admin(
@@ -441,10 +469,10 @@ def simular_modelo_sintetico_admin(
             continue
         evidencias_utilizadas[var_str] = val_str
 
-    infer = VariableElimination(bn)
+    infer = pq.get("motor_inferencia") or VariableElimination(bn)
     q = infer.query(variables=[objetivo], evidence=evidencias_utilizadas, show_progress=False)
     vals = np.asarray(q.values, dtype=np.float64)
-    target_states = [str(s) for s in bn.states[objetivo]]
+    target_states = list(pq.get("target_states") or [str(s) for s in bn.states[objetivo]])
     idx_pos = target_states.index("1") if "1" in target_states else 1
     idx_neg = target_states.index("0") if "0" in target_states else 0
     total = float(vals.sum())
@@ -574,21 +602,21 @@ def evaluar_modelo_sintetico_consulta(
     clave = validar_modelo_sintetico(modelo_id)
     pq = _cargar_paquete_sintetico(clave, ruta_base=ruta_base)
     bn = pq["modelo"]
-    cfg = pq["configuracion.json"]
-    objetivo = str(cfg.get("objetivo", f"dx_{clave}"))
+    objetivo = pq["objetivo"]
     nombre_limpio = NOMBRES_LEGIBLES_CONSULTA_SINTETICOS.get(
         clave,
         str(ESPECIFICACIONES_MODELOS_SINTETICOS[clave]["nombre"]),
     )
 
-    nodos_predictores = [str(n) for n in bn.nodes() if str(n) != objetivo]
+    nodos_predictores = pq["nodos_predictores"]
+    estados_por_variable = pq["estados_por_variable"]
     evidencias_utilizadas: dict[str, str] = {}
     evidencias_faltantes: list[str] = []
     evidencias_descartadas: list[dict[str, Any]] = []
 
     for var in nodos_predictores:
         entrada = (evidencias_ampliadas or {}).get(var)
-        estados_modelo = {str(s) for s in bn.states[var]}
+        estados_modelo = estados_por_variable[var]
 
         if entrada is None:
             evidencias_faltantes.append(var)
@@ -664,10 +692,10 @@ def evaluar_modelo_sintetico_consulta(
             f"({completitud_pct:.0f} %). {MENSAJE_INFORMACION_INSUFICIENTE}"
         )
     else:
-        infer = VariableElimination(bn)
+        infer = pq.get("motor_inferencia") or VariableElimination(bn)
         q = infer.query(variables=[objetivo], evidence=evidencias_utilizadas, show_progress=False)
         vals = np.asarray(q.values, dtype=np.float64)
-        target_states = [str(s) for s in bn.states[objetivo]]
+        target_states = pq["target_states"]
         idx_pos = target_states.index("1") if "1" in target_states else 1
         total = float(vals.sum())
         prob_calc = float(vals[idx_pos] / total) if total > 0 else 0.0

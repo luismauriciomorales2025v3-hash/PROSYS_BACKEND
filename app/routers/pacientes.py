@@ -273,13 +273,8 @@ def listar_pacientes(
 
     esquema_tabla = Paciente.__table__.schema or "public"
     nombre_tabla = Paciente.__tablename__
-    total_antes_filtro = int(
-        db.query(func.count(Paciente.id_paciente)).scalar() or 0
-    )
 
     consulta = db.query(Paciente)
-
-    total_despues_filtro_usuario = int(consulta.count())
 
     termino_busqueda = (buscar or "").strip()
     if termino_busqueda:
@@ -306,14 +301,11 @@ def listar_pacientes(
 
     logger.info(
         "GET /pacientes/ | operacion=listar_pacientes | rol=%s | id_usuario=%s | "
-        "esquema=%s | tabla=%s | total_antes_filtro=%s | "
-        "total_despues_filtro_usuario=%s | devueltos=%s",
+        "esquema=%s | tabla=%s | devueltos=%s",
         rol_actual,
         usuario_actual.id_usuario,
         esquema_tabla,
         nombre_tabla,
-        total_antes_filtro,
-        total_despues_filtro_usuario,
         len(pacientes),
     )
 

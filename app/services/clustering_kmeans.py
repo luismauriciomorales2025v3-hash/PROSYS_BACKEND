@@ -260,16 +260,25 @@ def _codificar_sexo(valor: str | None) -> float:
     return {"F": 0.0, "M": 1.0}.get((valor or "").strip().upper(), float("nan"))
 
 
-def cargar_datos(db) -> DatosClustering:
+def _cargar_datos_de_pacientes(
+    db,
+    ids_pacientes_filtro: list[int] | None = None,
+    conceptos_override: list | None = None,
+) -> DatosClustering:
     """Une paciente, signos_vitales, consulta/detalle_consulta y paciente_antecedente."""
     from app.models import (
         Consulta, DetalleConsulta, DiccionarioClinico, Paciente,
         PacienteAntecedente, SignosVitales,
     )
 
+    usar_filtro_sql = bool(ids_pacientes_filtro) and hasattr(db, "bind")
+
     # --- Consulta más reciente de cada paciente ---
     ultima_consulta = {}
-    consultas = db.query(Consulta).order_by(
+    q_consultas = db.query(Consulta)
+    if usar_filtro_sql:
+        q_consultas = q_consultas.filter(Consulta.id_paciente.in_(ids_pacientes_filtro))
+    consultas = q_consultas.order_by(
         Consulta.fecha_hora.nullsfirst(), Consulta.id_consulta
     ).all()
     consultas_por_id = {c.id_consulta: c for c in consultas}
@@ -279,7 +288,10 @@ def cargar_datos(db) -> DatosClustering:
 
     # Los signos de una consulta deben provenir de esa misma consulta.
     ultimo_signo = {}
-    for s in db.query(SignosVitales).order_by(SignosVitales.fecha_toma, SignosVitales.id_signos).all():
+    q_signos = db.query(SignosVitales)
+    if usar_filtro_sql:
+        q_signos = q_signos.filter(SignosVitales.id_paciente.in_(ids_pacientes_filtro))
+    for s in q_signos.order_by(SignosVitales.fecha_toma, SignosVitales.id_signos).all():
         consulta = ultima_consulta.get(s.id_paciente)
         if (consulta is not None and s.id_consulta == consulta.id_consulta) or (
             consulta is None and s.id_consulta is None
@@ -287,7 +299,7 @@ def cargar_datos(db) -> DatosClustering:
             ultimo_signo[s.id_paciente] = s
 
     # --- Vocabulario de síntomas (columnas) ---
-    conceptos = db.query(DiccionarioClinico).all()
+    conceptos = conceptos_override if conceptos_override is not None else db.query(DiccionarioClinico).all()
     sintomas_vocab = {
         c.id_concepto: c.nombre for c in conceptos
         if _sin_tildes(c.categoria) in CATEGORIAS_SINTOMA
@@ -296,7 +308,15 @@ def cargar_datos(db) -> DatosClustering:
 
     # --- Síntomas evaluados en la última consulta de cada paciente ---
     sintomas_por_paciente = {}
-    detalles = db.query(DetalleConsulta).all()
+    q_detalles = db.query(DetalleConsulta)
+    if usar_filtro_sql:
+        if consulta_a_paciente:
+            q_detalles = q_detalles.filter(DetalleConsulta.id_consulta.in_(list(consulta_a_paciente.keys())))
+            detalles = q_detalles.all()
+        else:
+            detalles = []
+    else:
+        detalles = q_detalles.all()
     for d in detalles:
         paciente = consulta_a_paciente.get(d.id_consulta)
         if paciente is not None and d.id_concepto in sintomas_vocab:
@@ -308,8 +328,11 @@ def cargar_datos(db) -> DatosClustering:
         if _sin_tildes(c.categoria) in CATEGORIAS_ANTECEDENTE
     }
     antecedentes_por_paciente = {}
+    q_ant = db.query(PacienteAntecedente)
+    if usar_filtro_sql:
+        q_ant = q_ant.filter(PacienteAntecedente.id_paciente.in_(ids_pacientes_filtro))
     antecedentes_ordenados = sorted(
-        db.query(PacienteAntecedente).all(),
+        q_ant.all(),
         key=lambda a: (
             consultas_por_id[a.id_consulta].fecha_hora.date()
             if a.id_consulta in consultas_por_id
@@ -334,8 +357,11 @@ def cargar_datos(db) -> DatosClustering:
     ids_antecedentes = sorted(antecedentes_vocab)
 
     # --- Solo pacientes con algún dato clínico ---
+    q_pacientes = db.query(Paciente)
+    if usar_filtro_sql:
+        q_pacientes = q_pacientes.filter(Paciente.id_paciente.in_(ids_pacientes_filtro))
     pacientes = [
-        p for p in db.query(Paciente).order_by(Paciente.id_paciente).all()
+        p for p in q_pacientes.order_by(Paciente.id_paciente).all()
         if p.id_paciente in ultimo_signo or p.id_paciente in ultima_consulta
     ]
 
@@ -374,6 +400,31 @@ def cargar_datos(db) -> DatosClustering:
         ids_sintomas=ids_sintomas,
         ids_antecedentes=ids_antecedentes,
     )
+
+
+def cargar_datos(db) -> DatosClustering:
+    """Une paciente, signos_vitales, consulta/detalle_consulta y paciente_antecedente."""
+    return _cargar_datos_de_pacientes(db)
+
+
+def _contar_pacientes_con_datos_clinicos(db) -> int:
+    """Cuenta rápidamente cuántos pacientes tienen al menos una consulta o signo vital."""
+    from app.models import Consulta, SignosVitales
+
+    if not hasattr(db, "bind"):
+        return len(cargar_datos(db).ids)
+
+    ids_c = {
+        int(row[0])
+        for row in db.query(Consulta.id_paciente).distinct().all()
+        if row[0] is not None
+    }
+    ids_s = {
+        int(row[0])
+        for row in db.query(SignosVitales.id_paciente).distinct().all()
+        if row[0] is not None
+    }
+    return len(ids_c | ids_s)
 
 
 def _seleccionar_filas(datos: DatosClustering, indices: list[int]) -> DatosClustering:
@@ -572,7 +623,7 @@ def registrar_asignacion(db, id_paciente: int) -> dict:
     existente = obtener_perfil_paciente(db, id_paciente)
     if existente is not None:
         return existente
-    datos = cargar_datos(db)
+    datos = _cargar_datos_de_pacientes(db, ids_pacientes_filtro=[id_paciente])
     if id_paciente not in datos.ids:
         raise ValueError("El paciente no tiene datos clínicos para clasificar.")
     fila = datos.ids.index(id_paciente)
@@ -616,7 +667,7 @@ def reentrenar_si_corresponde(db, lote: int = 20) -> dict | None:
     entrenados = modelo.get("pacientes_entrenamiento")
     if entrenados is None:
         return None
-    if len(cargar_datos(db).ids) - entrenados >= lote:
+    if _contar_pacientes_con_datos_clinicos(db) - entrenados >= lote:
         return entrenar_clustering(db)
     return None
 
@@ -626,7 +677,7 @@ def actualizar_clustering_tras_consulta(db, id_paciente: int) -> dict | None:
     from app.models import ClusterModelo
 
     if db.query(func.count(ClusterModelo.id_modelo)).scalar() == 0:
-        if len(cargar_datos(db).ids) >= MIN_PACIENTES:
+        if _contar_pacientes_con_datos_clinicos(db) >= MIN_PACIENTES:
             entrenar_clustering(db)
             return obtener_perfil_paciente(db, id_paciente)
         return None

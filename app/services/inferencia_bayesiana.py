@@ -122,10 +122,8 @@ def cargar_archivo_json(
     un diccionario vacío.
     """
 
-    return copy.deepcopy(
-        _leer_json_cacheado(
-            str(ruta_archivo.resolve())
-        )
+    return _leer_json_cacheado(
+        str(ruta_archivo.resolve())
     )
 
 
@@ -162,6 +160,17 @@ def cargar_modelo(
         )
 
     return modelo
+
+
+@lru_cache(maxsize=8)
+def _obtener_motor_inferencia_cacheado(
+    enfermedad: str,
+) -> VariableElimination:
+    """
+    Construye y cachea en memoria por proceso el motor VariableElimination
+    asociado al modelo bayesiano de una enfermedad.
+    """
+    return VariableElimination(cargar_modelo(enfermedad))
 
 
 def obtener_umbral_experimental(
@@ -449,7 +458,7 @@ def inferir_enfermedad(
     )
 
     motor_inferencia = (
-        VariableElimination(modelo)
+        _obtener_motor_inferencia_cacheado(enfermedad)
     )
 
     resultado = motor_inferencia.query(
