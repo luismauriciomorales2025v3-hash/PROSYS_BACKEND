@@ -33,10 +33,9 @@ def previsualizar_cluster(
 ) -> dict:
     paciente = db.query(Paciente).filter(
         Paciente.id_paciente == payload.id_paciente,
-        Paciente.id_usuario == usuario_actual.id_usuario,
     ).first()
     if paciente is None:
-        raise HTTPException(status_code=404, detail="Paciente no encontrado para esta cuenta.")
+        raise HTTPException(status_code=404, detail="Paciente no encontrado.")
     try:
         return previsualizar_cluster_desde_consulta(db, paciente, payload.datos_consulta)
     except (ValueError, FileNotFoundError, RuntimeError) as error:

@@ -68,8 +68,10 @@ class FlujoClinicoTestCase(unittest.TestCase):
 
         db = self.TestingSessionLocal()
         try:
+            rol_admin = Rol(id_rol=1, nombre="admin", descripcion="Administrador")
             rol_esp = Rol(id_rol=2, nombre="especialista", descripcion="Especialista")
-            db.add(rol_esp)
+            rol_est = Rol(id_rol=4, nombre="estudiante", descripcion="Estudiante")
+            db.add_all([rol_admin, rol_esp, rol_est])
 
             self.usuario_1 = Usuario(
                 email="esp1@prosys.pe",
@@ -86,13 +88,31 @@ class FlujoClinicoTestCase(unittest.TestCase):
                 password_hash=cifrar_password("ClaveSegura123"),
                 estado="pendiente",
             )
-            db.add_all([self.usuario_1, self.usuario_2, self.usuario_pendiente])
+            self.usuario_admin = Usuario(
+                email="admin@prosys.pe",
+                password_hash=cifrar_password("ClaveSegura123"),
+                estado="aprobado",
+            )
+            self.usuario_estudiante = Usuario(
+                email="est@prosys.pe",
+                password_hash=cifrar_password("ClaveSegura123"),
+                estado="aprobado",
+            )
+            db.add_all([
+                self.usuario_1,
+                self.usuario_2,
+                self.usuario_pendiente,
+                self.usuario_admin,
+                self.usuario_estudiante,
+            ])
             db.flush()
 
             db.add_all([
                 UsuarioRol(id_usuario=self.usuario_1.id_usuario, id_rol=2),
                 UsuarioRol(id_usuario=self.usuario_2.id_usuario, id_rol=2),
                 UsuarioRol(id_usuario=self.usuario_pendiente.id_usuario, id_rol=2),
+                UsuarioRol(id_usuario=self.usuario_admin.id_usuario, id_rol=1),
+                UsuarioRol(id_usuario=self.usuario_estudiante.id_usuario, id_rol=4),
             ])
 
             self.esp_1 = Especialista(
@@ -137,6 +157,10 @@ class FlujoClinicoTestCase(unittest.TestCase):
             db.refresh(self.usuario_1)
             db.refresh(self.usuario_2)
             db.refresh(self.usuario_pendiente)
+            db.refresh(self.usuario_admin)
+            db.refresh(self.usuario_estudiante)
+            db.refresh(self.esp_1)
+            db.refresh(self.esp_2)
             db.refresh(self.paciente_1)
             db.refresh(self.paciente_2)
         finally:
@@ -146,6 +170,12 @@ class FlujoClinicoTestCase(unittest.TestCase):
         self.headers_u2 = {"Authorization": f"Bearer {crear_token(self.usuario_2.id_usuario)}"}
         self.headers_pend = {
             "Authorization": f"Bearer {crear_token(self.usuario_pendiente.id_usuario)}"
+        }
+        self.headers_admin = {
+            "Authorization": f"Bearer {crear_token(self.usuario_admin.id_usuario)}"
+        }
+        self.headers_estudiante = {
+            "Authorization": f"Bearer {crear_token(self.usuario_estudiante.id_usuario)}"
         }
 
     def tearDown(self):
@@ -251,16 +281,68 @@ class FlujoClinicoTestCase(unittest.TestCase):
         resp = self.client.post("/consultas/completa", json=payload)
         self.assertEqual(resp.status_code, 401)
 
-    def test_04_paciente_no_permitido_recibe_404(self):
+    def test_04_especialista_puede_atender_paciente_activo_no_asignado_y_queda_responsable(self):
         inferencia = inferir_todas_las_enfermedades(self._evidencias_caso_prueba())
-        # Paciente de otro usuario
-        payload_ajeno = self._payload_consulta_completa(self.paciente_2.id_paciente, inferencia)
-        resp_ajeno = self.client.post(
+        # paciente_2 fue registrado por usuario_2; usuario_1 (especialista) debe poder atenderlo
+        payload_otro_registrador = self._payload_consulta_completa(
+            self.paciente_2.id_paciente,
+            inferencia,
+        )
+        resp = self.client.post(
             "/consultas/completa",
             headers=self.headers_u1,
-            json=payload_ajeno,
+            json=payload_otro_registrador,
         )
-        self.assertEqual(resp_ajeno.status_code, 404)
+        self.assertEqual(resp.status_code, 201)
+        id_consulta = resp.json()["id_consulta"]
+        self.assertEqual(resp.json()["id_paciente"], self.paciente_2.id_paciente)
+
+        db = self.TestingSessionLocal()
+        try:
+            consulta_db = db.query(Consulta).filter(Consulta.id_consulta == id_consulta).first()
+            self.assertIsNotNone(consulta_db)
+            # El especialista autenticado queda registrado como responsable de la consulta
+            self.assertEqual(consulta_db.id_especialista, self.esp_1.id_especialista)
+
+            sv_db = db.query(SignosVitales).filter(SignosVitales.id_consulta == id_consulta).first()
+            self.assertIsNotNone(sv_db)
+            self.assertEqual(sv_db.id_especialista, self.esp_1.id_especialista)
+
+            # La asignación/registro original del paciente no se altera
+            pac_db = db.query(Paciente).filter(Paciente.id_paciente == self.paciente_2.id_paciente).first()
+            self.assertEqual(pac_db.id_usuario, self.usuario_2.id_usuario)
+        finally:
+            db.close()
+
+        # El especialista que registró la consulta puede verla en su historial y detalle
+        resp_hist = self.client.get("/consultas", headers=self.headers_u1)
+        self.assertEqual(resp_hist.status_code, 200)
+        self.assertEqual([item["id_consulta"] for item in resp_hist.json()["items"]], [id_consulta])
+
+        resp_det = self.client.get(f"/consultas/{id_consulta}", headers=self.headers_u1)
+        self.assertEqual(resp_det.status_code, 200)
+        self.assertEqual(resp_det.json()["especialista"]["id_especialista"], self.esp_1.id_especialista)
+
+    def test_04b_usuario_sin_rol_especialista_no_puede_guardar_consulta(self):
+        inferencia = inferir_todas_las_enfermedades(self._evidencias_caso_prueba())
+        payload = self._payload_consulta_completa(self.paciente_1.id_paciente, inferencia)
+
+        resp_est = self.client.post(
+            "/consultas/completa",
+            headers=self.headers_estudiante,
+            json=payload,
+        )
+        self.assertEqual(resp_est.status_code, 403)
+
+        resp_adm = self.client.post(
+            "/consultas/completa",
+            headers=self.headers_admin,
+            json=payload,
+        )
+        self.assertEqual(resp_adm.status_code, 403)
+
+    def test_04c_paciente_inexistente_o_inactivo_produce_404(self):
+        inferencia = inferir_todas_las_enfermedades(self._evidencias_caso_prueba())
 
         # Paciente inexistente
         payload_inexistente = self._payload_consulta_completa(99999, inferencia)
@@ -270,6 +352,18 @@ class FlujoClinicoTestCase(unittest.TestCase):
             json=payload_inexistente,
         )
         self.assertEqual(resp_inex.status_code, 404)
+        self.assertIn("no existe", resp_inex.json()["detail"].lower())
+
+        # Paciente inactivo
+        payload_inactivo = self._payload_consulta_completa(self.paciente_1.id_paciente, inferencia)
+        with patch("app.routers.consulta._paciente_esta_activo", return_value=False):
+            resp_inact = self.client.post(
+                "/consultas/completa",
+                headers=self.headers_u1,
+                json=payload_inactivo,
+            )
+        self.assertEqual(resp_inact.status_code, 404)
+        self.assertIn("no está activo", resp_inact.json()["detail"].lower())
 
     def test_05_flujo_completo_guardado_201_y_persistencia(self):
         resp_inf = self.client.post(
