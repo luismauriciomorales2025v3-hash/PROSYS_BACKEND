@@ -15,12 +15,32 @@ if not SECRET_KEY or not SECRET_KEY.strip():
     )
 ALGORITHM = "HS256"
 MINUTOS_EXPIRACION = 60
+# Factor de costo OWASP (>= 10). Reduce ~4x el tiempo de CPU en Render Free (0.1 vCPU)
+# pasando de ~1.7s (rounds=12) a ~0.4s (rounds=10) manteniendo seguridad estándar.
+BCRYPT_ROUNDS = max(10, int(os.getenv("BCRYPT_ROUNDS", "10")))
 
 
 def cifrar_password(password: str) -> str:
     """Convierte la contraseña en un hash bcrypt para guardarlo en la BD."""
-    hash_bytes = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+    hash_bytes = bcrypt.hashpw(
+        password.encode("utf-8"),
+        bcrypt.gensalt(rounds=BCRYPT_ROUNDS),
+    )
     return hash_bytes.decode("utf-8")
+
+
+def necesita_rehash_password(password_hash: str) -> bool:
+    """Indica si el hash bcrypt tiene un costo superior al configurado (ej. $2b$12$ -> $2b$10$)."""
+    if not password_hash or not password_hash.startswith("$2"):
+        return False
+    partes = password_hash.split("$")
+    if len(partes) < 4:
+        return False
+    try:
+        costo_actual = int(partes[2])
+    except ValueError:
+        return False
+    return costo_actual > BCRYPT_ROUNDS
 
 
 def verificar_password(password: str, password_hash: str) -> bool:

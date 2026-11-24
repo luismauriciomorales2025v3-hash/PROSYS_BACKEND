@@ -60,11 +60,6 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class TokenResponse(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
-
-
 class CuentaResponse(BaseModel):
     id_usuario: int
     email: Optional[str] = None
@@ -73,6 +68,12 @@ class CuentaResponse(BaseModel):
     roles: list[str] = Field(default_factory=list)
     nombres: Optional[str] = None
     apellidos: Optional[str] = None
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    cuenta: Optional[CuentaResponse] = None
 
 class CambiarPasswordRequest(BaseModel):
     password_actual: str

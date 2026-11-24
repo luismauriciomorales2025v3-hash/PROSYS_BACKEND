@@ -1,8 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from sqlalchemy.orm import Session, joinedload
 
-from app.core.security import cifrar_password, verificar_password, crear_token
-from app.database import get_db
+from app.core.security import (
+    cifrar_password,
+    crear_token,
+    necesita_rehash_password,
+    verificar_password,
+)
+from app.database import SessionLocal, get_db
 from app.models.especialista import Especialista
 from app.models.rol import Rol
 from app.models.usuario import Usuario
@@ -92,30 +97,7 @@ def registro(datos: RegistroRequest, db: Session = Depends(get_db)):
     return {"mensaje": "Tu cuenta está siendo revisada"}
 
 
-@router.post("/login", response_model=TokenResponse)
-def login(datos: LoginRequest, db: Session = Depends(get_db)):
-    usuario = db.query(Usuario).filter(Usuario.email == datos.email.lower()).first()
-
-    if (
-        usuario is None
-        or not usuario.password_hash
-        or not verificar_password(datos.password, usuario.password_hash)
-    ):
-        raise HTTPException(status_code=401, detail="Email o contraseña incorrectos")
-
-    if usuario.estado == "pendiente":
-        raise HTTPException(status_code=403, detail="Tu cuenta está siendo revisada")
-
-    if usuario.estado == "rechazado":
-        raise HTTPException(status_code=403, detail="Tu solicitud fue rechazada")
-
-    return TokenResponse(access_token=crear_token(usuario.id_usuario))
-
-@router.get("/mi-cuenta", response_model=CuentaResponse)
-def mi_cuenta(
-    usuario: Usuario = Depends(obtener_usuario_actual),
-    db: Session = Depends(get_db),
-):
+def _construir_cuenta_response(usuario: Usuario, db: Session) -> CuentaResponse:
     especialista = (
         db.query(Especialista)
         .filter(Especialista.id_usuario == usuario.id_usuario)
@@ -135,6 +117,67 @@ def mi_cuenta(
         nombres=especialista.nombres if especialista else usuario.nombres,
         apellidos=especialista.apellidos if especialista else usuario.apellidos,
     )
+
+
+def _actualizar_hash_en_segundo_plano(id_usuario: int, password_plano: str) -> None:
+    """Re-hashea transparentemente contraseñas con costo antiguo ($2b$12$ -> $2b$10$) sin bloquear el login."""
+    nuevo_hash = cifrar_password(password_plano)
+    db = SessionLocal()
+    try:
+        db.query(Usuario).filter(Usuario.id_usuario == id_usuario).update(
+            {Usuario.password_hash: nuevo_hash}
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+    finally:
+        db.close()
+
+
+@router.post("/login", response_model=TokenResponse)
+def login(
+    datos: LoginRequest,
+    background_tasks: BackgroundTasks = None,
+    db: Session = Depends(get_db),
+):
+    usuario = (
+        db.query(Usuario)
+        .options(joinedload(Usuario.roles).joinedload(UsuarioRol.rol))
+        .filter(Usuario.email == datos.email.lower())
+        .first()
+    )
+
+    if (
+        usuario is None
+        or not usuario.password_hash
+        or not verificar_password(datos.password, usuario.password_hash)
+    ):
+        raise HTTPException(status_code=401, detail="Email o contraseña incorrectos")
+
+    if usuario.estado == "pendiente":
+        raise HTTPException(status_code=403, detail="Tu cuenta está siendo revisada")
+
+    if usuario.estado == "rechazado":
+        raise HTTPException(status_code=403, detail="Tu solicitud fue rechazada")
+
+    if background_tasks is not None and necesita_rehash_password(usuario.password_hash):
+        background_tasks.add_task(
+            _actualizar_hash_en_segundo_plano,
+            usuario.id_usuario,
+            datos.password,
+        )
+
+    return TokenResponse(
+        access_token=crear_token(usuario.id_usuario),
+        cuenta=_construir_cuenta_response(usuario, db),
+    )
+
+@router.get("/mi-cuenta", response_model=CuentaResponse)
+def mi_cuenta(
+    usuario: Usuario = Depends(obtener_usuario_actual),
+    db: Session = Depends(get_db),
+):
+    return _construir_cuenta_response(usuario, db)
 
 @router.post("/cambiar-password")
 def cambiar_password(
