@@ -601,7 +601,7 @@ def evaluar_modelo_sintetico_consulta(
             estado_var = "valor_registrado"
             valor_bruto = entrada
 
-        if estado_var in ("no_evaluado", "no_disponible"):
+        if estado_var in ("no_evaluado", "no_disponible", "pendiente"):
             evidencias_faltantes.append(var)
             continue
 
@@ -725,7 +725,7 @@ def evaluar_modelos_sinteticos_consulta(
             continue
         if isinstance(valor, dict):
             estado = str(valor.get("estado") or "").strip().lower()
-            if estado in ("no_evaluado", "no_disponible") and var in combinadas:
+            if estado in ("no_evaluado", "no_disponible", "pendiente") and var in combinadas:
                 continue
         combinadas[str(var)] = valor
 
