@@ -71,6 +71,24 @@ def exigir_admin(usuario: Usuario = Depends(obtener_usuario_actual)) -> Usuario:
     return usuario
 
 
+def exigir_especialista(usuario: Usuario = Depends(obtener_usuario_actual)) -> Usuario:
+    """Permite acceso únicamente a usuarios aprobados con rol especialista."""
+    tiene_rol_especialista = any(
+        ur.id_rol == ID_ROL_ESPECIALISTA
+        or (
+            getattr(getattr(ur, "rol", None), "nombre", None) or ""
+        ).strip().lower()
+        == "especialista"
+        for ur in (getattr(usuario, "roles", None) or [])
+    )
+    if not tiene_rol_especialista:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo los especialistas pueden registrar consultas clínicas.",
+        )
+    return usuario
+
+
 def exigir_admin_o_especialista(usuario: Usuario = Depends(obtener_usuario_actual)) -> Usuario:
     """Permite acceso únicamente a administradores o especialistas aprobados."""
     roles_permitidos = {ID_ROL_ADMIN, ID_ROL_ESPECIALISTA}
