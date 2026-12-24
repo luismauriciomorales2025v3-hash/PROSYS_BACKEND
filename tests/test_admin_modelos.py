@@ -367,7 +367,7 @@ class AdminModelosTestCase(unittest.TestCase):
         self.assertIsNone(re.search(r"[A-Za-z]:\\\\", texto))
 
     def test_15_error_controlado_si_falta_pkl_sin_exponer_ruta_fisica(self):
-        ruta_secreta = "C:\\Users\\luism\\Documents\\Prosys_BACKEND\\app\\modelos_bayesianos\\epoc\\modelo_epoc_v1.pkl"
+        ruta_secreta = "C:\\Users\\demo_user\\Projects\\prosys_backend\\app\\modelos_bayesianos\\epoc\\modelo_epoc_v1.pkl"
         with patch(
             "app.routers.admin_modelos.cargar_modelo",
             side_effect=FileNotFoundError(f"No se encontró el archivo del modelo en: {ruta_secreta}"),
@@ -380,7 +380,7 @@ class AdminModelosTestCase(unittest.TestCase):
         self.assertEqual(resp.status_code, 503)
         cuerpo = resp.text
         self.assertNotIn("C:\\", cuerpo)
-        self.assertNotIn("luism", cuerpo)
+        self.assertNotIn("demo_user", cuerpo)
         self.assertIn("epoc", cuerpo)
 
 

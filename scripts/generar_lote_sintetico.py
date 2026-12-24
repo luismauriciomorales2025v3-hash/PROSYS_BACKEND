@@ -12,8 +12,9 @@ from pathlib import Path
 from app.services.inferencia_bayesiana import inferir_todas_las_enfermedades
 
 
-ID_ESPECIALISTA = 7
-ID_USUARIO = 8
+# IDs configurables correspondientes a una cuenta "Especialista Demo" en la BD destino
+ID_ESPECIALISTA = 1
+ID_USUARIO = 1
 SALIDA = Path(__file__).with_name("lote_84_prosys.sql")
 
 NOMBRES_F = (

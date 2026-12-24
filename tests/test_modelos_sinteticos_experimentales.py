@@ -266,10 +266,11 @@ class ModelosSinteticosExperimentalesTestCase(unittest.TestCase):
             for arch in ARTEFACTOS_POR_MODELO:
                 self.assertTrue((carpeta / arch).is_file(), f"Falta {arch} en {modelo_id}")
 
-            # Dataset sintético de 20,000 generado en ruta ignorada por Git
-            self.assertTrue(
-                (RUTA_DATASETS_SINTETICOS_DEFECTO / f"cohorte_sintetica_{modelo_id}_v1.csv.gz").is_file()
-            )
+            # Dataset sintético de 20,000 generado en ruta ignorada por Git (solo si existe localmente)
+            if RUTA_DATASETS_SINTETICOS_DEFECTO.exists():
+                self.assertTrue(
+                    (RUTA_DATASETS_SINTETICOS_DEFECTO / f"cohorte_sintetica_{modelo_id}_v1.csv.gz").is_file()
+                )
 
             pq = _cargar_paquete_sintetico(modelo_id)
             bn = pq["modelo"]

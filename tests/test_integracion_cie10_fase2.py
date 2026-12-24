@@ -610,6 +610,8 @@ def test_28_ausencia_identificadores_pacientes_en_endpoints(tmp_path: Path, monk
 
 
 def test_29_estado_bloqueado_por_fuente_cuando_faltan_archivos(tmp_path: Path):
+    if not RUTA_DATASET_PREDETERMINADA.exists():
+        pytest.skip("Dataset base prosys_dataset_final_v1.csv excluido del repositorio público.")
     rep = tmp_path / "rep_bloqueado"
     out_csv = tmp_path / "no_debe_existir_v2.csv"
     rc = cli_build_main(

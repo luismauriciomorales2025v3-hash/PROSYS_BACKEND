@@ -219,7 +219,7 @@ def test_01_a_16_integracion_epidemiologica_y_explorador_admin():
         assert not (RUTA_RAIZ_BACKEND / "app" / "modelos_bayesianos_epidemiologicos").exists()
         assert not (RUTA_RAIZ_BACKEND / "app" / "modelos_bayesianos_experimentales").exists()
         txt_cat = str(cat) + str(syn_det)
-        assert "C:\\" not in txt_cat and "C:/" not in txt_cat and "luism" not in txt_cat
+        assert "C:\\" not in txt_cat and "C:/" not in txt_cat and "Users\\" not in txt_cat and "Users/" not in txt_cat
 
         # 11. Cuatro modelos clínicos conservan SHA-256 e integridad
         for enf, sha_esp in SHA256_CLINICOS.items():

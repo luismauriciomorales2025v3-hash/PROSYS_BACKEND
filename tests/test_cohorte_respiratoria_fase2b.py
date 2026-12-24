@@ -700,6 +700,8 @@ def test_19_reproducibilidad_semilla_42(tmp_path: Path):
 
 # 20. Preservación intacta del dataset v1
 def test_20_preservacion_intacta_dataset_v1(tmp_path: Path):
+    if not RUTA_DATASET_PREDETERMINADA.exists():
+        pytest.skip("Dataset base prosys_dataset_final_v1.csv excluido del repositorio público.")
     assert RUTA_DATASET_PREDETERMINADA.exists()
     assert calcular_sha256_archivo(RUTA_DATASET_PREDETERMINADA) == SHA256_V1_ESPERADO
     df_v1 = pd.read_csv(RUTA_DATASET_PREDETERMINADA)

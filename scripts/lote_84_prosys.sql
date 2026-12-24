@@ -11,7 +11,7 @@ DECLARE
     v_id_consulta integer;
     v_id_concepto integer;
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM public.especialista WHERE id_especialista = 7 AND id_usuario = 8) THEN
+    IF NOT EXISTS (SELECT 1 FROM public.especialista WHERE id_especialista = 1 AND id_usuario = 1) THEN
         RAISE EXCEPTION 'No coincide la cuenta especialista esperada';
     END IF;
     IF (SELECT count(*) FROM public.paciente) <> 0 OR (SELECT count(*) FROM public.consulta) <> 0
@@ -26,7 +26,7 @@ BEGIN
     FOR v_caso IN SELECT value FROM jsonb_array_elements(v_casos) LOOP
         INSERT INTO public.paciente (nombres, apellidos, num_dni, sexo, fecha_nacim, id_usuario)
         VALUES (v_caso->>'nombres', v_caso->>'apellidos', v_caso->>'dni',
-                v_caso->>'sexo', (v_caso->>'fecha_nacim')::date, 8)
+                v_caso->>'sexo', (v_caso->>'fecha_nacim')::date, 1)
         RETURNING id_paciente INTO v_id_paciente;
 
         INSERT INTO public.consulta (
@@ -37,7 +37,7 @@ BEGIN
             resultado_probabilistico, datos_clinicos
         ) VALUES (
             timestamptz '2026-11-23 12:00:00-05' + ((v_caso->>'numero')::int * interval '1 minute'),
-            'prueba_sintetica', v_id_paciente, 7,
+            'prueba_sintetica', v_id_paciente, 1,
             v_caso->>'etiqueta', '[]'::jsonb, 'insuficiente', NULL,
             'Conclusión simulada para prueba técnica; no corresponde a una evaluación profesional real.',
             'Caso ficticio para comprobar el funcionamiento de ProSys.',
@@ -58,7 +58,7 @@ BEGIN
         ) VALUES (
             date '2026-11-23', (v_caso->'signos'->>'saturacion_o2')::numeric,
             (v_caso->'signos'->>'frecuencia_respiratoria')::integer,
-            (v_caso->'signos'->>'temperatura')::numeric, v_id_paciente, 7,
+            (v_caso->'signos'->>'temperatura')::numeric, v_id_paciente, 1,
             (v_caso->'signos'->>'presion_sistolica')::integer,
             (v_caso->'signos'->>'presion_diastolica')::integer,
             (v_caso->'signos'->>'glucosa')::numeric,

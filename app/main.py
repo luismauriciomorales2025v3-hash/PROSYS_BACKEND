@@ -112,41 +112,34 @@ def health_check() -> dict:
     }
 
 
-@app.get(
-    "/test-db",
-    tags=["Sistema"],
-)
-def test_database_connection(
-    db: Session = Depends(get_db),
-) -> dict:
-    """
-    Comprueba la conexión del backend
-    con PostgreSQL en Supabase.
-    """
+if os.getenv("APP_ENV", "").strip().lower() in {"dev", "development", "local"}:
+    @app.get(
+        "/test-db",
+        tags=["Sistema"],
+    )
+    def test_database_connection(
+        db: Session = Depends(get_db),
+    ) -> dict:
+        """
+        Comprueba la conexión del backend con PostgreSQL (solo en desarrollo local).
+        """
 
-    try:
-        version_postgresql = db.execute(
-            text("select version();")
-        ).scalar()
+        try:
+            db.execute(text("SELECT 1;")).scalar()
 
-        return {
-            "estado": "conexion_exitosa",
-            "base_datos": (
-                "Supabase PostgreSQL"
-            ),
-            "version_postgresql": (
-                version_postgresql
-            ),
-        }
+            return {
+                "estado": "conexion_exitosa",
+                "base_datos": "PostgreSQL",
+            }
 
-    except Exception as error:
-        raise HTTPException(
-            status_code=(
-                status
-                .HTTP_503_SERVICE_UNAVAILABLE
-            ),
-            detail=(
-                "No fue posible establecer "
-                "conexión con la base de datos."
-            ),
-        ) from error
+        except Exception as error:
+            raise HTTPException(
+                status_code=(
+                    status
+                    .HTTP_503_SERVICE_UNAVAILABLE
+                ),
+                detail=(
+                    "No fue posible establecer "
+                    "conexión con la base de datos."
+                ),
+            ) from error

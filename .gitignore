@@ -1,7 +1,16 @@
 ﻿# Variables privadas
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+
+# Certificados, llaves y respaldos
+*.pem
+*.key
+*.pfx
+*.bak
+
+# Documentos/reportes PDF locales
+reports/*.pdf
 
 # Entornos virtuales
 venv/
@@ -43,7 +52,9 @@ data/mimic/*
 data/mimic/**
 !data/mimic/README.md
 
-# Cohorte respiratoria procesada
+# Cohorte respiratoria procesada y dataset base v1
+app/datasets/procesados/prosys_dataset_final_v1.csv
+app/datasets/procesados/prosys_dataset_final_v1.xlsx
 app/datasets/procesados/prosys_cohorte_respiratoria_v2.csv
 app/datasets/procesados/prosys_cohorte_respiratoria_v2_manifest.json
 

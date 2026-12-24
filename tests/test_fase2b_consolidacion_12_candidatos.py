@@ -563,13 +563,15 @@ def test_16_separacion_v1_v2_y_resultados_referencia_modelos_v1():
 
 # --- FASE J (17 y 18): Integridad SHA-256 exacta de dataset v1 y 4 PKLs ---
 def test_17_y_18_sha256_dataset_v1_y_cuatro_pkls_intactos():
-    assert calcular_sha256_archivo(RUTA_DATASET_PREDETERMINADA) == SHA256_V1_ESPERADO
     for modelo_id, sha_esp in SHA256_PKLS_ESPERADOS.items():
         ruta_pkl = RUTA_MODELOS_PREDETERMINADA / modelo_id / f"modelo_{modelo_id}_v1.pkl"
         assert ruta_pkl.exists()
         assert calcular_sha256_archivo(ruta_pkl) == sha_esp
         modelo = joblib.load(ruta_pkl)
         assert modelo.check_model() is True
+    if not RUTA_DATASET_PREDETERMINADA.exists():
+        pytest.skip("Dataset base prosys_dataset_final_v1.csv excluido del repositorio público (4 PKLs verificados).")
+    assert calcular_sha256_archivo(RUTA_DATASET_PREDETERMINADA) == SHA256_V1_ESPERADO
 
 
 # --- FASE J (19, 20 y 25) + FASE E: validate-only y códigos de salida ---

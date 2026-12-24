@@ -1,200 +1,152 @@
 # ProSys Backend — Sistema Experto Respiratorio
 
-Backend desarrollado con **FastAPI**, **SQLAlchemy**, **Pydantic**, **pgmpy** y **scikit-learn** para el sistema experto respiratorio **ProSys**.
+API REST desarrollada con **FastAPI**, **SQLAlchemy**, **PostgreSQL (Supabase)**, **pgmpy** y **scikit-learn** para el sistema experto de apoyo al análisis respiratorio **ProSys**.
 
-## Administración de usuarios, roles y auditoría
+> **Aviso académico y clínico:** Este repositorio es una versión limpia para portafolio de un **proyecto académico desarrollado en equipo en la Universidad Nacional José Faustino Sánchez Carrión (UNJFSC)** con fines **educativos y demostrativos**. Los modelos probabilísticos operan en estado `CANDIDATO`, **no constituyen diagnóstico médico** ni reemplazan la evaluación de un profesional de la salud.
 
-El registro público crea cuentas de especialista en estado `pendiente`. Un administrador aprobado decide si la solicitud se aprueba o se rechaza. Los cambios de rol son una acción separada y solo se permiten sobre cuentas aprobadas.
+<!-- TODO: Agregar enlace al repositorio público del Frontend (PROSYS_FRONTEND) -->
+- **Frontend asociado:** `<!-- TODO: https://github.com/<usuario>/PROSYS_FRONTEND -->`
 
-### Asignar o retirar un rol
+---
 
-`PATCH /admin/usuarios/{id_usuario}/roles` acepta uno de estos cuerpos:
+## Arquitectura y stack tecnológico
 
-```json
-{"rol": "admin", "accion": "agregar"}
+- **Framework API:** FastAPI + Uvicorn + Pydantic v2
+- **Base de datos y ORM:** PostgreSQL (Supabase) + SQLAlchemy 2.0 (`psycopg2-binary`)
+- **Autenticación y seguridad:** JWT (`PyJWT`, HS256, expiración 60 min) + hashing `bcrypt` con rehash progresivo en segundo plano + control de acceso basado en roles (`admin`, `especialista`, `estudiante`)
+- **Inferencia probabilística:** Redes Bayesianas con `pgmpy` (4 modelos clínicos base en `app/modelos_bayesianos/` + 12 modelos sintéticos experimentales en `app/modelos_bayesianos_sinteticos/`)
+- **Clustering de pacientes:** K-Medoids con distancia de Gower (`scikit-learn` / `numpy` / `pandas`) con persistencia en PostgreSQL
+- **Pruebas:** `pytest` y `unittest` (sobre SQLite en memoria para aislamiento)
+- **Despliegue:** Render (`render.yaml`, Python `3.14.7`) + GitHub Actions (keep-alive a `/health`)
+
+---
+
+## Funcionalidades principales
+
+- **Autenticación y RBAC:** registro público de especialistas en estado `pendiente`, aprobación/rechazo por administrador, gestión granular de roles (`admin`, `especialista`, `estudiante`) y cambio/restablecimiento de contraseña con auditoría (`auditoria.detalle`, nunca almacena contraseñas).
+- **Gestión clínica y consultas:** CRUD de pacientes, registro de signos vitales, síntomas (tri-estado), antecedentes respiratorios y almacenamiento de conclusiones clínicas e inferencias.
+- **Motor bayesiano multi-etiqueta:** evaluación independiente de patologías respiratorias (neumonía, insuficiencia respiratoria, EPOC y asma) más catálogo administrativo e inspección de grafos/CPDs.
+- **Clustering no supervisado persistente:** segmentación K-Medoids con distancia de Gower y reentrenamiento administrativo.
+- **Observabilidad y seguridad:** endpoint `/health` público, CORS configurable con caché de 24 h y endpoint de diagnóstico `/test-db` **deshabilitado fuera de desarrollo** (solo activo si `APP_ENV` es `dev`, `development` o `local`).
+
+---
+
+## Estructura del proyecto
+
+```text
+PROSYS_BACKEND/
+├── .github/workflows/          # Keep-alive del endpoint /health en Render
+├── app/
+│   ├── core/                   # Seguridad JWT/bcrypt y dependencias RBAC
+│   ├── modelos_bayesianos/     # 4 modelos clínicos base (CANDIDATO) + catálogo CIE-10
+│   ├── modelos_bayesianos_sinteticos/ # 12 modelos sintéticos experimentales
+│   ├── models/                 # Modelos ORM SQLAlchemy + utilidades CLI de auditoría/cohortes
+│   ├── routers/                # Endpoints FastAPI (auth, admin, pacientes, consulta, diagnostico, clusters...)
+│   ├── schemas/                # Esquemas Pydantic de entrada/salida
+│   ├── services/               # Inferencia bayesiana, clustering K-Medoids y pipelines ML
+│   ├── database.py             # Motor SQLAlchemy y pooling para Supabase
+│   └── main.py                 # Punto de entrada FastAPI, CORS y routers
+├── data/mimic/                 # Solo README (datos restringidos estrictamente ignorados)
+├── migrations/                 # Migraciones SQL aditivas e idempotentes (001–005)
+├── reports/                    # Reportes técnicos agregados sin PII
+├── scripts/                    # Generador y SQL de 84 casos 100% sintéticos
+├── tests/                      # Suite de pruebas automatizadas
+├── .env.example                # Plantilla limpia de variables de entorno
+├── render.yaml                 # Configuración declarativa de despliegue en Render
+└── requirements.txt            # Dependencias Python fijadas
 ```
 
-```json
-{"rol": "admin", "accion": "quitar"}
-```
+---
 
-El rol `especialista` también se puede agregar o quitar con el mismo endpoint. Solo otro administrador puede hacer el cambio; cada cuenta debe conservar al menos un rol y el sistema debe conservar al menos un administrador aprobado. La respuesta incluye `rol` (rol principal, con `admin` prioritario) y `roles` (lista completa).
+## Instalación y ejecución local
 
-Antes de desplegar esta versión, ejecutar manualmente `migrations/002_auditoria_roles_administrativos.sql` en Supabase SQL Editor. La migración agrega `auditoria.detalle` sin eliminar datos existentes.
+### 1. Requisitos previos
+- Python `3.14.x` (ver `.python-version`)
+- PostgreSQL (local o Supabase) para ejecución completa, o SQLite para pruebas unitarias y generación de SQL sintético.
 
-### Consultar auditoría con filtros y paginación
-
-`GET /admin/auditoria` conserva el formato de lista actual y admite `limite` (1–200), `salto`, `accion`, `usuario_id`, `desde` y `hasta` (fechas ISO 8601). `usuario_id` busca coincidencias como administrador actor o como usuario afectado. Las acciones incluyen `aprobado`, `rechazado`, `cambio_rol` y `password_reset`; `detalle` registra el antes y después de estados/roles, nunca contraseñas.
-
-## Modelos Bayesianos Existentes (No Modificados en Fase 1)
-
-Ubicados en `app/modelos_bayesianos/`:
-- `neumonia` (`dx_neumonia`)
-- `insuficiencia_respiratoria` (`dx_insuficiencia_respiratoria`)
-- `epoc` (`dx_epoc`)
-- `asma` (`dx_asma`)
-
-## Fase 1: Auditoría de Dataset, Normalización y Arquitectura Reutilizable
-
-### Componentes principales
-- **Catálogo diagnóstico versionado:** `app/modelos_bayesianos/catalogo_enfermedades_respiratorias.json`
-- **Arquitectura genérica reutilizable:** `app/services/arquitectura_modelos_bayesianos.py`
-- **Comando CLI de auditoría:** `app/models/audit_models.py`
-- **Endpoints administrativos de auditoría (solo admin JWT):**
-  - `GET /api/admin/modelos/auditoria`
-  - `GET /api/admin/modelos/candidatos`
-  - `GET /api/admin/modelos/candidatos/{modelo_id}`
-
-### Ejecutar la auditoría en PowerShell (Windows)
-
-En una sola línea desde la raíz del proyecto (`Prosys_BACKEND`):
+### 2. Configurar entorno virtual y dependencias
 
 ```powershell
-.\venv\Scripts\python.exe -m app.models.audit_models --dataset app/datasets/procesados/prosys_dataset_final_v1.csv --output-dir reports --min-positive-patients 20 --top-n 10 --seed 42 --force
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
-En múltiples líneas en PowerShell (con acento grave `` ` ``):
+### 3. Configurar variables de entorno
+
+Copia `.env.example` a `.env` y completa tus credenciales reales (**nunca** subas `.env` al repositorio):
 
 ```powershell
-.\venv\Scripts\python.exe -m app.models.audit_models `
-  --dataset app/datasets/procesados/prosys_dataset_final_v1.csv `
-  --output-dir reports `
-  --min-positive-patients 20 `
-  --top-n 10 `
-  --seed 42 `
-  --force
+Copy-Item .env.example .env
 ```
 
-En Linux / macOS (Bash):
+Variables principales:
+- `DATABASE_URL`: cadena de conexión PostgreSQL (`postgresql://usuario:contrasena@host:puerto/base`).
+- `SECRET_KEY`: clave secreta aleatoria robusta para firmar tokens JWT (obligatoria; la app no inicia sin ella).
+- `FRONTEND_URL`: origen permitido adicional para CORS (ej. `https://tu-frontend.pages.dev`).
+- `APP_ENV` *(opcional)*: definir como `dev`, `development` o `local` solo si deseas habilitar `/test-db`.
+- `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `DB_POOL_TIMEOUT`, `DB_POOL_RECYCLE`, `SUPABASE_USE_TRANSACTION_POOLER` *(opcionales)*.
 
-```bash
-python -m app.models.audit_models \
-  --dataset app/datasets/procesados/prosys_dataset_final_v1.csv \
-  --output-dir reports \
-  --min-positive-patients 20 \
-  --top-n 10 \
-  --seed 42 \
-  --force
-```
+### 4. Aplicar migraciones SQL (orden recomendado)
 
-### Informes generados en `reports/`
-1. `reports/auditoria_dataset_modelos.json`
-2. `reports/auditoria_dataset_modelos.csv`
-3. `reports/ranking_modelos_candidatos.json`
-4. `reports/ranking_modelos_candidatos.csv`
-5. `reports/resumen_fase_1.md`
-6. `reports/fugas_informacion_detectadas.json`
-7. `reports/calidad_variables.json`
+Ejecuta en PostgreSQL / Supabase SQL Editor los scripts idempotentes en `migrations/`:
+1. `001_persistencia_clinica_completa.sql`
+2. `002_auditoria_roles_administrativos.sql`
+3. `003_modelo_clustering_persistente.sql`
+4. `004_ids_clustering_identity.sql`
+5. `005_indices_rendimiento_concurrencia.sql`
 
-## Fase 2: Integración Clínica CIE-10 y Dataset Ampliado (`prosys_dataset_cie10_v2`)
-
-### Fuentes clínicas autorizadas compatibles
-Colocar los archivos autorizados (sin credenciales embebidas ni datos identificables) bajo `data/mimic/` o pasar sus rutas por parámetro:
-- **MIMIC-IV completo (`hosp/`):**
-  - `data/mimic/hosp/diagnoses_icd.csv.gz` *(obligatorio: `subject_id`, `hadm_id` o `stay_id`, `icd_code`, `icd_version`)*
-  - `data/mimic/hosp/d_icd_diagnoses.csv.gz` *(opcional recomendado: `icd_code`, `icd_version`, `long_title`)*
-  - `data/mimic/hosp/patients.csv.gz` *(opcional: `subject_id`, `gender`, `anchor_age`)*
-  - `data/mimic/hosp/admissions.csv.gz` *(opcional recomendado: `subject_id`, `hadm_id`, `admittime`, `dischtime`)*
-- **MIMIC-IV-ED (`ed/`):** `data/mimic/ed/edstays.csv.gz` *(y `diagnosis.csv.gz` si aplica)* para mapear `stay_id` a `hadm_id` sin cruzar admisiones.
-- **Exportación hospitalaria autorizada:** CSV o XLSX con identificador seudonimizado de paciente, identificador de episodio/admisión, código CIE-10, versión del código, descripción diagnóstica y fecha opcional.
-
-### Ejecutar la integración en PowerShell (Windows)
+### 5. Levantar el servidor
 
 ```powershell
-.\venv\Scripts\python.exe -m app.models.build_cie10_dataset `
-  --base-dataset app/datasets/procesados/prosys_dataset_final_v1.csv `
-  --diagnoses data/mimic/hosp/diagnoses_icd.csv.gz `
-  --dictionary data/mimic/hosp/d_icd_diagnoses.csv.gz `
-  --patients data/mimic/hosp/patients.csv.gz `
-  --admissions data/mimic/hosp/admissions.csv.gz `
-  --edstays data/mimic/ed/edstays.csv.gz `
-  --output app/datasets/procesados/prosys_dataset_cie10_v2.csv `
-  --reports-dir reports/fase2 `
-  --catalog app/modelos_bayesianos/catalogo_enfermedades_respiratorias.json `
-  --min-positive-patients 20 `
-  --top-n 10 `
-  --seed 42 `
-  --force
+uvicorn app.main:app --reload
 ```
 
-Si falta la fuente diagnóstica obligatoria, el comando finaliza con código de salida distinto de cero (`2`), emite el diagnóstico `BLOQUEADO_POR_FUENTE` en `reports/fase2/` y no crea un dataset v2 ficticio.
+- Documentación interactiva Swagger: `http://127.0.0.1:8000/docs`
+- Health check: `http://127.0.0.1:8000/health`
 
-### Endpoints administrativos Fase 2 (solo admin JWT)
-- `GET /api/admin/modelos/fase2/estado`
-- `GET /api/admin/modelos/fase2/cobertura`
-- `GET /api/admin/modelos/fase2/ranking`
-- `GET /api/admin/modelos/fase2/candidatos/{modelo_id}`
+---
 
-## Fase 2B: Cohorte Respiratoria Ampliada (`prosys_cohorte_respiratoria_v2`)
+## Datos sintéticos y privacidad de datos clínicos
 
-Construye una cohorte respiratoria ampliada directamente desde las tablas completas autorizadas de **MIMIC-IV** (`hosp/`) y **MIMIC-IV-ED** (`ed/`) procesadas por chunks bajo el catálogo **"Condiciones respiratorias y cardiorrespiratorias priorizadas"** (capítulos CIE-10 `A`, `C`, `I`, `J`, `R` y `U`: 4 modelos preservados + 12 candidatos), preservando intactos `prosys_dataset_final_v1.csv` y los cuatro modelos bayesianos existentes, sin entrenar ni activar ningún modelo.
+Para proteger la privacidad y evitar riesgos de licenciamiento de fuentes clínicas externas:
 
-### Fuentes esperadas (ignoradas en Git, ver `data/mimic/README.md`)
-- `data/mimic/hosp/patients.csv.gz` *(obligatorio)*
-- `data/mimic/hosp/admissions.csv.gz` *(obligatorio)*
-- `data/mimic/hosp/diagnoses_icd.csv.gz` *(obligatorio)*
-- `data/mimic/hosp/d_icd_diagnoses.csv.gz` *(opcional recomendado)*
-- `data/mimic/ed/edstays.csv.gz` *(obligatorio)*
-- `data/mimic/ed/triage.csv.gz` *(obligatorio)*
-- `data/mimic/ed/vitalsign.csv.gz` *(opcional recomendado para completar vitales tempranos sin fuga temporal)*
+- Los datasets procesados (`prosys_dataset_final_v1.csv`, `prosys_dataset_final_v1.xlsx`, `prosys_cohorte_respiratoria_v2.csv`) y cualquier fuente restringida (MIMIC-IV / SUSALUD) **no se incluyen** en este repositorio y están excluidos en `.gitignore`.
+- Se incluye un generador reproducible de **84 pacientes y consultas 100% ficticios** para probar el flujo clínico, el historial y el clustering (`scripts/generar_lote_sintetico.py` y `scripts/lote_84_prosys.sql`), vinculados a una cuenta genérica configurable **Especialista Demo** (`id_especialista=1`, `id_usuario=1`). Consulta [scripts/README_lote_84.md](scripts/README_lote_84.md) para las instrucciones paso a paso.
 
-### Prevalidar fuentes antes de construir (`--validate-only`) en PowerShell (Windows)
+Regenerar el lote sintético en local sin necesitar credenciales reales:
 
 ```powershell
-.\venv\Scripts\python.exe -m app.models.build_respiratory_cohort `
-  --validate-only `
-  --patients data/mimic/hosp/patients.csv.gz `
-  --admissions data/mimic/hosp/admissions.csv.gz `
-  --diagnoses data/mimic/hosp/diagnoses_icd.csv.gz `
-  --dictionary data/mimic/hosp/d_icd_diagnoses.csv.gz `
-  --edstays data/mimic/ed/edstays.csv.gz `
-  --triage data/mimic/ed/triage.csv.gz `
-  --vitalsign data/mimic/ed/vitalsign.csv.gz `
-  --catalog app/modelos_bayesianos/catalogo_enfermedades_respiratorias.json `
-  --output app/datasets/procesados/prosys_cohorte_respiratoria_v2.csv `
-  --reports-dir reports/fase2b
+$env:DATABASE_URL = 'sqlite://'
+$env:SECRET_KEY = 'clave-local-solo-generacion'
+python -m scripts.generar_lote_sintetico
 ```
 
-Códigos de salida: `0` (fuentes válidas), `2` (`BLOQUEADO_POR_FUENTE`), `3` (fuentes existentes inválidas).
+---
 
-### Ejecutar la construcción de la cohorte en PowerShell (Windows)
+## Despliegue
 
-```powershell
-.\venv\Scripts\python.exe -m app.models.build_respiratory_cohort `
-  --patients data/mimic/hosp/patients.csv.gz `
-  --admissions data/mimic/hosp/admissions.csv.gz `
-  --diagnoses data/mimic/hosp/diagnoses_icd.csv.gz `
-  --dictionary data/mimic/hosp/d_icd_diagnoses.csv.gz `
-  --edstays data/mimic/ed/edstays.csv.gz `
-  --triage data/mimic/ed/triage.csv.gz `
-  --vitalsign data/mimic/ed/vitalsign.csv.gz `
-  --catalog app/modelos_bayesianos/catalogo_enfermedades_respiratorias.json `
-  --output app/datasets/procesados/prosys_cohorte_respiratoria_v2.csv `
-  --reports-dir reports/fase2b `
-  --adult-only `
-  --chunksize 50000 `
-  --seed 42 `
-  --force
-```
+El archivo `render.yaml` define el servicio web en Render (`uvicorn app.main:app --host 0.0.0.0 --port $PORT --timeout-keep-alive 30`). Las variables sensibles (`DATABASE_URL`, `SECRET_KEY`) están declaradas con `sync: false` para configurarse únicamente en el panel del proveedor.
 
-Si faltan las tablas obligatorias de MIMIC-IV / MIMIC-IV-ED, el comando finaliza con código de salida `2`, registra el estado `BLOQUEADO_POR_FUENTE` con `conteos_disponibles = false` y conteos `null` en `reports/fase2b/` y **no** genera un archivo `prosys_cohorte_respiratoria_v2.csv` ficticio.
+El workflow `.github/workflows/keep-render-awake.yml` realiza pings periódicos exclusivamente al endpoint público `/health` para evitar hibernación en el plan gratuito.
 
-### Informes generados en `reports/fase2b/`
-1. `reports/fase2b/resumen_fase_2b.md`
-2. `reports/fase2b/tamaño_cohorte.json`
-3. `reports/fase2b/cobertura_fuentes.json`
-4. `reports/fase2b/calidad_variables.json`
-5. `reports/fase2b/distribucion_diagnosticos.json`
-6. `reports/fase2b/ranking_modelos.json`
-7. `reports/fase2b/auditoria_temporal.json`
-8. `reports/fase2b/auditoria_joins.json`
-9. `reports/fase2b/variables_sintomaticas.json`
-10. `reports/fase2b/pacientes_por_modelo.csv`
-11. `reports/fase2b/prevalidacion_fuentes.json` *(cuando se ejecuta `--validate-only`)*
+---
 
 ## Pruebas automatizadas
 
 ```powershell
-.\venv\Scripts\python.exe -m pytest -v
-.\venv\Scripts\python.exe -m unittest discover -s tests -v
+python -m pytest -v
 ```
+
+Las pruebas que validan la integridad del dataset base `prosys_dataset_final_v1.csv` se omiten automáticamente (`skipped`) cuando el archivo no existe en disco, y las verificaciones sobre datasets locales ignorados por Git (MIMIC, SUSALUD y cohortes sintéticas) solo se exigen si dichas carpetas están presentes localmente, por lo que la suite completa se ejecuta en verde al clonar este repositorio.
+
+---
+
+## Mi participación
+
+<!-- TODO: Completa esta sección con tu rol y contribuciones específicas dentro del equipo -->
+- **Rol:** `[Completa tu rol, ej. Desarrollador Backend / Arquitectura API / Despliegue]`
+- **Aportes clave:**
+  - `[Ej. Diseño y optimización de endpoints FastAPI, pooling SQLAlchemy y autenticación JWT/bcrypt]`
+  - `[Ej. Integración de modelos probabilísticos bayesianos y despliegue en Render]`
+  - `[Ej. Pruebas automatizadas, migraciones SQL y seguridad]`
